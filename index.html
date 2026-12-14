@@ -754,10 +754,6 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
       <span class="lbl">Matérias</span>
     </button>
     <div class="where"><span class="flags" id="where-f" aria-hidden="true"></span><span class="t" id="where-t"></span></div>
-    <button class="bar-btn" id="report-bar" type="button" aria-label="Avisar erro neste app">
-      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
-      <span class="lbl">Avisar erro</span>
-    </button>
     <select class="switch" id="switch" aria-label="Trocar de app"></select>
   </div>
   <div class="stage" id="stage">
@@ -1474,7 +1470,7 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
   });
   $("r-close").addEventListener("click", closeReport);
   if ($("report-hub")) $("report-hub").addEventListener("click", function () { openReport(""); });
-  $("report-bar").addEventListener("click", function () { openReport(current); });
+  if ($("report-bar")) $("report-bar").addEventListener("click", function () { openReport(current); });
 
   /* ================= leitor ================= */
   /* Cada app roda num quadro próprio, criado a partir do arquivo original.
