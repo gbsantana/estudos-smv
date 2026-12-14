@@ -6,6 +6,8 @@
 <meta property="og:image" content="https://gbsantana.github.io/estudos-smv/thumb.png">
 <meta name="twitter:card" content="summary_large_image">
 <link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
+<!-- Contador de visitas (GoatCounter, sem cookies): painel em https://estudos-smv.goatcounter.com -->
+<script data-goatcounter="https://estudos-smv.goatcounter.com/count" async src="https://gc.zgo.at/count.js"></script>
 </head><body>
 <title>Estudos SMV</title>
 <link rel="artifact-thumbnail" href="thumb.png">
@@ -1563,6 +1565,16 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
     }
   }
 
+  /* conta cada app aberto como uma página no GoatCounter */
+  function contarApp(id, tentativas) {
+    var g = window.goatcounter;
+    if (g && g.count) {
+      try { g.count({ path: "/estudos-smv/" + id, title: APPS[id].titulo }); } catch (e) {}
+    } else if ((tentativas || 0) < 20) {
+      setTimeout(function () { contarApp(id, (tentativas || 0) + 1); }, 500);
+    }
+  }
+
   function openApp(id) {
     var a = APPS[id], m = MATERIA_DO_APP[id];
     var already = current === id && !$("reader").hidden;
@@ -1574,7 +1586,7 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
     $("switch").value = id;
     document.title = a.titulo + " · Estudos SMV";
     Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== id; });
-    if (!already) remember(id);
+    if (!already) { remember(id); contarApp(id); }
     touch(id);
 
     if (frames[id]) {
