@@ -107,6 +107,3 @@ O código do botão fica em [`scripts/pdf-resumo.html`](scripts/pdf-resumo.html)
 
 O mesmo material também roda como app dentro do Claude. Lá a impressão é bloqueada, então o botão vira **Baixar PDF** e abre o PDF deste site.
 
-## Contato
-
-Avisos de erro: botão **Avisar erro** no site, [issues](../../issues) aqui no GitHub ou contatogbsantana@gmail.com.
