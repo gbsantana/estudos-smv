@@ -733,7 +733,6 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
         </a>
         <p class="small">Abre a página de cobrança do Nubank em outra aba.</p>
       </section>
-      
     </div>
     <p class="fine"><b>Material não oficial.</b> Feito por alunos a partir das aulas e das Folhas de Informação (FI). Pode ter erros: na dúvida, vale o que está na FI.</p>
     <p class="fine">Quer ajudar a manter o material? O site, os apps e os PDFs dos resumos ficam no <a href="https://github.com/gbsantana/estudos-smv" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GitHub</a>, onde qualquer aluno pode sugerir correções.</p>
@@ -1345,6 +1344,7 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
   $("cafe-btn").href = CAFE_URL;
   (function () {
     var p = $("erro-dest");
+    if (!p) return;
     if (CONTATO && CONTATO.tipo === "email") {
       p.appendChild(document.createTextNode("Os avisos vão para "));
       p.appendChild(el("b", null, CONTATO.endereco));
@@ -1473,7 +1473,7 @@ dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
       : "Aviso copiado. Agora é só colar e mandar.");
   });
   $("r-close").addEventListener("click", closeReport);
-  $("report-hub").addEventListener("click", function () { openReport(""); });
+  if ($("report-hub")) $("report-hub").addEventListener("click", function () { openReport(""); });
   $("report-bar").addEventListener("click", function () { openReport(current); });
 
   /* ================= leitor ================= */
