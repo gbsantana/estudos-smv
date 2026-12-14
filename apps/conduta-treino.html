@@ -1,0 +1,547 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Treino Conduta Militar</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --ink: #1B2735;
+    --ink-soft: #4A5A6E;
+    --line: #D8DFE7;
+    --navy: #0E3A5F;
+    --navy-soft: #E8EEF5;
+    --brass: #A98A44;
+    --brass-soft: #F5EEDD;
+    --ok-bg: #E7F3EA;
+    --ok-line: #3E7A52;
+    --bad-bg: #F9E9E7;
+    --bad-line: #A44A3F;
+    --chip-bg: #0E3A5F;
+    --chip-ink: #F2F6FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C141E;
+      --surface: #121D2B;
+      --ink: #DCE4EE;
+      --ink-soft: #93A3B8;
+      --line: #24344A;
+      --navy: #7FAAD2;
+      --navy-soft: #16283C;
+      --brass: #CDAA61;
+      --brass-soft: #2A2415;
+      --ok-bg: #14281B;
+      --ok-line: #5FA878;
+      --bad-bg: #2C1815;
+      --bad-line: #C97A6E;
+      --chip-bg: #1D3B5C;
+      --chip-ink: #E4EDF6;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C141E;
+    --surface: #121D2B;
+    --ink: #DCE4EE;
+    --ink-soft: #93A3B8;
+    --line: #24344A;
+    --navy: #7FAAD2;
+    --navy-soft: #16283C;
+    --brass: #CDAA61;
+    --brass-soft: #2A2415;
+    --ok-bg: #14281B;
+    --ok-line: #5FA878;
+    --bad-bg: #2C1815;
+    --bad-line: #C97A6E;
+    --chip-bg: #1D3B5C;
+    --chip-ink: #E4EDF6;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 1.25rem 5rem;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+
+  header.masthead { padding: 3rem 0 1.5rem; border-bottom: 3px double var(--brass); margin-bottom: 1.5rem; }
+  .eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin: 0 0 .6rem; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 .35rem; color: var(--navy); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+  .sub { color: var(--ink-soft); margin: 0; font-size: .95rem; }
+
+  .tabs { display: flex; gap: .5rem; margin: 1.5rem 0; }
+  .tabs button {
+    flex: 1;
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .8rem;
+    padding: .7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--chip-ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- Flashcards ---------- */
+  .fc-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+  .fc-controls select, .fc-controls button {
+    font: inherit; font-size: .85rem;
+    padding: .45rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .fc-controls button:hover, .fc-controls select:hover { border-color: var(--navy); }
+  .fc-controls button:focus-visible, .fc-controls select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .fc-progress { margin-left: auto; font-size: .82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brass);
+    border-radius: 10px;
+    min-height: 15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  .card:active { transform: scale(.99); }
+  .card .cat {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 1rem;
+  }
+  .card .front-text { font-size: 1.7rem; font-weight: 700; color: var(--navy); letter-spacing: .02em; }
+  .card .back-text { font-size: 1.02rem; color: var(--ink); max-width: 34rem; }
+  .card .hint { margin-top: 1.25rem; font-size: .75rem; color: var(--ink-soft); }
+
+  .fc-judge { display: flex; gap: .6rem; margin-top: 1rem; }
+  .fc-judge button {
+    flex: 1; font: inherit; font-weight: 700; font-size: .9rem;
+    padding: .75rem; border-radius: 8px; cursor: pointer; border: 1px solid;
+  }
+  .fc-judge .errei { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-line); }
+  .fc-judge .acertei { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-line); }
+  .fc-judge button:disabled { opacity: .4; cursor: default; }
+  .fc-judge button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .fc-done {
+    background: var(--navy-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .fc-done .big { font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+
+  /* ---------- Simulado ---------- */
+  .sim-status {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: .6rem 0;
+    font-size: .85rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .q-block.correct { border-color: var(--ok-line); }
+  .q-block.wrong { border-color: var(--bad-line); }
+  .q-block h3 { margin: 0 0 .6rem; font-size: .95rem; color: var(--ink); line-height: 1.45; }
+  .q-block h3 .qn { color: var(--brass); font-variant-numeric: tabular-nums; margin-right: .4rem; }
+  .opt { display: flex; gap: .55rem; align-items: flex-start; padding: .4rem .5rem; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+  .opt:hover { background: var(--navy-soft); }
+  .opt input { margin-top: .25rem; accent-color: var(--navy); }
+  .opt.right { background: var(--ok-bg); }
+  .opt.picked-wrong { background: var(--bad-bg); }
+  .expl {
+    margin-top: .6rem; padding: .6rem .8rem;
+    background: var(--navy-soft); border-left: 3px solid var(--brass);
+    border-radius: 0 6px 6px 0; font-size: .85rem;
+  }
+  .sim-actions { display: flex; gap: .6rem; margin: 1.5rem 0; }
+  .sim-actions button {
+    font: inherit; font-weight: 700; font-size: .95rem;
+    padding: .8rem 1.4rem; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--navy);
+    background: var(--navy); color: var(--chip-ink);
+  }
+  .sim-actions button.ghost { background: var(--surface); color: var(--navy); }
+  .sim-actions button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .sim-result {
+    background: var(--navy-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .sim-result .score { font-size: 2.2rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .sim-result .verdict { color: var(--ink-soft); margin-top: .3rem; }
+</style>
+
+<main>
+<header class="masthead">
+  <p class="eyebrow">Formação Militar Naval · 2026 · Cap. 2</p>
+  <h1>Treino Conduta Militar</h1>
+  <p class="sub">Flashcards e simulado de múltipla escolha — hierarquia, disciplina, postos e graduações, insígnias, valores e deveres.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button id="tab-fc" role="tab" aria-selected="true" aria-controls="panel-fc">🎴 Flashcards</button>
+  <button id="tab-sim" role="tab" aria-selected="false" aria-controls="panel-sim">📝 Simulado</button>
+</div>
+
+<!-- ================= FLASHCARDS ================= -->
+<section id="panel-fc" role="tabpanel" aria-labelledby="tab-fc">
+  <div class="fc-controls">
+    <select id="fc-cat" aria-label="Categoria">
+      <option value="all">Todas as categorias</option>
+    </select>
+    <button id="fc-shuffle" type="button">Embaralhar</button>
+    <button id="fc-restart" type="button">Reiniciar</button>
+    <span class="fc-progress" id="fc-progress"></span>
+  </div>
+  <div class="card" id="fc-card" tabindex="0" role="button" aria-label="Virar carta">
+    <div class="cat" id="fc-cat-label"></div>
+    <div id="fc-text" class="front-text"></div>
+    <div class="hint" id="fc-hint">clique ou aperte espaço para virar</div>
+  </div>
+  <div class="fc-judge">
+    <button class="errei" id="fc-errei" type="button" disabled>✗ Errei — repetir depois</button>
+    <button class="acertei" id="fc-acertei" type="button" disabled>✓ Acertei</button>
+  </div>
+  <div class="fc-done hidden" id="fc-done">
+    <div class="big">Baralho dominado! ⚓</div>
+    <div id="fc-done-stats"></div>
+  </div>
+</section>
+
+<!-- ================= SIMULADO ================= -->
+<section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" class="hidden">
+  <div class="sim-status" id="sim-status"></div>
+  <div class="sim-result hidden" id="sim-result"></div>
+  <div id="sim-questions"></div>
+  <div class="sim-actions">
+    <button id="sim-grade" type="button">Corrigir simulado</button>
+    <button id="sim-reset" type="button" class="ghost">Refazer</button>
+  </div>
+</section>
+
+<script>
+// ---------------- dados: flashcards ----------------
+const CARDS = [
+  {c:'Hierarquia e disciplina', f:'Hierarquia militar', b:'Ordenação da autoridade, em níveis diferentes, dentro da estrutura das Forças Armadas. Faz-se por postos ou graduações; dentro do mesmo posto/graduação, pela antiguidade (Estatuto, art. 14).'},
+  {c:'Hierarquia e disciplina', f:'Disciplina', b:'Rigorosa observância e acatamento integral das leis, regulamentos, normas e disposições que fundamentam o organismo militar — traduz-se pelo perfeito cumprimento do dever por todos e por cada um (art. 14).'},
+  {c:'Hierarquia e disciplina', f:'Círculos hierárquicos', b:'Âmbitos de convivência entre militares da mesma categoria. Finalidade: desenvolver o espírito de camaradagem, em ambiente de estima e confiança, sem prejuízo do respeito mútuo (art. 15).'},
+  {c:'Hierarquia e disciplina', f:'Base institucional das FA', b:'HIERARQUIA e DISCIPLINA (CF, art. 142). A autoridade e a responsabilidade crescem com o grau hierárquico.'},
+  {c:'Hierarquia e disciplina', f:'Precedência', b:'Entre militares da ativa do mesmo grau hierárquico, é assegurada pela ANTIGUIDADE no posto ou graduação, salvo precedência funcional estabelecida em lei (art. 17).'},
+  {c:'Hierarquia e disciplina', f:'Os 6 círculos', b:'Oficiais: Generais · Superiores · Intermediários · Subalternos. Praças: Suboficiais, Subtenentes e Sargentos · Cabos e Soldados.'},
+  {c:'Postos e graduações', f:'POSTO', b:'Grau hierárquico do OFICIAL — conferido por ato do Presidente da República (ou do Ministro da Força) e confirmado em CARTA PATENTE (art. 16).'},
+  {c:'Postos e graduações', f:'GRADUAÇÃO', b:'Grau hierárquico da PRAÇA — conferido pela autoridade militar competente (art. 16).'},
+  {c:'Postos e graduações', f:'Almirante', b:'Posto máximo da MB — provido APENAS em situações de guerra (assim como Marechal, no EB, e Marechal-do-Ar, na FAB).'},
+  {c:'Postos e graduações', f:'Oficiais-Generais da MB', b:'Almirante (só na guerra) · Almirante-de-Esquadra · Vice-Almirante · Contra-Almirante.'},
+  {c:'Postos e graduações', f:'Oficiais Superiores da MB', b:'Capitão-de-Mar-e-Guerra · Capitão-de-Fragata · Capitão-de-Corveta.'},
+  {c:'Postos e graduações', f:'Oficial Intermediário da MB', b:'Capitão-Tenente — único posto do círculo de oficiais intermediários.'},
+  {c:'Postos e graduações', f:'Oficiais Subalternos da MB', b:'Primeiro-Tenente e Segundo-Tenente. O Guarda-Marinha (praça especial) frequenta este círculo.'},
+  {c:'Postos e graduações', f:'Guarda-Marinha', b:'PRAÇA ESPECIAL da MB que frequenta o círculo de Oficiais Subalternos; tem precedência sobre as demais praças. Corresponde ao Aspirante-a-Oficial (EB/FAB).'},
+  {c:'Postos e graduações', f:'Graduações da MB', b:'Suboficial · 1º Sargento · 2º Sargento · 3º Sargento · Cabo · Marinheiro/Soldado e Taifeiro de 1ª Classe · Marinheiro-Recruta/Soldado-Recruta e Taifeiro de 2ª Classe.'},
+  {c:'Postos e graduações', f:'Precedência das praças especiais (art. 19)', b:'GM/Asp-a-Of > demais praças · Aspirantes (EN), Cadetes (AMAN/AFA), alunos do ITA e do IME > Suboficiais e Subtenentes · alunos do Colégio Naval e das EPC ≈ 3º Sargento · alunos de formação de oficiais da reserva (fardados) ≈ Cabo · Cabo > alunos de formação de sargentos.'},
+  {c:'Correspondências', f:'Capitão-Tenente ↔ ?', b:'CAPITÃO (Exército e Aeronáutica). O CT é o oficial intermediário da MB.'},
+  {c:'Correspondências', f:'Suboficial ↔ ?', b:'SUBTENENTE (Exército). Na Aeronáutica a graduação também se chama Suboficial.'},
+  {c:'Correspondências', f:'Capitão-de-Mar-e-Guerra ↔ ?', b:'CORONEL (EB e FAB).'},
+  {c:'Correspondências', f:'Capitão-de-Fragata ↔ ?', b:'TENENTE-CORONEL (EB e FAB).'},
+  {c:'Correspondências', f:'Capitão-de-Corveta ↔ ?', b:'MAJOR (EB e FAB).'},
+  {c:'Correspondências', f:'Almirante-de-Esquadra ↔ ?', b:'GENERAL-DE-EXÉRCITO (EB) e TENENTE-BRIGADEIRO (FAB) — 4 estrelas.'},
+  {c:'Correspondências', f:'Vice-Almirante ↔ ?', b:'GENERAL-DE-DIVISÃO (EB) e MAJOR-BRIGADEIRO (FAB) — 3 estrelas.'},
+  {c:'Correspondências', f:'Contra-Almirante ↔ ?', b:'GENERAL-DE-BRIGADA (EB) e BRIGADEIRO (FAB) — 2 estrelas.'},
+  {c:'Correspondências', f:'Almirante ↔ ?', b:'MARECHAL (EB) e MARECHAL-DO-AR (FAB) — os três só são providos na guerra.'},
+  {c:'Insígnias e divisas', f:'Volta', b:'O laço circular dourado sobre o galão superior da platina — marca característica dos oficiais de Marinha.'},
+  {c:'Insígnias e divisas', f:'4 listras com volta', b:'Capitão-de-Mar-e-Guerra.'},
+  {c:'Insígnias e divisas', f:'3 listras com volta', b:'Capitão-de-Fragata.'},
+  {c:'Insígnias e divisas', f:'2 listras + 1 estreita', b:'Capitão-de-Corveta.'},
+  {c:'Insígnias e divisas', f:'2 listras iguais com volta', b:'Capitão-Tenente.'},
+  {c:'Insígnias e divisas', f:'1 listra + 1 estreita', b:'Primeiro-Tenente.'},
+  {c:'Insígnias e divisas', f:'1 listra com volta', b:'Segundo-Tenente. (O Guarda-Marinha usa 1 listra com insígnia diferenciada.)'},
+  {c:'Insígnias e divisas', f:'Platina dourada com estrelas', b:'Oficial-General: 2★ = Contra-Almirante · 3★ = Vice-Almirante · 4★ = Almirante-de-Esquadra (âncora prateada por cima).'},
+  {c:'Insígnias e divisas', f:'Divisas das praças', b:'SO = platina com NÓ dourado (+ 1 divisa em ângulo) · 1SG = 5 divisas · 2SG = 4 · 3SG = 3 · Cabo = 2 · Marinheiro = 1 (escudo com emblema da especialidade no topo).'},
+  {c:'Corpos e Quadros', f:'CA', b:'Corpo da Armada — platina com volta singela, sem emblema de corpo.'},
+  {c:'Corpos e Quadros', f:'FN (oficiais)', b:'Corpo de Fuzileiros Navais — emblema: âncora com fuzis cruzados.'},
+  {c:'Corpos e Quadros', f:'IM', b:'Corpo de Intendentes da Marinha — emblema: folha/pena estilizada.'},
+  {c:'Corpos e Quadros', f:'EN', b:'Corpo de Engenheiros da Marinha — emblema: globo terrestre com faixa.'},
+  {c:'Corpos e Quadros', f:'Corpo de Saúde (3 quadros)', b:'Md — Médicos (serpente e espada) · CD — Cirurgiões-Dentistas (serpentes entrelaçadas) · S — Apoio à Saúde (asas).'},
+  {c:'Corpos e Quadros', f:'CN', b:'Quadro de Capelães Navais — emblema: cruz.'},
+  {c:'Corpos e Quadros', f:'T', b:'Quadro Técnico — emblema: estrela de 5 pontas.'},
+  {c:'Corpos e Quadros', f:'QC-CA · QC-FN · QC-IM', b:'Quadros Complementares (Armada, Fuzileiros, Intendentes) — emblema do corpo inscrito em círculo.'},
+  {c:'Corpos e Quadros', f:'AA · AFN', b:'Quadros Auxiliares da Armada e de Fuzileiros Navais — emblema em losango com âncora (AA) / âncora e fuzis (AFN).'},
+  {c:'Corpos e Quadros', f:'Capitão de Longo Curso', b:'Posto máximo da carreira de NÁUTICA da Marinha Mercante (4 listras; símbolo: estrela). Em Máquinas, o topo é o Oficial Superior de Máquinas (3 listras; hélice).'},
+  {c:'Valores e deveres', f:'Rosa das Virtudes', b:'16 virtudes: Honra · Lealdade · Iniciativa · Cooperação · Espírito de Sacrifício · Zelo · Coragem · Ordem · Fidelidade · Fogo Sagrado · Tenacidade · Decisão · Abnegação · Espírito Militar · Disciplina · Patriotismo.'},
+  {c:'Valores e deveres', f:'Valor militar (art. 27)', b:'6 manifestações essenciais: patriotismo · civismo e culto das tradições históricas · fé na missão elevada das FA · espírito de corpo · amor à profissão das armas · aprimoramento técnico-profissional.'},
+  {c:'Valores e deveres', f:'Ética militar (art. 28)', b:'O sentimento do dever, o PUNDONOR MILITAR e o DECORO DA CLASSE impõem conduta moral e profissional irrepreensíveis — na ativa e na inatividade.'},
+  {c:'Valores e deveres', f:'Deveres militares (art. 31)', b:'Dedicação e fidelidade à Pátria (até o sacrifício da própria vida) · culto aos Símbolos Nacionais · probidade e lealdade · disciplina e respeito à hierarquia · rigoroso cumprimento das obrigações e ordens · tratar o subordinado dignamente e com urbanidade.'},
+  {c:'Valores e deveres', f:'Compromisso de honra', b:'"...prometo cumprir rigorosamente as ordens das autoridades a que estiver subordinado, respeitar os superiores hierárquicos, tratar com afeição os irmãos de armas e com bondade os subordinados, e dedicar-me inteiramente ao serviço da Pátria, cuja honra, integridade e instituições defenderei com o sacrifício da própria vida."'},
+  {c:'Carreira e restrições', f:'Vedações (CF, art. 142, § 3º)', b:'Sindicalização e GREVE proibidas (inciso IV); filiação a partido político vedada ao militar em SERVIÇO ATIVO (inciso V).'},
+  {c:'Carreira e restrições', f:'Características da carreira', b:'Risco de vida · disponibilidade permanente (24/7) · hierarquia e disciplina rígidas · mobilidade geográfica · vigor físico · dedicação exclusiva · vínculo com a profissão mesmo na inatividade.'},
+  {c:'Carreira e restrições', f:'Militar', b:'Membro das Forças Armadas: integra uma categoria ESPECIAL de servidores da Pátria, em razão da destinação constitucional das FA (Estatuto, art. 3º).'},
+  {c:'Continência e sinais de respeito', f:'Continência', b:'A SAUDAÇÃO MILITAR — gesto de disciplina, respeito e apreço. Regida pelo RCont (Decreto nº 2.243/1997 — Regulamento de Continências, Honras, Sinais de Respeito e Cerimonial Militar das FA).'},
+  {c:'Continência e sinais de respeito', f:'Quem inicia a continência?', b:'O militar de MENOR PRECEDÊNCIA hierárquica. Entre militares do mesmo grau, quem primeiro avistar o outro. O superior é OBRIGADO a retribuí-la.'},
+  {c:'Continência e sinais de respeito', f:'Continência é IMPESSOAL', b:'Dirige-se à AUTORIDADE ou ao SÍMBOLO, não à pessoa. A Bandeira Nacional e o Hino Nacional têm direito à continência.'},
+];
+
+// ---------------- dados: simulado ----------------
+// a = índice da correta em opts
+const QUIZ = [
+  {q:'Segundo o Estatuto dos Militares, a hierarquia militar é:', opts:['a ordenação da autoridade, em níveis diferentes, dentro da estrutura das FA','o conjunto de punições aplicáveis aos subordinados','a obediência cega às ordens superiores','o rodízio de funções dentro da OM'], a:0, e:'Hierarquia = ordenação da autoridade em níveis diferentes; faz-se por postos e graduações e, no mesmo grau, pela antiguidade (art. 14).'},
+  {q:'A disciplina militar traduz-se:', opts:['pelo perfeito cumprimento do dever por todos e por cada um','pela aplicação rigorosa de punições','pelo silêncio diante das ordens','pela hierarquia entre os círculos'], a:0, e:'Disciplina = rigorosa observância e acatamento integral de leis, regulamentos, normas e disposições — o perfeito cumprimento do dever (art. 14).'},
+  {q:'Os círculos hierárquicos têm a finalidade de:', opts:['desenvolver o espírito de camaradagem, em ambiente de estima e confiança','separar oficiais de praças nas refeições','definir a ordem de promoções','organizar as escalas de serviço'], a:0, e:'Círculos = âmbitos de convivência entre militares da mesma categoria, para desenvolver a camaradagem, sem prejuízo do respeito mútuo (art. 15).'},
+  {q:'O POSTO do oficial é conferido:', opts:['por ato do Presidente da República e confirmado em Carta Patente','pela autoridade militar competente da OM','pelo Comandante da Marinha, em portaria','por concurso público'], a:0, e:'Posto = grau hierárquico do oficial, por ato do Presidente da República (ou Ministro da Força), confirmado em CARTA PATENTE (art. 16).'},
+  {q:'A GRADUAÇÃO da praça é conferida:', opts:['pela autoridade militar competente','pelo Presidente da República','por Carta Patente','pelo Congresso Nacional'], a:0, e:'Graduação = grau hierárquico da praça, conferido pela autoridade militar competente (art. 16).'},
+  {q:'O posto de Almirante (5 estrelas) é provido:', opts:['apenas em situações de guerra','a cada 4 anos, por antiguidade','quando vaga o cargo de Comandante da Marinha','por escolha do Ministro da Defesa'], a:0, e:'Almirante, Marechal e Marechal-do-Ar só são providos em tempo de guerra.'},
+  {q:'O correspondente do CAPITÃO do Exército na Marinha é o:', opts:['Capitão-Tenente','Capitão-de-Corveta','Capitão-de-Fragata','Primeiro-Tenente'], a:0, e:'CT ↔ Capitão (oficiais intermediários). Os "Capitães" CMG/CF/CC são oficiais SUPERIORES.'},
+  {q:'O correspondente do SUBTENENTE do Exército na Marinha é o:', opts:['Suboficial','Primeiro-Sargento','Cabo','Guarda-Marinha'], a:0, e:'SO (MB e FAB) ↔ Subtenente (EB) — círculo de Suboficiais, Subtenentes e Sargentos.'},
+  {q:'O Capitão-de-Mar-e-Guerra corresponde, no EB e na FAB, ao:', opts:['Coronel','Tenente-Coronel','Major','General-de-Brigada'], a:0, e:'CMG ↔ Coronel; CF ↔ Tenente-Coronel; CC ↔ Major.'},
+  {q:'O Capitão-de-Corveta corresponde ao:', opts:['Major','Capitão','Tenente-Coronel','Coronel'], a:0, e:'CC ↔ Major (menor posto de oficial superior).'},
+  {q:'O Almirante-de-Esquadra corresponde a:', opts:['General-de-Exército (EB) e Tenente-Brigadeiro (FAB)','General-de-Divisão (EB) e Major-Brigadeiro (FAB)','Marechal (EB) e Marechal-do-Ar (FAB)','General-de-Brigada (EB) e Brigadeiro (FAB)'], a:0, e:'AE (4 estrelas) ↔ Gen-Ex ↔ Ten-Brig. VA (3★) ↔ Gen-Div ↔ Maj-Brig; CA (2★) ↔ Gen-Bda ↔ Brig.'},
+  {q:'Quantas estrelas tem a platina do Vice-Almirante?', opts:['3','2','4','5'], a:0, e:'VA = 3 estrelas; CA = 2; AE = 4; Almirante (guerra) = 5.'},
+  {q:'O Guarda-Marinha é:', opts:['praça especial que frequenta o círculo de oficiais subalternos','o primeiro posto de oficial subalterno','graduação entre Suboficial e 1º Sargento','oficial intermediário em estágio'], a:0, e:'GM (como o Aspirante-a-Oficial no EB/FAB) é PRAÇA ESPECIAL e frequenta o círculo de Oficiais Subalternos; precede as demais praças.'},
+  {q:'O único posto do círculo de oficiais INTERMEDIÁRIOS da MB é o:', opts:['Capitão-Tenente','Capitão-de-Corveta','Primeiro-Tenente','Guarda-Marinha'], a:0, e:'O círculo de oficiais intermediários da MB tem um só posto: Capitão-Tenente.'},
+  {q:'A precedência entre militares da ativa do mesmo grau hierárquico é assegurada:', opts:['pela antiguidade no posto ou graduação','pela idade','pelo tempo total de serviço','pela ordem alfabética'], a:0, e:'Precedência = ANTIGUIDADE no posto/graduação, salvo precedência funcional em lei (art. 17).'},
+  {q:'O Segundo-Sargento da MB usa:', opts:['4 divisas','3 divisas','5 divisas','2 divisas'], a:0, e:'1SG = 5 · 2SG = 4 · 3SG = 3 · Cabo = 2 · Marinheiro = 1. SO usa platina com nó.'},
+  {q:'Duas divisas em escudo com emblema de especialidade indicam:', opts:['Cabo','Marinheiro','Terceiro-Sargento','Suboficial'], a:0, e:'Cabo = 2 divisas.'},
+  {q:'O distintivo do SUBOFICIAL da MB é:', opts:['platina com nó dourado','5 divisas em escudo','âncora com estrelas','volta com uma listra'], a:0, e:'O SO usa platina com o nó dourado (não usa chevrons como os sargentos).'},
+  {q:'A platina do Capitão-de-Corveta tem:', opts:['2 listras médias com 1 estreita entre elas','3 listras iguais','2 listras iguais','4 listras'], a:0, e:'CC = 2 listras + 1 estreita. CT = 2 iguais; CF = 3; CMG = 4.'},
+  {q:'A "volta" (laço circular) sobre o galão superior é característica:', opts:['dos oficiais de Marinha','dos oficiais-generais do Exército','das praças da Aeronáutica','da Marinha Mercante'], a:0, e:'A volta é a marca das platinas dos oficiais de Marinha (o GM usa insígnia diferenciada, sem a volta).'},
+  {q:'O emblema "âncora com fuzis cruzados" na platina identifica o:', opts:['Corpo de Fuzileiros Navais (FN)','Corpo da Armada (CA)','Quadro Técnico (T)','Corpo de Intendentes (IM)'], a:0, e:'FN = âncora + fuzis cruzados. CA = volta singela; IM = folha/pena; T = estrela; EN = globo; CN = cruz.'},
+  {q:'Os três quadros do Corpo de Saúde da Marinha são:', opts:['Médicos (Md), Cirurgiões-Dentistas (CD) e Apoio à Saúde (S)','Médicos, Enfermeiros e Farmacêuticos','Md, EN e T','Saúde, Socorro e Resgate'], a:0, e:'Corpo de Saúde: Md (serpente e espada), CD (serpentes entrelaçadas) e S (asas).'},
+  {q:'A Rosa das Virtudes reúne:', opts:['16 virtudes militares','10 mandamentos do marinheiro','8 deveres do Estatuto','12 princípios constitucionais'], a:0, e:'16 virtudes: Honra, Lealdade, Iniciativa, Cooperação, Espírito de Sacrifício, Zelo, Coragem, Ordem, Fidelidade, Fogo Sagrado, Tenacidade, Decisão, Abnegação, Espírito Militar, Disciplina e Patriotismo.'},
+  {q:'NÃO faz parte da Rosa das Virtudes:', opts:['Pontualidade','Fogo Sagrado','Abnegação','Tenacidade'], a:0, e:'"Pontualidade" não está entre as 16; Fogo Sagrado, Abnegação e Tenacidade estão.'},
+  {q:'NÃO é manifestação essencial do valor militar (art. 27):', opts:['a obediência cega às ordens ilegais','o espírito de corpo','o amor à profissão das armas','o aprimoramento técnico-profissional'], a:0, e:'As 6 manifestações: patriotismo, civismo/tradições, fé na missão das FA, espírito de corpo, amor à profissão, aprimoramento técnico. Obediência cega não é valor militar.'},
+  {q:'Impõem ao militar conduta moral e profissional irrepreensíveis:', opts:['o sentimento do dever, o pundonor militar e o decoro da classe','a Carta Patente e o compromisso','a antiguidade e a precedência','o posto e a graduação'], a:0, e:'Art. 28: sentimento do dever + pundonor militar + decoro da classe — na ativa e na inatividade.'},
+  {q:'É dever militar essencial (art. 31):', opts:['o culto aos Símbolos Nacionais','a filiação a entidade de classe','o sigilo eleitoral','a residência na OM'], a:0, e:'Deveres: dedicação/fidelidade à Pátria, culto aos Símbolos Nacionais, probidade e lealdade, disciplina e respeito à hierarquia, cumprimento das obrigações e ordens, tratar o subordinado dignamente.'},
+  {q:'Segundo o art. 31, a honra, a integridade e as instituições da Pátria devem ser defendidas:', opts:['mesmo com o sacrifício da própria vida','até o limite da segurança pessoal','apenas em tempo de guerra','somente em território nacional'], a:0, e:'Dedicação e fidelidade à Pátria, cuja honra, integridade e instituições devem ser defendidas MESMO COM O SACRIFÍCIO DA PRÓPRIA VIDA.'},
+  {q:'Pela CF (art. 142, § 3º, IV), ao militar são proibidas:', opts:['a sindicalização e a greve','a reunião e a associação','a manifestação e a petição','a aposentadoria e a pensão'], a:0, e:'Inciso IV: proibidas a SINDICALIZAÇÃO e a GREVE.'},
+  {q:'A filiação a partido político é vedada ao militar:', opts:['enquanto em serviço ativo','em qualquer situação, inclusive na reserva','apenas durante operações','somente aos oficiais-generais'], a:0, e:'Inciso V: o militar, ENQUANTO EM SERVIÇO ATIVO, não pode estar filiado a partido político.'},
+  {q:'NÃO é característica da profissão militar:', opts:['remuneração por serviço extraordinário (hora-extra)','risco de vida, inclusive em treinamento','mobilidade geográfica','sujeição a preceitos rígidos de disciplina'], a:0, e:'A disponibilidade é permanente (24/7), SEM remuneração por serviço extraordinário. As demais são características reais da carreira.'},
+  {q:'No compromisso de honra, o militar promete tratar:', opts:['com afeição os irmãos de armas e com bondade os subordinados','com rigor os subordinados e com respeito os civis','com distância os superiores','com neutralidade todos os cidadãos'], a:0, e:'"...respeitar os superiores hierárquicos, tratar com AFEIÇÃO os irmãos de armas e com BONDADE os subordinados..."'},
+  {q:'O posto máximo da carreira de NÁUTICA da Marinha Mercante é o:', opts:['Capitão de Longo Curso','Capitão de Cabotagem','Oficial Superior de Máquinas','Primeiro Oficial de Náutica'], a:0, e:'Náutica: 2ON → 1ON → Capitão de Cabotagem → CAPITÃO DE LONGO CURSO (4 listras). Máquinas termina no Oficial Superior de Máquinas.'},
+  {q:'O Aspirante (aluno da Escola Naval) tem acesso aos círculos de oficiais:', opts:['excepcionalmente ou em reuniões sociais','permanentemente, como o Guarda-Marinha','nunca','apenas após o 3º ano'], a:0, e:'Aspirantes da EN, alunos do Colégio Naval e de órgãos de formação da reserva: acesso EXCEPCIONAL ou em reuniões sociais. Quem frequenta o círculo de subalternos é o GM/Asp-a-Of.'},
+  {q:'A continência (saudação militar) parte:', opts:['do militar de menor precedência hierárquica','do militar mais antigo','sempre do subordinado direto, apenas dentro da OM','de qualquer um, sem regra definida'], a:0, e:'RCont (Decreto 2.243/1997): a continência parte do militar de MENOR precedência; entre militares do mesmo grau, de quem primeiro avistar o outro. O superior é obrigado a retribuir.'},
+  {q:'Diz-se que a continência é IMPESSOAL porque:', opts:['dirige-se à autoridade ou ao símbolo, e não à pessoa','pode ser prestada por qualquer civil','não precisa ser retribuída','só é prestada em cerimônias'], a:0, e:'A continência é impessoal: presta-se à autoridade/símbolo (a Bandeira Nacional e o Hino Nacional têm direito a ela), não à pessoa que os representa.'},
+  {q:'Pelo art. 19 do Estatuto, os Aspirantes da Escola Naval e os Cadetes (AMAN/AFA) são hierarquicamente superiores:', opts:['aos Suboficiais e Subtenentes','aos Guardas-Marinha','aos Terceiros-Sargentos, aos quais são equiparados','a todas as praças'], a:0, e:'Art. 19, II: Aspirantes (EN), Cadetes (AMAN/AFA) e alunos do ITA/IME > Suboficiais e Subtenentes. Quem é equiparado ao 3º Sargento são os alunos do Colégio Naval e das Escolas Preparatórias.'},
+];
+
+// ---------------- tabs ----------------
+const tabFc = document.getElementById('tab-fc');
+const tabSim = document.getElementById('tab-sim');
+const panelFc = document.getElementById('panel-fc');
+const panelSim = document.getElementById('panel-sim');
+function selectTab(which) {
+  const fc = which === 'fc';
+  tabFc.setAttribute('aria-selected', fc);
+  tabSim.setAttribute('aria-selected', !fc);
+  panelFc.classList.toggle('hidden', !fc);
+  panelSim.classList.toggle('hidden', fc);
+}
+tabFc.addEventListener('click', () => selectTab('fc'));
+tabSim.addEventListener('click', () => selectTab('sim'));
+
+// ---------------- flashcards ----------------
+const fcCatSel = document.getElementById('fc-cat');
+const fcCard = document.getElementById('fc-card');
+const fcCatLabel = document.getElementById('fc-cat-label');
+const fcText = document.getElementById('fc-text');
+const fcHint = document.getElementById('fc-hint');
+const fcProgress = document.getElementById('fc-progress');
+const btnErrei = document.getElementById('fc-errei');
+const btnAcertei = document.getElementById('fc-acertei');
+const fcDone = document.getElementById('fc-done');
+const fcDoneStats = document.getElementById('fc-done-stats');
+
+const cats = [...new Set(CARDS.map(c => c.c))];
+for (const c of cats) {
+  const o = document.createElement('option');
+  o.value = c; o.textContent = c;
+  fcCatSel.appendChild(o);
+}
+
+let queue = [], flipped = false, mastered = 0, misses = 0, totalCards = 0;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildDeck() {
+  const cat = fcCatSel.value;
+  const cards = CARDS.filter(c => cat === 'all' || c.c === cat);
+  queue = shuffle([...cards]);
+  totalCards = queue.length;
+  mastered = 0; misses = 0;
+  fcDone.classList.add('hidden');
+  fcCard.classList.remove('hidden');
+  showCard();
+}
+
+function showCard() {
+  if (!queue.length) {
+    fcCard.classList.add('hidden');
+    btnErrei.disabled = true; btnAcertei.disabled = true;
+    fcDone.classList.remove('hidden');
+    fcDoneStats.textContent = totalCards + ' cartas dominadas · ' + misses + ' repetições no caminho';
+    fcProgress.textContent = '';
+    return;
+  }
+  flipped = false;
+  const card = queue[0];
+  fcCatLabel.textContent = card.c;
+  fcText.textContent = card.f;
+  fcText.className = 'front-text';
+  fcHint.textContent = 'clique ou aperte espaço para virar';
+  btnErrei.disabled = true; btnAcertei.disabled = true;
+  fcProgress.textContent = mastered + ' / ' + totalCards + ' dominadas · ' + queue.length + ' na fila';
+}
+
+function flip() {
+  const card = queue[0];
+  if (!card) return;
+  flipped = !flipped;
+  fcText.textContent = flipped ? card.b : card.f;
+  fcText.className = flipped ? 'back-text' : 'front-text';
+  fcHint.textContent = flipped ? 'marque abaixo se acertou' : 'clique ou aperte espaço para virar';
+  btnErrei.disabled = !flipped; btnAcertei.disabled = !flipped;
+}
+
+fcCard.addEventListener('click', flip);
+fcCard.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+});
+btnAcertei.addEventListener('click', () => { queue.shift(); mastered++; showCard(); });
+btnErrei.addEventListener('click', () => { const c = queue.shift(); queue.push(c); misses++; showCard(); });
+document.getElementById('fc-shuffle').addEventListener('click', () => { shuffle(queue); showCard(); });
+document.getElementById('fc-restart').addEventListener('click', buildDeck);
+fcCatSel.addEventListener('change', buildDeck);
+buildDeck();
+
+// ---------------- simulado ----------------
+const simQ = document.getElementById('sim-questions');
+const simStatus = document.getElementById('sim-status');
+const simResult = document.getElementById('sim-result');
+let order = [];
+
+function buildQuiz() {
+  simQ.innerHTML = '';
+  simResult.classList.add('hidden');
+  order = QUIZ.map(q => {
+    const idx = q.opts.map((_, i) => i);
+    shuffle(idx);
+    return { q, idx };
+  });
+  order.forEach((item, n) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.dataset.n = n;
+    const h = document.createElement('h3');
+    const qn = document.createElement('span');
+    qn.className = 'qn';
+    qn.textContent = (n + 1) + '.';
+    h.appendChild(qn);
+    h.appendChild(document.createTextNode(item.q.q));
+    block.appendChild(h);
+    item.idx.forEach(optIdx => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + n;
+      input.value = optIdx;
+      input.addEventListener('change', updateStatus);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(item.q.opts[optIdx]));
+      block.appendChild(label);
+    });
+    simQ.appendChild(block);
+  });
+  updateStatus();
+}
+
+function updateStatus() {
+  const answered = order.filter((_, n) => document.querySelector('input[name="q' + n + '"]:checked')).length;
+  simStatus.textContent = answered + ' de ' + order.length + ' respondidas';
+}
+
+document.getElementById('sim-grade').addEventListener('click', () => {
+  let score = 0;
+  order.forEach((item, n) => {
+    const block = simQ.querySelector('.q-block[data-n="' + n + '"]');
+    block.classList.remove('correct', 'wrong');
+    block.querySelectorAll('.expl').forEach(e => e.remove());
+    const picked = document.querySelector('input[name="q' + n + '"]:checked');
+    const pickedVal = picked ? Number(picked.value) : null;
+    const correct = pickedVal === item.q.a;
+    if (correct) score++;
+    block.classList.add(correct ? 'correct' : 'wrong');
+    block.querySelectorAll('.opt').forEach(label => {
+      const v = Number(label.querySelector('input').value);
+      label.classList.remove('right', 'picked-wrong');
+      if (v === item.q.a) label.classList.add('right');
+      else if (picked && v === pickedVal) label.classList.add('picked-wrong');
+    });
+    const expl = document.createElement('div');
+    expl.className = 'expl';
+    expl.textContent = item.q.e;
+    block.appendChild(expl);
+  });
+  const pct = Math.round(100 * score / order.length);
+  let verdict;
+  if (pct >= 90) verdict = 'Excelente — pronto para a prova! ⚓';
+  else if (pct >= 70) verdict = 'Bom resultado — revise as questões marcadas em vermelho.';
+  else if (pct >= 50) verdict = 'Na média — vale reler o guia e refazer o simulado.';
+  else verdict = 'Volte ao guia de estudo e tente de novo — você chega lá.';
+  simResult.innerHTML = '';
+  const scoreDiv = document.createElement('div');
+  scoreDiv.className = 'score';
+  scoreDiv.textContent = score + ' / ' + order.length + ' (' + pct + '%)';
+  const verdictDiv = document.createElement('div');
+  verdictDiv.className = 'verdict';
+  verdictDiv.textContent = verdict;
+  simResult.appendChild(scoreDiv);
+  simResult.appendChild(verdictDiv);
+  simResult.classList.remove('hidden');
+  simResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('sim-reset').addEventListener('click', buildQuiz);
+buildQuiz();
+</script>
+</main>
+
+</body></html>

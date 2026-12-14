@@ -1,0 +1,543 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Treino Organização da MB</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --ink: #1B2735;
+    --ink-soft: #4A5A6E;
+    --line: #D8DFE7;
+    --navy: #0E3A5F;
+    --navy-soft: #E8EEF5;
+    --brass: #A98A44;
+    --brass-soft: #F5EEDD;
+    --ok-bg: #E7F3EA;
+    --ok-line: #3E7A52;
+    --bad-bg: #F9E9E7;
+    --bad-line: #A44A3F;
+    --chip-bg: #0E3A5F;
+    --chip-ink: #F2F6FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C141E;
+      --surface: #121D2B;
+      --ink: #DCE4EE;
+      --ink-soft: #93A3B8;
+      --line: #24344A;
+      --navy: #7FAAD2;
+      --navy-soft: #16283C;
+      --brass: #CDAA61;
+      --brass-soft: #2A2415;
+      --ok-bg: #14281B;
+      --ok-line: #5FA878;
+      --bad-bg: #2C1815;
+      --bad-line: #C97A6E;
+      --chip-bg: #1D3B5C;
+      --chip-ink: #E4EDF6;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C141E;
+    --surface: #121D2B;
+    --ink: #DCE4EE;
+    --ink-soft: #93A3B8;
+    --line: #24344A;
+    --navy: #7FAAD2;
+    --navy-soft: #16283C;
+    --brass: #CDAA61;
+    --brass-soft: #2A2415;
+    --ok-bg: #14281B;
+    --ok-line: #5FA878;
+    --bad-bg: #2C1815;
+    --bad-line: #C97A6E;
+    --chip-bg: #1D3B5C;
+    --chip-ink: #E4EDF6;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.6;
+    margin: 0;
+    padding: 0 1.25rem 5rem;
+  }
+  main { max-width: 44rem; margin: 0 auto; }
+
+  header.masthead { padding: 3rem 0 1.5rem; border-bottom: 3px double var(--brass); margin-bottom: 1.5rem; }
+  .eyebrow { font-size: .72rem; letter-spacing: .18em; text-transform: uppercase; color: var(--brass); font-weight: 600; margin: 0 0 .6rem; }
+  h1 { font-size: clamp(1.5rem, 4vw, 2.1rem); margin: 0 0 .35rem; color: var(--navy); text-transform: uppercase; letter-spacing: .01em; text-wrap: balance; }
+  .sub { color: var(--ink-soft); margin: 0; font-size: .95rem; }
+
+  .tabs { display: flex; gap: .5rem; margin: 1.5rem 0; }
+  .tabs button {
+    flex: 1;
+    font: inherit;
+    font-weight: 700;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    font-size: .8rem;
+    padding: .7rem 1rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink-soft);
+    cursor: pointer;
+  }
+  .tabs button[aria-selected="true"] { background: var(--navy); border-color: var(--navy); color: var(--chip-ink); }
+  .tabs button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .hidden { display: none !important; }
+
+  /* ---------- Flashcards ---------- */
+  .fc-controls { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; margin-bottom: 1rem; }
+  .fc-controls select, .fc-controls button {
+    font: inherit; font-size: .85rem;
+    padding: .45rem .8rem;
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    background: var(--surface);
+    color: var(--ink);
+    cursor: pointer;
+  }
+  .fc-controls button:hover, .fc-controls select:hover { border-color: var(--navy); }
+  .fc-controls button:focus-visible, .fc-controls select:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .fc-progress { margin-left: auto; font-size: .82rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+
+  .card {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 4px solid var(--brass);
+    border-radius: 10px;
+    min-height: 15rem;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    justify-content: center;
+    text-align: center;
+    padding: 2rem 1.5rem;
+    cursor: pointer;
+    user-select: none;
+    transition: transform .15s ease;
+  }
+  @media (prefers-reduced-motion: reduce) { .card { transition: none; } }
+  .card:active { transform: scale(.99); }
+  .card .cat {
+    font-size: .68rem; font-weight: 700;
+    letter-spacing: .16em; text-transform: uppercase;
+    color: var(--brass); margin-bottom: 1rem;
+  }
+  .card .front-text { font-size: 2rem; font-weight: 700; color: var(--navy); letter-spacing: .02em; }
+  .card .back-text { font-size: 1.05rem; color: var(--ink); max-width: 34rem; }
+  .card .hint { margin-top: 1.25rem; font-size: .75rem; color: var(--ink-soft); }
+
+  .fc-judge { display: flex; gap: .6rem; margin-top: 1rem; }
+  .fc-judge button {
+    flex: 1; font: inherit; font-weight: 700; font-size: .9rem;
+    padding: .75rem; border-radius: 8px; cursor: pointer; border: 1px solid;
+  }
+  .fc-judge .errei { background: var(--bad-bg); border-color: var(--bad-line); color: var(--bad-line); }
+  .fc-judge .acertei { background: var(--ok-bg); border-color: var(--ok-line); color: var(--ok-line); }
+  .fc-judge button:disabled { opacity: .4; cursor: default; }
+  .fc-judge button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+
+  .fc-done {
+    background: var(--navy-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 2rem;
+    text-align: center;
+  }
+  .fc-done .big { font-size: 1.4rem; font-weight: 700; color: var(--navy); margin-bottom: .5rem; }
+
+  /* ---------- Simulado ---------- */
+  .sim-status {
+    position: sticky; top: 0; z-index: 5;
+    background: var(--bg);
+    padding: .6rem 0;
+    font-size: .85rem;
+    color: var(--ink-soft);
+    font-variant-numeric: tabular-nums;
+    border-bottom: 1px solid var(--line);
+    margin-bottom: 1rem;
+  }
+  .q-block {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 8px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 1rem;
+  }
+  .q-block.correct { border-color: var(--ok-line); }
+  .q-block.wrong { border-color: var(--bad-line); }
+  .q-block h3 { margin: 0 0 .6rem; font-size: .95rem; color: var(--ink); line-height: 1.45; }
+  .q-block h3 .qn { color: var(--brass); font-variant-numeric: tabular-nums; margin-right: .4rem; }
+  .opt { display: flex; gap: .55rem; align-items: flex-start; padding: .4rem .5rem; border-radius: 6px; cursor: pointer; font-size: .9rem; }
+  .opt:hover { background: var(--navy-soft); }
+  .opt input { margin-top: .25rem; accent-color: var(--navy); }
+  .opt.right { background: var(--ok-bg); }
+  .opt.picked-wrong { background: var(--bad-bg); }
+  .expl {
+    margin-top: .6rem; padding: .6rem .8rem;
+    background: var(--navy-soft); border-left: 3px solid var(--brass);
+    border-radius: 0 6px 6px 0; font-size: .85rem;
+  }
+  .sim-actions { display: flex; gap: .6rem; margin: 1.5rem 0; }
+  .sim-actions button {
+    font: inherit; font-weight: 700; font-size: .95rem;
+    padding: .8rem 1.4rem; border-radius: 8px; cursor: pointer;
+    border: 1px solid var(--navy);
+    background: var(--navy); color: var(--chip-ink);
+  }
+  .sim-actions button.ghost { background: var(--surface); color: var(--navy); }
+  .sim-actions button:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; }
+  .sim-result {
+    background: var(--navy-soft);
+    border: 1px solid var(--line);
+    border-radius: 10px;
+    padding: 1.5rem;
+    text-align: center;
+    margin-bottom: 1.5rem;
+  }
+  .sim-result .score { font-size: 2.2rem; font-weight: 700; color: var(--navy); font-variant-numeric: tabular-nums; }
+  .sim-result .verdict { color: var(--ink-soft); margin-top: .3rem; }
+</style>
+
+<main>
+<header class="masthead">
+  <p class="eyebrow">Formação Militar Naval · 2026 · Cap. 1 · U.E. 9.0</p>
+  <h1>Treino Organização da MB</h1>
+  <p class="sub">Flashcards de siglas e simulado de múltipla escolha, gerados a partir da aula.</p>
+</header>
+
+<div class="tabs" role="tablist">
+  <button id="tab-fc" role="tab" aria-selected="true" aria-controls="panel-fc">🎴 Flashcards</button>
+  <button id="tab-sim" role="tab" aria-selected="false" aria-controls="panel-sim">📝 Simulado</button>
+</div>
+
+<!-- ================= FLASHCARDS ================= -->
+<section id="panel-fc" role="tabpanel" aria-labelledby="tab-fc">
+  <div class="fc-controls">
+    <select id="fc-cat" aria-label="Categoria">
+      <option value="all">Todas as categorias</option>
+    </select>
+    <button id="fc-shuffle" type="button">Embaralhar</button>
+    <button id="fc-restart" type="button">Reiniciar</button>
+    <span class="fc-progress" id="fc-progress"></span>
+  </div>
+  <div class="card" id="fc-card" tabindex="0" role="button" aria-label="Virar carta">
+    <div class="cat" id="fc-cat-label"></div>
+    <div id="fc-text" class="front-text"></div>
+    <div class="hint" id="fc-hint">clique ou aperte espaço para virar</div>
+  </div>
+  <div class="fc-judge">
+    <button class="errei" id="fc-errei" type="button" disabled>✗ Errei — repetir depois</button>
+    <button class="acertei" id="fc-acertei" type="button" disabled>✓ Acertei</button>
+  </div>
+  <div class="fc-done hidden" id="fc-done">
+    <div class="big">Baralho dominado! ⚓</div>
+    <div id="fc-done-stats"></div>
+  </div>
+</section>
+
+<!-- ================= SIMULADO ================= -->
+<section id="panel-sim" role="tabpanel" aria-labelledby="tab-sim" class="hidden">
+  <div class="sim-status" id="sim-status"></div>
+  <div class="sim-result hidden" id="sim-result"></div>
+  <div id="sim-questions"></div>
+  <div class="sim-actions">
+    <button id="sim-grade" type="button">Corrigir simulado</button>
+    <button id="sim-reset" type="button" class="ghost">Refazer</button>
+  </div>
+</section>
+
+<script>
+// ---------------- dados: flashcards ----------------
+const CARDS = [
+  {c:'ODG e ODS', f:'EMA', b:'Estado-Maior da Armada — Órgão de Direção-Geral (ODG). Mais importante órgão de planejamento da MB; faz as ligações administrativas com a Administração Pública. O CEMA é o substituto eventual do CM.'},
+  {c:'ODG e ODS', f:'ComOpNav', b:'Comando de Operações Navais — o ODS OPERATIVO da MB: coordena, orienta, planeja e controla o aprestamento das Forças Navais, Aeronavais e de Fuzileiros Navais para o emprego do Poder Naval.'},
+  {c:'ODG e ODS', f:'SGM', b:'Secretaria-Geral da Marinha — ODS: Orçamento, Economia e Finanças, Logística (Abastecimento), Administração Geral e Documentação.'},
+  {c:'ODG e ODS', f:'DGMM', b:'Diretoria-Geral do Material da Marinha — ODS: material e TI; projetos, construção, aquisição e manutenção dos meios navais e aeronavais.'},
+  {c:'ODG e ODS', f:'DGPM', b:'Diretoria-Geral do Pessoal da Marinha — ODS: Política, Formação, Assistência e Controle da Distribuição do Pessoal.'},
+  {c:'ODG e ODS', f:'DGN', b:'Diretoria-Geral de Navegação — ODS: segurança da navegação, hidrografia, oceanografia e meteorologia; supervisiona a Marinha Mercante. DPC e DHN (subordinadas) executam grande parte das atividades subsidiárias.'},
+  {c:'ODG e ODS', f:'DGDNTM', b:'Diretoria-Geral de Desenvolvimento Nuclear e Tecnológico da Marinha — ODS: ciência, tecnologia e inovação; PROSUB e Programa Nuclear da Marinha (CTMRJ, CTMSP, COGESN).'},
+  {c:'ODG e ODS', f:'CGCFN', b:'Comando-Geral do Corpo de Fuzileiros Navais — ODS: apoio específico às Forças e Unidades de FN (doutrina, meios, pessoal). Atenção: as OM operativas de FN subordinam-se ao ComOpNav!'},
+  {c:'Colegiados', f:'Almirantado', b:'Órgão de Assessoramento Superior — Almirantes-de-Esquadra da ativa, convocado e presidido pelo CM. Como Alto Comando da Marinha, processa as promoções.'},
+  {c:'Colegiados', f:'CAL', b:'Conselho de Almirantes — assessora o CM em assuntos relevantes apresentados por membros do Almirantado. Constituído pelos Almirantes em serviço ativo; presidido pelo CM.'},
+  {c:'Colegiados', f:'CPO', b:'Comissão de Promoções de Oficiais — subordinada diretamente ao CM, caráter permanente, presidida pelo CEMA. Promoções por antiguidade, merecimento e (1ª fase) escolha.'},
+  {c:'Colegiados', f:'COFAMAR', b:'Conselho Financeiro e Administrativo da Marinha.'},
+  {c:'Colegiados', f:'CONCITEM', b:'Conselho de Ciência e Tecnologia da Marinha — presidido pelo CEMA.'},
+  {c:'Colegiados', f:'COPLAN', b:'Conselho do Plano Diretor — presidido pelo CEMA.'},
+  {c:'Colegiados', f:'COPLAPE', b:'Conselho do Planejamento de Pessoal — presidido pelo CEMA.'},
+  {c:'Colegiados', f:'COTIM', b:'Conselho de Tecnologia da Informação da Marinha.'},
+  {c:'Colegiados', f:'CEUM', b:'Comissão para Estudos dos Uniformes da Marinha.'},
+  {c:'Assistência direta', f:'GCM', b:'Gabinete do Comandante da Marinha — assessora o CM, prepara documentos e expediente, acompanha projetos de interesse no Congresso Nacional.'},
+  {c:'Assistência direta', f:'CIM', b:'Centro de Inteligência da Marinha — produção e salvaguarda de conhecimentos de interesse da MB, no mais alto nível; assessoria social ao CM.'},
+  {c:'Assistência direta', f:'PEM', b:'Procuradoria Especial da Marinha — zela, PERANTE O TRIBUNAL MARÍTIMO, pela observância da Constituição e das leis nas atividades marítimas, fluviais e lacustres.'},
+  {c:'Assistência direta', f:'SECIRM', b:'Secretaria da Comissão Interministerial para os Recursos do Mar — a CIRM (coordenada pelo CM) conduz a PSRM e gerencia o PROANTAR.'},
+  {c:'Assistência direta', f:'CCSM', b:'Centro de Comunicação Social da Marinha — atividades de comunicação social da MB.'},
+  {c:'Assistência direta', f:'CCIMAR', b:'Centro de Controle Interno da Marinha — controle interno do Comando da Marinha; supervisão técnica da Secretaria de Controle Interno do MD.'},
+  {c:'Assistência direta', f:'SecNSNQ', b:'Secretaria Naval de Segurança Nuclear e Qualidade. Atenção: os slides a contam entre 8 órgãos de assistência direta, mas a FI traz só 6 (CCSM, CIM, GCM, CCIMAR, PEM e SECIRM), sem ela.'},
+  {c:'Autônomo e vinculadas', f:'TM', b:'Tribunal Marítimo — órgão AUTÔNOMO vinculado ao Comando da MB, jurisdição nacional. Julga acidentes e fatos da navegação + Registro Geral de embarcações e armadores. 7 juízes; penas ADMINISTRATIVAS.'},
+  {c:'Autônomo e vinculadas', f:'EMGEPRON', b:'Empresa Gerencial de Projetos Navais — empresa pública, de DIREITO PRIVADO, independente. Promove a Indústria Militar Naval; gerencia projetos e material militar naval.'},
+  {c:'Autônomo e vinculadas', f:'AMAZUL', b:'Amazônia Azul Tecnologias de Defesa S.A. — tecnologias sensíveis do PNM, PROSUB e PNB. Missão primordial: viabilizar o submarino de propulsão nuclear.'},
+  {c:'Diretorias Especializadas', f:'DEnsM', b:'Diretoria de Ensino da Marinha — subordinada à DGPM. Formação, especialização, aperfeiçoamento, instrução e adestramento.'},
+  {c:'Diretorias Especializadas', f:'DEN', b:'Diretoria de Engenharia Naval — subordinada à DGMM. Construção, manutenção e reparos de meios.'},
+  {c:'Diretorias Especializadas', f:'DSM', b:'Diretoria de Saúde da Marinha — subordinada à DGPM. Sistema de Saúde da Marinha.'},
+  {c:'Diretorias Especializadas', f:'DAbM', b:'Diretoria de Abastecimento da Marinha — subordinada à SGM. Órgão de Direção Gerencial do SAbM: viaturas, material comum, gêneros, fardamento.'},
+  {c:'Diretorias Especializadas', f:'DCTIM', b:'Diretoria de Comunicações e Tecnologia da Informação da Marinha — subordinada à DGMM. SISCOM, defesa cibernética, governança de TI.'},
+  {c:'Diretorias Especializadas', f:'DPC', b:'Diretoria de Portos e Costas — subordinada à DGN. Marinha Mercante, segurança do tráfego aquaviário, prevenção da poluição, fiscalização de leis no mar.'},
+  {c:'Diretorias Especializadas', f:'DAerM', b:'Diretoria de Aeronáutica da Marinha — subordinada à DGMM. Atividades normativas, técnicas e gerenciais da Aviação Naval.'},
+  {c:'Diretorias Especializadas', f:'DHN', b:'Diretoria de Hidrografia e Navegação — subordinada à DGN. Hidrografia, oceanografia, cartografia, meteorologia, sinalização náutica.'},
+  {c:'Diretorias Especializadas', f:'DSAM', b:'Diretoria de Sistemas de Armas da Marinha — subordinada à DGMM. Sistemas de Armas e de Comando e Controle.'},
+  {c:'Diretorias Especializadas', f:'DAdM', b:'Diretoria de Administração da Marinha — subordinada à SGM. Gestão administrativa, licitações, patrimônio imobiliário, estatística.'},
+  {c:'Diretorias Especializadas', f:'DFM', b:'Diretoria de Finanças da Marinha — subordinada à SGM. Administração financeira, contabilidade e pagamento de pessoal.'},
+  {c:'Diretorias Especializadas', f:'DPM', b:'Diretoria do Pessoal da Marinha — subordinada à DGPM. Carreira, movimentação, justiça e disciplina do pessoal MILITAR.'},
+  {c:'Diretorias Especializadas', f:'DPCvM', b:'Diretoria do Pessoal Civil da Marinha — subordinada à DGPM. Carreira, movimentação, justiça e disciplina do pessoal CIVIL.'},
+  {c:'Diretorias Especializadas', f:'DASM', b:'Diretoria de Assistência Social da Marinha — subordinada à DGPM. Qualidade de vida de militares, civis, dependentes e pensionistas.'},
+  {c:'Conceitos e MD', f:'OM', b:'Organização Militar — denominação genérica de unidade de tropa, repartição, estabelecimento, navio, base, arsenal ou qualquer outra unidade administrativa, tática ou operativa das FA.'},
+  {c:'Conceitos e MD', f:'TMFT', b:'Tabela Mestra de Força de Trabalho — define efetivos e funções da OM (administrativa e operativa).'},
+  {c:'Conceitos e MD', f:'OGSA', b:'Ordenança Geral do Serviço da Armada — organiza tanto a Organização Administrativa quanto a Organização de Combate de bordo.'},
+  {c:'Conceitos e MD', f:'Aprestamento', b:'Conjunto de medidas de prontificação ou preparo de uma força (instrução, adestramento, pessoal, material, logística) para emprego A QUALQUER MOMENTO.'},
+  {c:'Conceitos e MD', f:'MPVF', b:'As 4 características do Poder Naval: Mobilidade, Permanência, Versatilidade e Flexibilidade.'},
+  {c:'Conceitos e MD', f:'FFE', b:'Força de Fuzileiros da Esquadra — um dos principais vetores de projeção do Poder Naval sobre terra; prepara e provê GptOpFuzNav.'},
+  {c:'Conceitos e MD', f:'CMiD', b:'Conselho Militar de Defesa — órgão da estrutura básica do Ministério da Defesa.'},
+  {c:'Conceitos e MD', f:'EMCFA', b:'Estado-Maior Conjunto das Forças Armadas — órgão da estrutura básica do MD.'},
+  {c:'Conceitos e MD', f:'SEORI · SEPROD · SEPESD', b:'Secretarias do MD: Organização Institucional · Produtos de Defesa · Pessoal, Ensino, Saúde e Desporto.'},
+  {c:'Conceitos e MD', f:'PND', b:'Política Nacional de Defesa — o Poder Naval contribui para os objetivos nela identificados.'},
+  {c:'Conceitos e MD', f:'PROANTAR', b:'Programa Antártico Brasileiro — gerenciado pela CIRM (secretariada pela SECIRM).'},
+  {c:'Conceitos e MD', f:'MRCC', b:'Maritime Rescue Coordination Center — centros de coordenação de Busca e Salvamento (SAR) ligados aos Distritos Navais.'},
+  {c:'Conceitos e MD', f:'PATNAV · INSPNAV', b:'Patrulha Naval e Inspeção Naval — tarefas dos Comandos de Distritos Navais.'},
+];
+
+// ---------------- dados: simulado ----------------
+// a = índice da correta em opts
+const QUIZ = [
+  {q:'Segundo a Constituição, as Forças Armadas são instituições nacionais:', opts:['permanentes e regulares','temporárias e regulares','permanentes e voluntárias','federais e transitórias'], a:0, e:'FA = instituições nacionais PERMANENTES e REGULARES, organizadas com base na hierarquia e na disciplina.'},
+  {q:'As Forças Armadas são organizadas com base na:', opts:['hierarquia e disciplina','antiguidade e mérito','ordem e obediência','lealdade e honra'], a:0, e:'Hierarquia e disciplina são as bases constitucionais da organização das FA.'},
+  {q:'A autoridade suprema das Forças Armadas é:', opts:['o Presidente da República','o Ministro da Defesa','o Comandante da Marinha','o Chefe do EMCFA'], a:0, e:'As FA estão sob autoridade suprema do Presidente da República.'},
+  {q:'O Ministério da Defesa é:', opts:['órgão da administração direta, com a direção superior das FA','autarquia federal vinculada à Presidência','entidade da administração indireta','órgão consultivo do Congresso Nacional'], a:0, e:'O MD é órgão da administração direta e tem a seu cargo a direção superior das Forças Armadas.'},
+  {q:'A missão BÁSICA da MB é:', opts:['preparar e empregar o Poder Naval, a fim de contribuir para a defesa da Pátria','garantir a lei e a ordem em todo o território','apoiar a Política Externa brasileira','controlar a Marinha Mercante nacional'], a:0, e:'A missão básica resume-se a preparar e empregar o Poder Naval para contribuir para a defesa da Pátria; os demais itens integram a missão completa ou as atribuições subsidiárias.'},
+  {q:'O Poder Nacional manifesta-se em cinco expressões:', opts:['política, econômica, psicossocial, militar e científico-tecnológica','política, jurídica, social, militar e industrial','executiva, legislativa, judiciária, militar e econômica','naval, terrestre, aérea, espacial e cibernética'], a:0, e:'As 5 expressões: política, econômica, psicossocial, militar e científico-tecnológica.'},
+  {q:'O Poder Marítimo é:', opts:['a projeção do Poder Nacional para a utilização do mar e das águas interiores','o conjunto dos navios de guerra do país','sinônimo de Poder Naval','a soma das marinhas mercante e de guerra apenas'], a:0, e:'Poder Marítimo = projeção do Poder Nacional, integrando os recursos da Nação para utilizar o mar e as águas interiores (ação política/militar + desenvolvimento econômico-social).'},
+  {q:'NÃO é elemento do Poder Marítimo:', opts:['a indústria aeroespacial','a Marinha Mercante','a indústria de pesca','a infraestrutura hidroviária'], a:0, e:'Os 9 elementos incluem indústrias de pesca, naval e bélica, infraestrutura hidroviária, Marinha Mercante, pessoal, P&D, exploração dos recursos do mar e o Poder Naval — não a indústria aeroespacial.'},
+  {q:'No Brasil, o Poder Naval é exercido:', opts:['pela Marinha do Brasil','pelo Ministério da Defesa','pela EMGEPRON','pelo EMCFA'], a:0, e:'O Poder Naval é exercido pela MB.'},
+  {q:'"Capacidade de regular o poder de destruição e alterar a postura militar, mantendo aptidão para ampla gama de tarefas" define:', opts:['versatilidade','flexibilidade','mobilidade','permanência'], a:0, e:'Versatilidade = regular o poder de destruição e alterar a postura militar.'},
+  {q:'"Capacidade de organizar grupamentos operativos de diferentes valores, em função da missão" define:', opts:['flexibilidade','versatilidade','permanência','mobilidade'], a:0, e:'Flexibilidade = organizar grupamentos operativos de diferentes valores.'},
+  {q:'"Operar continuamente, com independência e por longos períodos, em áreas distantes e de grandes dimensões" define:', opts:['permanência','mobilidade','versatilidade','flexibilidade'], a:0, e:'Permanência = operar continuamente, com independência, por longos períodos, em áreas distantes.'},
+  {q:'A atribuição subsidiária GERAL das FA (LC 97/1999) é:', opts:['cooperar com o desenvolvimento nacional e a defesa civil','executar a Inspeção Naval','prover a segurança da navegação aquaviária','orientar a Marinha Mercante'], a:0, e:'A atribuição geral (comum às 3 Forças) é cooperar com o desenvolvimento nacional e a defesa civil. As demais são atribuições específicas da MB.'},
+  {q:'NÃO é atribuição subsidiária específica da MB:', opts:['formular a política naval e a doutrina militar naval','orientar e controlar a Marinha Mercante','prover a segurança da navegação aquaviária','executar a Inspeção Naval'], a:0, e:'Formular a política naval é COMPETÊNCIA do Comando da Marinha (estrutura regimental do MD), não atribuição subsidiária.'},
+  {q:'São características de toda OM:', opts:['denominação oficial, estrutura administrativa e Tabela de Lotação','regulamento, regimento e ordenança','missão, visão e valores','ato de criação, bandeira e lema'], a:0, e:'Toda OM tem denominação oficial, estrutura administrativa e Tabela de Lotação (TL).'},
+  {q:'Na OM ADMINISTRATIVA, missão/organização/estrutura e atribuições/deveres funcionais constam, respectivamente:', opts:['no Regulamento e no Regimento Interno','no Regimento Interno e no Regulamento','na TMFT e no Ato de Criação','na Organização Administrativa e na de Combate'], a:0, e:'Regulamento → missão, organização, estrutura; Regimento Interno → atribuições e deveres funcionais.'},
+  {q:'A OM OPERATIVA passa a existir por meio de:', opts:['Ato de Incorporação','Ato de Criação','Decreto de Comissionamento','Portaria de Ativação'], a:0, e:'OM operativa: Ato de Incorporação (a administrativa surge por Ato de Criação).'},
+  {q:'A Organização Administrativa e a Organização de Combate de bordo são organizadas pela:', opts:['OGSA — Ordenança Geral do Serviço da Armada','TMFT','Doutrina Básica da Marinha','Lei Complementar 97/1999'], a:0, e:'Ambas são organizadas pela OGSA.'},
+  {q:'Na Organização de COMBATE, as prioridades do comando são:', opts:['combater, navegar e flutuar','navegar, abastecer e comunicar','flutuar, administrar e manobrar','atacar, defender e recuar'], a:0, e:'Na OC o comandante dirige do passadiço/CIC/COC com as prioridades: combater, navegar e flutuar.'},
+  {q:'A estrutura regimental do Comando da Marinha está prevista no:', opts:['Decreto nº 5.417/2005','Decreto nº 2.180/1954','Lei Complementar nº 97/1999','Decreto nº 9.570/2018'], a:0, e:'Decreto nº 5.417, de 13 de abril de 2005. (A Lei 2.180/54 trata do Tribunal Marítimo; a LC 97/99, das atribuições das FA.)'},
+  {q:'Quantos Órgãos de Direção Setorial (ODS) possui a MB?', opts:['7','8','5','9'], a:0, e:'São 7 ODS: ComOpNav, SGM, DGMM, DGPM, DGDNTM, DGN e CGCFN.'},
+  {q:'O ODS OPERATIVO da MB é:', opts:['o ComOpNav','o CGCFN','o EMA','a DGN'], a:0, e:'O Comando de Operações Navais é o ODS operativo (o EMA é ODG, não ODS).'},
+  {q:'As OM OPERATIVAS dos Fuzileiros Navais subordinam-se:', opts:['ao ComOpNav','ao CGCFN','à FFE','ao CMatFN'], a:0, e:'Pegadinha clássica: as OM operativas de FN subordinam-se ao ComOpNav; o CGCFN faz o apoio específico (doutrina, meios, pessoal).'},
+  {q:'O substituto eventual do Comandante da Marinha é:', opts:['o Chefe do Estado-Maior da Armada (CEMA)','o Comandante de Operações Navais','o Secretário-Geral da Marinha','o Almirante mais antigo do CAL'], a:0, e:'O CEMA substitui o CM em seus afastamentos e impedimentos.'},
+  {q:'NÃO é competência do EMA:', opts:['julgar os acidentes e fatos da navegação','planejar a logística naval','elaborar a doutrina, a política e o planejamento estratégico','planejar a mobilização marítima'], a:0, e:'Julgar acidentes da navegação é atribuição do Tribunal Marítimo.'},
+  {q:'As diretorias subordinadas à DGN responsáveis por grande parte das atividades subsidiárias da MB são:', opts:['DPC e DHN','DPC e DAerM','DHN e DSAM','DEnsM e DSM'], a:0, e:'Diretoria de Portos e Costas (DPC) e Diretoria de Hidrografia e Navegação (DHN).'},
+  {q:'O Almirantado é constituído:', opts:['pelos Almirantes-de-Esquadra da ativa','por todos os Almirantes em serviço ativo','pelos 7 titulares dos ODS','pelos oficiais-generais da reserva'], a:0, e:'Almirantado = Almirantes-de-Esquadra DA ATIVA (o CAL é que reúne os Almirantes em serviço ativo).'},
+  {q:'A Comissão de Promoções de Oficiais (CPO) é presidida:', opts:['pelo CEMA','pelo Comandante da Marinha','pelo Diretor-Geral do Pessoal','pelo Presidente da República'], a:0, e:'A CPO é subordinada ao CM, mas presidida pelo CEMA.'},
+  {q:'Sobre o Tribunal Marítimo, é correto afirmar:', opts:['tem 7 juízes e aplica penas administrativas','tem 9 juízes e aplica penas criminais','integra o Poder Judiciário','seus juízes são eleitos pelo Almirantado'], a:0, e:'TM: 7 juízes nomeados pelo Presidente da República (proposta do CM); penas administrativas — crime vai para a justiça comum.'},
+  {q:'A entidade vinculada cuja missão primordial é viabilizar o submarino de propulsão nuclear é:', opts:['a AMAZUL','a EMGEPRON','a COGESN','o CTMSP'], a:0, e:'AMAZUL — tecnologias sensíveis do PNM, PROSUB e PNB. (A EMGEPRON promove a indústria militar naval.)'},
+  {q:'A sede do 6º Distrito Naval é:', opts:['Ladário','Manaus','Rio Grande','Brasília'], a:0, e:'6º DN = Ladário (MT/MS). Manaus é o 9º, Rio Grande o 5º, Brasília o 7º.'},
+  {q:'NÃO possuem Base Naval / Estação Naval os Distritos:', opts:['7º e 8º','6º e 9º','2º e 3º','4º e 5º'], a:0, e:'7º DN (Brasília) e 8º DN (São Paulo) não possuem Base Naval/Estação Naval.'},
+  {q:'A hidrovia do rio São Francisco A MONTANTE da hidrelétrica de Paulo Afonso pertence ao:', opts:['2º DN','3º DN','1º DN','7º DN'], a:0, e:'A montante → 2º DN (Salvador); a jusante → 3º DN (Natal).'},
+  {q:'A missão da FFE é:', opts:['preparar e prover GptOpFuzNav para operações e ações de guerra naval','defender as instalações da Ilha das Cobras','formar os fuzileiros navais recém-incorporados','patrulhar a Amazônia Azul'], a:0, e:'FFE: preparar e prover Grupamentos Operativos de Fuzileiros Navais (GptOpFuzNav) para operações e ações de guerra naval e demais situações previstas na Doutrina Básica da Marinha.'},
+];
+
+// ---------------- tabs ----------------
+const tabFc = document.getElementById('tab-fc');
+const tabSim = document.getElementById('tab-sim');
+const panelFc = document.getElementById('panel-fc');
+const panelSim = document.getElementById('panel-sim');
+function selectTab(which) {
+  const fc = which === 'fc';
+  tabFc.setAttribute('aria-selected', fc);
+  tabSim.setAttribute('aria-selected', !fc);
+  panelFc.classList.toggle('hidden', !fc);
+  panelSim.classList.toggle('hidden', fc);
+}
+tabFc.addEventListener('click', () => selectTab('fc'));
+tabSim.addEventListener('click', () => selectTab('sim'));
+
+// ---------------- flashcards ----------------
+const fcCatSel = document.getElementById('fc-cat');
+const fcCard = document.getElementById('fc-card');
+const fcCatLabel = document.getElementById('fc-cat-label');
+const fcText = document.getElementById('fc-text');
+const fcHint = document.getElementById('fc-hint');
+const fcProgress = document.getElementById('fc-progress');
+const btnErrei = document.getElementById('fc-errei');
+const btnAcertei = document.getElementById('fc-acertei');
+const fcDone = document.getElementById('fc-done');
+const fcDoneStats = document.getElementById('fc-done-stats');
+
+const cats = [...new Set(CARDS.map(c => c.c))];
+for (const c of cats) {
+  const o = document.createElement('option');
+  o.value = c; o.textContent = c;
+  fcCatSel.appendChild(o);
+}
+
+let queue = [], flipped = false, mastered = 0, misses = 0, totalCards = 0;
+
+function shuffle(arr) {
+  for (let i = arr.length - 1; i > 0; i--) {
+    const j = Math.floor(Math.random() * (i + 1));
+    [arr[i], arr[j]] = [arr[j], arr[i]];
+  }
+  return arr;
+}
+
+function buildDeck() {
+  const cat = fcCatSel.value;
+  const cards = CARDS.filter(c => cat === 'all' || c.c === cat);
+  queue = shuffle([...cards]);
+  totalCards = queue.length;
+  mastered = 0; misses = 0;
+  fcDone.classList.add('hidden');
+  fcCard.classList.remove('hidden');
+  showCard();
+}
+
+function showCard() {
+  if (!queue.length) {
+    fcCard.classList.add('hidden');
+    btnErrei.disabled = true; btnAcertei.disabled = true;
+    fcDone.classList.remove('hidden');
+    fcDoneStats.textContent = totalCards + ' cartas dominadas · ' + misses + ' repetições no caminho';
+    fcProgress.textContent = '';
+    return;
+  }
+  flipped = false;
+  const card = queue[0];
+  fcCatLabel.textContent = card.c;
+  fcText.textContent = card.f;
+  fcText.className = 'front-text';
+  fcHint.textContent = 'clique ou aperte espaço para virar';
+  btnErrei.disabled = true; btnAcertei.disabled = true;
+  fcProgress.textContent = mastered + ' / ' + totalCards + ' dominadas · ' + queue.length + ' na fila';
+}
+
+function flip() {
+  const card = queue[0];
+  if (!card) return;
+  flipped = !flipped;
+  fcText.textContent = flipped ? card.b : card.f;
+  fcText.className = flipped ? 'back-text' : 'front-text';
+  fcHint.textContent = flipped ? 'marque abaixo se acertou' : 'clique ou aperte espaço para virar';
+  btnErrei.disabled = !flipped; btnAcertei.disabled = !flipped;
+}
+
+fcCard.addEventListener('click', flip);
+fcCard.addEventListener('keydown', e => {
+  if (e.key === ' ' || e.key === 'Enter') { e.preventDefault(); flip(); }
+});
+btnAcertei.addEventListener('click', () => { queue.shift(); mastered++; showCard(); });
+btnErrei.addEventListener('click', () => { const c = queue.shift(); queue.push(c); misses++; showCard(); });
+document.getElementById('fc-shuffle').addEventListener('click', () => { shuffle(queue); showCard(); });
+document.getElementById('fc-restart').addEventListener('click', buildDeck);
+fcCatSel.addEventListener('change', buildDeck);
+buildDeck();
+
+// ---------------- simulado ----------------
+const simQ = document.getElementById('sim-questions');
+const simStatus = document.getElementById('sim-status');
+const simResult = document.getElementById('sim-result');
+let order = [];
+
+function buildQuiz() {
+  simQ.innerHTML = '';
+  simResult.classList.add('hidden');
+  order = QUIZ.map(q => {
+    const idx = q.opts.map((_, i) => i);
+    shuffle(idx);
+    return { q, idx };
+  });
+  order.forEach((item, n) => {
+    const block = document.createElement('div');
+    block.className = 'q-block';
+    block.dataset.n = n;
+    const h = document.createElement('h3');
+    const qn = document.createElement('span');
+    qn.className = 'qn';
+    qn.textContent = (n + 1) + '.';
+    h.appendChild(qn);
+    h.appendChild(document.createTextNode(item.q.q));
+    block.appendChild(h);
+    item.idx.forEach(optIdx => {
+      const label = document.createElement('label');
+      label.className = 'opt';
+      const input = document.createElement('input');
+      input.type = 'radio';
+      input.name = 'q' + n;
+      input.value = optIdx;
+      input.addEventListener('change', updateStatus);
+      label.appendChild(input);
+      label.appendChild(document.createTextNode(item.q.opts[optIdx]));
+      block.appendChild(label);
+    });
+    simQ.appendChild(block);
+  });
+  updateStatus();
+}
+
+function updateStatus() {
+  const answered = order.filter((_, n) => document.querySelector('input[name="q' + n + '"]:checked')).length;
+  simStatus.textContent = answered + ' de ' + order.length + ' respondidas';
+}
+
+document.getElementById('sim-grade').addEventListener('click', () => {
+  let score = 0;
+  order.forEach((item, n) => {
+    const block = simQ.querySelector('.q-block[data-n="' + n + '"]');
+    block.classList.remove('correct', 'wrong');
+    block.querySelectorAll('.expl').forEach(e => e.remove());
+    const picked = document.querySelector('input[name="q' + n + '"]:checked');
+    const pickedVal = picked ? Number(picked.value) : null;
+    const correct = pickedVal === item.q.a;
+    if (correct) score++;
+    block.classList.add(correct ? 'correct' : 'wrong');
+    block.querySelectorAll('.opt').forEach(label => {
+      const v = Number(label.querySelector('input').value);
+      label.classList.remove('right', 'picked-wrong');
+      if (v === item.q.a) label.classList.add('right');
+      else if (picked && v === pickedVal) label.classList.add('picked-wrong');
+    });
+    const expl = document.createElement('div');
+    expl.className = 'expl';
+    expl.textContent = item.q.e;
+    block.appendChild(expl);
+  });
+  const pct = Math.round(100 * score / order.length);
+  let verdict;
+  if (pct >= 90) verdict = 'Excelente — pronto para a prova! ⚓';
+  else if (pct >= 70) verdict = 'Bom resultado — revise as questões marcadas em vermelho.';
+  else if (pct >= 50) verdict = 'Na média — vale reler o guia e refazer o simulado.';
+  else verdict = 'Volte ao guia de estudo e tente de novo — você chega lá.';
+  simResult.innerHTML = '';
+  const scoreDiv = document.createElement('div');
+  scoreDiv.className = 'score';
+  scoreDiv.textContent = score + ' / ' + order.length + ' (' + pct + '%)';
+  const verdictDiv = document.createElement('div');
+  verdictDiv.className = 'verdict';
+  verdictDiv.textContent = verdict;
+  simResult.appendChild(scoreDiv);
+  simResult.appendChild(verdictDiv);
+  simResult.classList.remove('hidden');
+  simResult.scrollIntoView({ behavior: 'smooth', block: 'start' });
+});
+
+document.getElementById('sim-reset').addEventListener('click', buildQuiz);
+buildQuiz();
+</script>
+</main>
+
+</body></html>

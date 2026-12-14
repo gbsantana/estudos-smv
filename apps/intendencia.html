@@ -1,0 +1,1607 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Caderno de Intendência</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@500;600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: coluna única de leitura (máx. 760px) — cabeçalho naval, abas fixas, cartões só onde há interação */
+:root{
+  --paper:#F2F4F7; --surface:#FFFFFF; --ink:#101B2C; --muted:#586477; --line:#D7DDE6; --chip:#E7ECF3;
+  --brand:#0B2E5C; --on-brand:#F4F6FA; --accent:#0B2E5C;
+  --gold:#C9971C; --gold-ink:#7A5A0B; --gold-soft:#FAF1DA;
+  --ok:#1E7A4C; --ok-soft:#E5F3EB; --bad:#B42318; --bad-soft:#FCEAE8; --warn-soft:#FFF6DD;
+  --f-display:"Barlow Condensed","Arial Narrow",Arial,sans-serif;
+  --f-body:"Source Sans 3","Segoe UI",system-ui,-apple-system,sans-serif;
+  --f-mono:"IBM Plex Mono",ui-monospace,Menlo,Consolas,monospace;
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){:root:not([data-theme="light"]){
+  --paper:#0A1220; --surface:#111C2E; --ink:#E5EAF1; --muted:#9BA8BB; --line:#24334C; --chip:#1A2740;
+  --brand:#0D2747; --on-brand:#EEF2F8; --accent:#A9C8F2;
+  --gold:#D9AE45; --gold-ink:#E9C76F; --gold-soft:#2A2310;
+  --ok:#5CCB93; --ok-soft:#10291D; --bad:#F2877C; --bad-soft:#331513; --warn-soft:#2B2410;
+  color-scheme:dark}}
+:root[data-theme="dark"]{
+  --paper:#0A1220; --surface:#111C2E; --ink:#E5EAF1; --muted:#9BA8BB; --line:#24334C; --chip:#1A2740;
+  --brand:#0D2747; --on-brand:#EEF2F8; --accent:#A9C8F2;
+  --gold:#D9AE45; --gold-ink:#E9C76F; --gold-soft:#2A2310;
+  --ok:#5CCB93; --ok-soft:#10291D; --bad:#F2877C; --bad-soft:#331513; --warn-soft:#2B2410;
+  color-scheme:dark}
+
+*{box-sizing:border-box}
+body{background:var(--paper);color:var(--ink);font-family:var(--f-body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:10;background:var(--paper)}
+.wrap{max-width:760px;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px))}
+h1,h2,h3{font-family:var(--f-display);letter-spacing:.01em;text-wrap:balance;margin:0}
+p{margin:0}
+.mono{font-family:var(--f-mono);font-size:.82em;letter-spacing:.02em}
+a{color:var(--accent)}
+button,select,input,textarea{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--gold);outline-offset:2px;border-radius:6px}
+
+/* Cabeçalho */
+.top{background:var(--brand);color:var(--on-brand)}
+.top .wrap{padding-block:22px 18px;display:grid;gap:6px}
+.kicker{display:flex;justify-content:space-between;align-items:center;gap:12px;font-family:var(--f-mono);font-size:12px;letter-spacing:.08em;opacity:.85}
+.stamp{border:1.5px solid var(--gold);color:var(--gold);padding:1px 8px;border-radius:3px;font-weight:600;letter-spacing:.14em}
+.top h1{font-size:clamp(34px,8vw,46px);font-weight:700;line-height:1;text-transform:uppercase}
+.top .sub{opacity:.85;font-size:15px}
+.top .rule{height:3px;width:64px;background:var(--gold);margin-top:6px}
+
+/* Abas */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:9;background:var(--paper);border-bottom:1px solid var(--line)}
+.tabs .wrap{display:flex;gap:6px;padding-block:10px;overflow-x:auto;scrollbar-width:none}
+.tabs .wrap::-webkit-scrollbar{display:none}
+.tab{flex:1 1 auto;white-space:nowrap;appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:8px 12px;text-align:center;font-family:var(--f-display);font-weight:600;font-size:16px;letter-spacing:.03em;text-transform:uppercase;cursor:pointer;color:var(--muted);text-decoration:none}
+@media (max-width:420px){.tab{font-size:14.5px;padding:7px 8px;letter-spacing:.02em}}
+.tab[aria-selected="true"]{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+
+main .wrap{padding-block:20px 56px;display:grid;gap:22px}
+.lead{color:var(--muted)}
+.sec-h{display:flex;align-items:baseline;justify-content:space-between;gap:12px;flex-wrap:wrap}
+.sec-h h2{font-size:26px;font-weight:700;text-transform:uppercase;color:var(--accent)}
+.btn{appearance:none;border:1px solid var(--line);background:var(--surface);border-radius:8px;padding:8px 14px;font-weight:600;font-size:15px;cursor:pointer}
+.btn.primary{background:var(--brand);border-color:var(--brand);color:var(--on-brand)}
+.btn:hover{border-color:var(--accent)}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px}
+
+/* Tabelas */
+.tbl{overflow-x:auto;border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+table{border-collapse:collapse;width:100%;font-size:15px;min-width:460px}
+th,td{text-align:left;padding:9px 12px;border-bottom:1px solid var(--line);vertical-align:top}
+th{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.04em;text-transform:uppercase;color:var(--muted);background:var(--chip)}
+tr:last-child td{border-bottom:0}
+td .mono{white-space:nowrap}
+
+/* Mnemônicos */
+.mnems{display:grid;grid-template-columns:repeat(auto-fit,minmax(200px,1fr));gap:10px}
+.mnem{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:12px 14px;display:grid;gap:2px}
+.mnem b{font-family:var(--f-display);font-size:24px;letter-spacing:.06em;color:var(--gold-ink)}
+.mnem span{font-size:14px;color:var(--muted)}
+
+/* Acordeão das UEs */
+.ues{display:grid;gap:10px}
+details.ue{border:1px solid var(--line);border-radius:var(--r);background:var(--surface)}
+details.ue>summary{list-style:none;cursor:pointer;display:grid;grid-template-columns:auto 1fr auto;gap:12px;align-items:center;padding:13px 14px}
+details.ue>summary::-webkit-details-marker{display:none}
+.ue-code{font-family:var(--f-mono);font-size:13px;font-weight:600;background:var(--brand);color:var(--on-brand);padding:3px 7px;border-radius:5px}
+.ue-title{font-family:var(--f-display);font-weight:600;font-size:20px;line-height:1.15;min-width:0}
+.ue-norm{font-family:var(--f-mono);font-size:12px;color:var(--gold-ink);white-space:nowrap}
+details.ue[open]>summary{border-bottom:1px solid var(--line)}
+@media (max-width:440px){details.ue>summary{grid-template-columns:auto 1fr;row-gap:2px}.ue-norm{grid-column:2}}
+.ue-body{padding:14px 16px 18px;display:grid;gap:14px;min-width:0}
+.ue-body h3{font-size:17px;font-weight:700;text-transform:uppercase;letter-spacing:.05em;color:var(--muted)}
+.ue-body ul{margin:0;padding-left:20px;display:grid;gap:6px}
+.ue-body ol{margin:0;padding-left:22px;display:grid;gap:6px}
+.flag{display:inline-block;font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;background:var(--gold-soft);color:var(--gold-ink);border:1px solid var(--gold);border-radius:4px;padding:0 6px;margin-right:6px;vertical-align:2px}
+.note{background:var(--warn-soft);border:1px solid var(--line);border-radius:8px;padding:10px 12px;font-size:15px}
+.flow{display:flex;flex-wrap:wrap;gap:6px;align-items:center}
+.flow span{background:var(--chip);border-radius:6px;padding:3px 9px;font-size:14.5px}
+.flow i{font-style:normal;color:var(--muted)}
+
+/* Simulado */
+.controls{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px;display:grid;gap:12px}
+.ctl{display:grid;gap:6px}
+.ctl label,.ctl .lbl{font-family:var(--f-display);font-weight:600;font-size:15px;letter-spacing:.05em;text-transform:uppercase;color:var(--muted)}
+.chips{display:flex;flex-wrap:wrap;gap:6px}
+.chip{appearance:none;border:1px solid var(--line);background:var(--paper);border-radius:999px;padding:4px 11px;font-size:14px;cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--brand);color:var(--on-brand);border-color:var(--brand)}
+select{border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:7px 10px;max-width:100%}
+.score{display:grid;gap:8px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px}
+.score-top{display:flex;justify-content:space-between;align-items:baseline;gap:10px;flex-wrap:wrap}
+.score-big{font-family:var(--f-display);font-size:34px;font-weight:700;font-variant-numeric:tabular-nums;line-height:1}
+.score-sub{color:var(--muted);font-size:14px;font-variant-numeric:tabular-nums}
+.bar{height:8px;background:var(--chip);border-radius:99px;overflow:hidden;display:flex}
+.bar .g{background:var(--ok)} .bar .r{background:var(--bad)}
+.qs{display:grid;gap:12px}
+.q{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px;display:grid;gap:10px;min-width:0}
+.q-meta{display:flex;gap:8px;flex-wrap:wrap;align-items:center;font-size:13px;color:var(--muted)}
+.q-meta .n{font-family:var(--f-display);font-weight:700;font-size:16px;color:var(--ink)}
+.tag{font-family:var(--f-mono);font-size:11.5px;background:var(--chip);border-radius:4px;padding:1px 6px}
+.q-p{font-weight:600}
+.opts{display:grid;gap:7px}
+.opt{appearance:none;text-align:left;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 12px;cursor:pointer;display:grid;grid-template-columns:auto 1fr;gap:10px;align-items:start}
+.opt .k{font-family:var(--f-mono);font-weight:600;color:var(--muted)}
+.opt:disabled{cursor:default}
+.opt.right{background:var(--ok-soft);border-color:var(--ok)}
+.opt.wrong{background:var(--bad-soft);border-color:var(--bad)}
+.vf{display:flex;gap:8px;flex-wrap:wrap}
+.vf .opt{grid-template-columns:1fr;min-width:130px;text-align:center}
+.fb{border-radius:8px;padding:10px 12px;font-size:15px;border:1px solid var(--line);background:var(--paper)}
+.fb.ok{border-color:var(--ok);background:var(--ok-soft)}
+.fb.no{border-color:var(--bad);background:var(--bad-soft)}
+.fb b.res{display:block;margin-bottom:2px}
+.fill{display:flex;gap:8px;flex-wrap:wrap}
+.fill input{flex:1 1 180px;min-width:0;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:8px 10px}
+textarea{width:100%;min-height:92px;border:1px solid var(--line);background:var(--paper);border-radius:8px;padding:9px 11px;resize:vertical}
+.self{display:flex;gap:8px;flex-wrap:wrap}
+.empty{color:var(--muted);text-align:center;padding:24px;border:1px dashed var(--line);border-radius:var(--r)}
+
+/* Prova anterior */
+.pa{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:16px;display:grid;gap:12px;min-width:0}
+.pa-h{display:flex;gap:10px;align-items:baseline;flex-wrap:wrap}
+.pa-h .src{font-family:var(--f-mono);font-size:12px;color:var(--gold-ink)}
+.pa h3{font-size:21px;font-weight:700;line-height:1.15}
+.model{display:grid;gap:10px;border-top:1px solid var(--line);padding-top:12px}
+.model p,.model li{font-size:15.5px}
+.model ul,.model ol{margin:0;padding-left:20px;display:grid;gap:5px}
+.keys{display:grid;gap:6px;background:var(--paper);border-radius:8px;padding:10px 12px}
+.keys .lbl{font-family:var(--f-display);font-weight:600;letter-spacing:.05em;text-transform:uppercase;font-size:14px;color:var(--muted)}
+.keys label{display:flex;gap:8px;align-items:flex-start;font-size:15px}
+.keys input{margin-top:4px;accent-color:var(--brand)}
+.match{display:grid;gap:8px}
+.mrow{display:grid;grid-template-columns:minmax(0,1fr) minmax(0,1.4fr);gap:10px;align-items:center;padding:8px 10px;border:1px solid var(--line);border-radius:8px;background:var(--paper)}
+.mrow b{font-weight:600}
+.mrow select{width:100%}
+.mrow.right{border-color:var(--ok);background:var(--ok-soft)}
+.mrow.wrong{border-color:var(--bad);background:var(--bad-soft)}
+.mrow .why{grid-column:1/-1;font-size:14px;color:var(--muted)}
+@media (max-width:480px){.mrow{grid-template-columns:1fr}}
+.cards{display:grid;grid-template-columns:repeat(auto-fit,minmax(260px,1fr));gap:10px}
+.flip{appearance:none;text-align:left;border:1px solid var(--line);background:var(--surface);border-radius:var(--r);padding:13px 14px;cursor:pointer;display:grid;gap:8px;align-content:start}
+.flip .fq{font-weight:600}
+.flip .fa{color:var(--ink);border-top:1px dashed var(--line);padding-top:8px;font-size:15px}
+.flip .hint{font-size:13px;color:var(--muted)}
+.ref{display:block;font-family:var(--f-mono);font-size:12.5px;line-height:1.5;color:var(--muted)}
+.ref b{font-weight:600;color:var(--gold-ink);letter-spacing:.1em;margin-right:8px}
+.fb .ref{margin-top:8px;padding-top:6px;border-top:1px dashed var(--line)}
+.model>.ref{border-left:3px solid var(--gold);padding:2px 0 2px 10px}
+.fa .ref,.why .ref,.note .ref{margin-top:6px}
+footer{display:grid;gap:6px}
+/* Boi */
+.boi-sum{display:flex;flex-wrap:wrap;gap:6px}
+.sum-chip{font-size:13.5px;border:1px solid var(--line);background:var(--surface);border-radius:999px;padding:3px 10px}
+.sum-chip b{font-variant-numeric:tabular-nums}
+.sum-chip.st-erro{border-color:var(--bad);color:var(--bad);background:var(--bad-soft)}
+.sum-chip.st-ajuste{border-color:var(--gold);color:var(--gold-ink);background:var(--gold-soft)}
+.sum-chip.st-fora{background:var(--chip)}
+.boi-fix{border:1px solid var(--bad);background:var(--bad-soft);border-radius:var(--r);padding:12px 14px;display:grid;gap:6px}
+.boi-fix h3{font-family:var(--f-display);font-size:18px;font-weight:700;text-transform:uppercase;letter-spacing:.04em;color:var(--bad)}
+.boi-fix ul{margin:0;padding-left:18px;display:grid;gap:4px}
+.linkish{appearance:none;border:0;background:none;padding:0;font:inherit;color:var(--ink);text-align:left;cursor:pointer;text-decoration:underline;text-decoration-color:var(--bad);text-underline-offset:3px}
+#boi-list{display:grid;gap:18px}
+.bgroup{display:grid;gap:8px}
+.bgroup>h3{font-family:var(--f-display);font-size:20px;font-weight:700;text-transform:uppercase;letter-spacing:.02em;color:var(--accent)}
+.bz{border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:11px 14px;display:grid;gap:5px;min-width:0;scroll-margin-top:90px}
+.bz.erro{border-color:var(--bad)}
+.bz.flash{outline:3px solid var(--gold);outline-offset:2px}
+.bz-top{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.bk{appearance:none;border:0;background:none;padding:0;font:inherit;font-weight:700;font-size:16px;color:var(--ink);text-align:left;cursor:default}
+.treino .bk{cursor:pointer;text-decoration:underline dotted var(--muted);text-underline-offset:3px}
+.bst{font-family:var(--f-mono);font-size:11px;font-weight:600;letter-spacing:.06em;text-transform:uppercase;border:1px solid var(--line);border-radius:4px;padding:0 6px;line-height:1.6}
+.bst.erro{color:var(--bad);border-color:var(--bad);background:var(--bad-soft)}
+.bst.ajuste{color:var(--gold-ink);border-color:var(--gold);background:var(--gold-soft)}
+.bst.fora{color:var(--muted);background:var(--chip)}
+.bv{font-size:15.5px}
+.bn{font-size:14.5px;color:var(--muted);border-left:3px solid var(--line);padding-left:10px}
+.bz.erro .bn{border-left-color:var(--bad);color:var(--ink)}
+.bz.ajuste .bn{border-left-color:var(--gold)}
+.bhint{display:none;font-size:13.5px;color:var(--muted)}
+.treino .bz:not(.show) .bv,.treino .bz:not(.show) .bn,.treino .bz:not(.show) .ref{display:none}
+.treino .bz:not(.show) .bhint{display:block}
+.boi-src{font-size:13.5px;color:var(--muted)}
+.check{display:grid;gap:6px;border:1px solid var(--line);border-radius:var(--r);background:var(--surface);padding:14px}
+.check label{display:flex;gap:10px;align-items:flex-start}
+.check input{margin-top:5px;width:18px;height:18px;accent-color:var(--brand);flex:none}
+.check .done{color:var(--muted);text-decoration:line-through}
+footer{color:var(--muted);font-size:13.5px;border-top:1px solid var(--line);padding-top:14px}
+@media (prefers-reduced-motion:no-preference){.opt,.chip,.tab,.btn{transition:background-color .15s,border-color .15s}}
+</style>
+
+<header class="top">
+  <div class="wrap">
+    <div class="kicker"><span>CIAW · ESTÁGIO DE APLICAÇÃO DE OFICIAIS</span><span class="stamp">OSTENSIVO</span></div>
+    <h1>Caderno de Intendência</h1>
+    <p class="sub">Noções de Sistemas de Intendência (NSI) · UE 01 a UE 10</p>
+    <div class="rule"></div>
+  </div>
+</header>
+
+<nav class="tabs" aria-label="Seções">
+  <div class="wrap" role="tablist">
+    <a class="tab" id="tab-resumo" href="#resumo" role="tab" data-view="resumo" aria-selected="true">Resumo</a>
+    <a class="tab" id="tab-simulado" href="#simulado" role="tab" data-view="simulado" aria-selected="false">Simulado</a>
+    <a class="tab" id="tab-prova" href="#prova" role="tab" data-view="prova" aria-selected="false">Prova anterior</a>
+    <a class="tab" id="tab-boi" href="#boi" role="tab" data-view="boi" aria-selected="false">Boi</a>
+  </div>
+</nav>
+
+<main>
+<!-- ============ RESUMO ============ -->
+<section data-view="resumo" aria-labelledby="h-resumo">
+<div class="wrap">
+  <div class="sec-h">
+    <h2 id="h-resumo">Resumo por unidade</h2>
+    <div class="btn-row"><button class="btn" id="btn-expand" type="button">Abrir todas</button><button class="btn" id="btn-collapse" type="button">Fechar todas</button></div>
+  </div>
+  <p class="lead">Conteúdo dos slides das UE 01–10, com o que o grupo marcou como <span class="flag">cai na prova</span>. As duas tabelas abaixo resolvem as questões de associar.</p>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Sistema</th><th>Área (UE)</th><th>Para que serve</th></tr></thead>
+      <tbody>
+        <tr><td><b>SIPLAD</b></td><td>Plano Diretor (UE 2)</td><td>Sistema de Acompanhamento do Plano Diretor — metas, ações internas, PA ("sistema orçamentário")</td></tr>
+        <tr><td><b>SAFIN</b></td><td>Execução Financeira (UE 3)</td><td>Sistema de Acompanhamento Financeiro da MB: PAR e SOLEMP (estágios iniciais)</td></tr>
+        <tr><td><b>SIAFI</b></td><td>Execução Financeira (UE 3)</td><td>Sistema do Governo Federal: Nota de Empenho e Ordem Bancária</td></tr>
+        <tr><td><b>SINGRA</b></td><td>Abastecimento (UE 4)</td><td>Sistema de Informações Gerenciais do Abastecimento: RMC, RD, RME</td></tr>
+        <tr><td><b>SISBENS</b></td><td>Gestoria Patrimonial (UE 5)</td><td>CADBEM (bens móveis) + SISTOQUE (estoque); PIM</td></tr>
+        <tr><td><b>QUAESTOR</b></td><td>Municiamento (UE 6)</td><td>Sistema da DFM de apoio às gestorias (BDM, controle do municiamento)</td></tr>
+        <tr><td><b>SISGÊNEROS</b></td><td>Municiamento (UE 6)</td><td>Pedidos de aquisição de gêneros das OM apoiadas às OM apoiadoras</td></tr>
+        <tr><td><b>SISPAG</b> · <b>PAG-IMED</b></td><td>Pagamento de Pessoal (UE 7)</td><td>Folha da MB (PAPEM) · pagamento suplementar semanal</td></tr>
+        <tr><td><b>Programa Netuno</b></td><td>Controle Interno e Gestão (UE 9)</td><td>Avaliação e melhoria da gestão: PEO, PGR, PAG, PMGes</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="tbl">
+    <table>
+      <thead><tr><th>Norma</th><th>Assunto</th><th>Série / DE</th></tr></thead>
+      <tbody>
+        <tr><td class="mono">SGM-102</td><td>Licitações, Acordos e Atos Administrativos (NOLAM)</td><td>100 · DAdM</td></tr>
+        <tr><td class="mono">SGM-107</td><td>Gestão Pública</td><td>100 · DAdM</td></tr>
+        <tr><td class="mono">SGM-201</td><td>Execução do Abastecimento (SAbM)</td><td>200 · DAbM</td></tr>
+        <tr><td class="mono">SGM-301</td><td>Administração Financeira e Contabilidade</td><td>300 · DFM</td></tr>
+        <tr><td class="mono">SGM-302</td><td>Pagamento de Pessoal</td><td>300 · DFM</td></tr>
+        <tr><td class="mono">SGM-303</td><td>Gestão Patrimonial</td><td>300 · DFM</td></tr>
+        <tr><td class="mono">SGM-305</td><td>Municiamento</td><td>300 · DFM</td></tr>
+        <tr><td class="mono">SGM-307</td><td>Sistema de Custos (OMPS)</td><td>300 · DFM</td></tr>
+        <tr><td class="mono">SGM-401</td><td>Plano Diretor (SPD)</td><td>400 · DGOM</td></tr>
+        <tr><td class="mono">SGM-601</td><td>Controle Interno (SCIMB)</td><td>600 · CCIMAR</td></tr>
+      </tbody>
+    </table>
+  </div>
+
+  <div class="mnems">
+    <div class="mnem"><b>D·P·L</b><span>Estágios iniciais da despesa: Determinação de necessidades, Procura, Licitação</span></div>
+    <div class="mnem"><b>F·E·L·P</b><span>Fixação (LOA) → Empenho → Liquidação → Pagamento</span></div>
+    <div class="mnem"><b>D·O·D</b><span>Fases do abastecimento: Determinação de necessidades, Obtenção, Distribuição</span></div>
+    <div class="mnem"><b>OM · ACI · CCIMAR</b><span>1ª, 2ª e 3ª linhas de defesa</span></div>
+    <div class="mnem"><b>OD · AF · G</b><span>Os 3 tipos de agente responsável: Ordenador, Agente Fiscal, Gestor</span></div>
+    <div class="mnem"><b>P·C·C·L·D</b><span>Modalidades: Pregão, Concorrência, Concurso, Leilão, Diálogo competitivo</span></div>
+  </div>
+
+  <div class="ues" id="ues">
+
+  <details class="ue" id="ue01" open>
+    <summary><span class="ue-code">UE 01</span><span class="ue-title">Serviço de Intendência da Marinha</span><span class="ue-norm">ODS: SGM</span></summary>
+    <div class="ue-body">
+      <p><b>Intendência</b>: atividades de suporte, envolvendo órgãos, processos e recursos, visando prover a prontidão dos meios navais.</p>
+      <ul>
+        <li><b>Orçamentária e financeira</b>: administração orçamentária, execução financeira, contabilidade, pagamento de pessoal.</li>
+        <li><b>Logística</b>: abastecimento e municiamento. <b>Patrimonial</b>: material. <b>Auditoria</b>: controle interno.</li>
+      </ul>
+      <p><span class="flag">cai na prova</span><b>ODS responsável pela Intendência: SGM</b> (Secretaria-Geral da Marinha). O EMA é o Órgão de Direção Geral; os demais ODS são ComOpNav, DGPM, DGMM, DGN, DGDNTM e CGCFN.</p>
+      <p>Sob a SGM: DAdM, DFM (com a PAPEM), DGOM, DAbM, DPHDM, CCCPM, CNBW/CNBE, CIANB, CORM, CGPIM. Sob a DAbM: COpAb, CSupAb, COMRJ, BAMRJ, depósitos (CDAM, CMM, DepSMRJ, DepCMRJ, DepMSMRJ, DepSIMRJ, DepFMRJ) e os CeIM (subordinação distrital).</p>
+      <p>Na OM, o setor pode ser Superintendência de Finanças/Administração, Departamento de Intendência/Administração ou Divisão de Intendência, além do <b>Conselho de Gestão</b> (aconselhar e deliberar).</p>
+      <p><span class="flag">completar</span>"A aposição do <b>CPF</b> de quem atua é condição obrigatória. Nunca disponha de seu CPF em vão." Vale para todos os oficiais, em todos os postos, corpos e OM.</p>
+    </div>
+  </details>
+
+  <details class="ue" id="ue02">
+    <summary><span class="ue-code">UE 02</span><span class="ue-title">Plano Diretor da Marinha</span><span class="ue-norm">SGM-401</span></summary>
+    <div class="ue-body">
+      <p><b>Instrumentos do Governo Federal</b>: PPA (4 anos), LDO (anual) e LOA (anual).</p>
+      <p><b>Plano Diretor</b>: instrumento de planejamento, execução e acompanhamento, de <b>caráter permanente</b>, que define, orienta e acompanha as ações dos diversos escalões da MB para atender às necessidades com o máximo aproveitamento dos recursos disponíveis.</p>
+      <ul>
+        <li><b>SPD</b> = estrutura funcional + estrutura documental (interdependentes e interativas).</li>
+        <li><span class="flag">cai na prova</span><b>SIPLAD</b> = Sistema de Acompanhamento do Plano Diretor (o sistema informatizado).</li>
+        <li><b>Plano de Ação (PA)</b>: "fatia do PD correspondente a um exercício financeiro" — o orçamento da MB no ano; reúne as AI das metas que receberam dotação.</li>
+      </ul>
+      <h3>Elementos constitutivos</h3>
+      <ul>
+        <li><b>Agregadores do PA</b>: B Obrigatórias · U Programas Especiais · Y Metas Prioritárias da Marinha · R Reservas · G Funcionamento e Manutenção · Ações Setoriais (ODS/SECIRM/CCSM).</li>
+        <li><b>Meta</b>: objetivo da MB (ex.: construção de um hospital), desdobrado em <b>Ações Internas</b> (AI-1 projeto executivo, AI-2 construção).</li>
+        <li><b>Ação Interna</b>: instrumento de materialização das metas, com detalhamento e identificação clara. Códigos: 3 Projetos · 4 Atividades · 9 Reservas.</li>
+      </ul>
+      <h3>Conselhos</h3>
+      <ul>
+        <li><b>COPLAN</b> — presidido pelo <b>CEMA</b>; 2 a 3 reuniões por ano; compatibiliza as necessidades dos setores com o teto orçamentário e monta o PA do exercício seguinte.</li>
+        <li><b>COFAMAR</b> — presidido pelo <b>Comandante da Marinha</b>; reuniões trimestrais; avalia a execução físico-financeira do PA, a administração financeira, o Fundo Naval e as OMPS.</li>
+      </ul>
+      <h3>Ciclos do Plano Diretor</h3>
+      <div class="flow"><span>Planejamento <small>(revisão das metas, montagem do PA)</small></span><i>→</i><span>Execução <small>(projetos e atividades)</small></span><i>→</i><span>Controle <small>(acompanhamento físico e financeiro)</small></span><i>→</i><span>Ações corretivas</span></div>
+      <p>Ciclo de planejamento: subsídios das OM (jan–mar) → 1ª reunião COPLAN (fev) → consolidação (mar) → 2ª reunião (jul) → 3ª reunião (nov) → PA. Em paralelo: teto SOF/MD (mai–jul), proposta orçamentária (jul), Congresso/CMO (31 ago–22 dez), sanção, LOA.</p>
+      <p><span class="flag">verificação</span>Em qual ciclo as OM encaminham subsídios para a proposta orçamentária? <b>Ciclo de Planejamento.</b></p>
+    </div>
+  </details>
+
+  <details class="ue" id="ue03">
+    <summary><span class="ue-code">UE 03</span><span class="ue-title">Gestoria de Execução Financeira</span><span class="ue-norm">SGM-301</span></summary>
+    <div class="ue-body">
+      <p><span class="flag">cai na prova</span><b>Conta de Gestão × Conta de Responsabilidade.</b> Os <b>3 tipos de agente responsável</b> são <b>Ordenador de Despesa</b>, <b>Agente Fiscal</b> e <b>Gestor</b>. O professor troca as palavras: confira as funções.</p>
+      <ul>
+        <li><b>Ordenador de Despesa (OD)</b>: Comandante/Diretor (Oficial-General delega competência). Emite empenho e autoriza pagamento.</li>
+        <li><b>Agente Fiscal (AF)</b>: Imediato ou Vice-Diretor, mais antigo que os demais agentes. Auxilia o OD no controle, fiscalização e acompanhamento.</li>
+        <li><b>Gestores</b>: realizam as tarefas das respectivas contas de gestão. O Gestor da Execução Financeira chama-se <b>Agente Financeiro (AFIN)</b> — Oficial Intendente (na falta, de outro corpo).</li>
+        <li>Mínimo para fazer execução financeira: <b>2 agentes — OD e Agente Financeiro</b>.</li>
+      </ul>
+      <p><b>UO × UG</b>: a Unidade Orçamentária é a citada na LOA, que recebe dotações para seus programas de trabalho; a Unidade Gestora gere os créditos e recursos financeiros (UGR = responsável; UGE = executora).</p>
+      <p><b>Crédito orçamentário</b> é autorização do Congresso (LOA, DGOM); <b>recurso financeiro</b> é o numerário que paga (DFM). Categorias: 3 Despesas correntes · 4 Despesas de capital. Elementos frequentes: 3.3.90.30 material de consumo; 3.3.90.39 serviços PJ; 4.4.90.52 equipamentos e material permanente.</p>
+      <h3>Estágios iniciais (D·P·L)</h3>
+      <ol>
+        <li><b>Determinação de necessidades</b>: especificar quantidade, qualidade, unidade de medida e prazo.</li>
+        <li><b>Procura</b>: pesquisa e identificação de fornecedores.</li>
+        <li><b>Licitação</b>: licitar é a regra, não licitar é exceção; busca a proposta mais vantajosa.</li>
+      </ol>
+      <h3>Fases da despesa (F·E·L·P)</h3>
+      <ul>
+        <li><b>Empenho</b>: debita da dotação de crédito; cria o compromisso de pagamento. Nota de Empenho no SIAFI.</li>
+        <li><b>Liquidação</b>: verificação do material ou serviço (certificado de recebimento de material / de prestação de serviço).</li>
+        <li><b>Pagamento</b>: só depois da liquidação; prazo de <b>30 dias</b> (salvo prazo no contrato), evitando multa e juros. Ordem Bancária no SIAFI.</li>
+      </ul>
+      <h3>Suprimento de Fundos</h3>
+      <p>Entrega de numerário a um Gestor, a critério e sob inteira responsabilidade do OD, para despesas que não podem seguir o processo normal. Preferencialmente pelo <b>CPGF</b> (cartão de débito em nome da UG; gestor oficial designado por OS). Não pode ultrapassar o Ato de Concessão. Aplicação em até <b>90 dias</b>; prestação de contas ao OD em <b>30 dias</b> após a aplicação (até 5 JAN do ano seguinte); comprovação enviada ao CCIMAR até 10 dias depois do prazo. O gestor não pode assinar como perito.</p>
+      <h3>SAFIN × SIAFI</h3>
+      <div class="flow"><span>PAR</span><i>→</i><span>SOLEMP</span><i>(SAFIN)</i><i>→</i><span>Nota de Empenho</span><i>→</i><span>Ordem Bancária</span><i>(SIAFI)</i></div>
+      <p>Agentes do sistema: Operador (OP), Gerente de Crédito (GC), Gerente de Obtenção (GO), além de AFIN, AF e OD. O OP lança o PAR, o GC informa os dados orçamentários, o OD aprova e o AF ratifica a SOLEMP; na UGE, o AFIN emite a NE no SIAFI.</p>
+    </div>
+  </details>
+
+  <details class="ue" id="ue04">
+    <summary><span class="ue-code">UE 04</span><span class="ue-title">Execução do Abastecimento</span><span class="ue-norm">SGM-201</span></summary>
+    <div class="ue-body">
+      <p><b>Abastecimento</b>: promover, manter e controlar o provimento do material necessário à manutenção dos órgãos navais em condições de plena eficiência. Junta as funções logísticas <b>Suprimento + Transporte</b>, em estreita relação com a Manutenção.</p>
+      <p><span class="flag">cai na prova</span><b>SAbM</b>: conjunto de órgãos, processos, normas e recursos, interligados e interdependentes, para promover, manter e controlar o provimento do material necessário às OM em plena eficiência (fluxo adequado).</p>
+      <ul>
+        <li><b>Fases básicas (D·O·D)</b>: determinação de necessidades, obtenção, distribuição.</li>
+        <li><b>Ações sistêmicas</b>: atividades técnicas (sempre antecedem) e gerenciais.</li>
+      </ul>
+      <h3>Estrutura do SAbM</h3>
+      <ul>
+        <li>EMA: supervisão geral · SGM: superintendência</li>
+        <li><span class="flag">cai na prova</span><b>DAbM: órgão de direção gerencial</b></li>
+        <li>DE e CMatFN: direção técnica · CSupAb e COpAb: controle</li>
+        <li>COMRJ: obtenção; CNBW e CNBE: obtenção no exterior</li>
+        <li>Depósitos primários e CeIM: execução/distribuição</li>
+      </ul>
+      <p><b>Jurisdição de material</b>: responsabilidade pela gestão técnica de conjuntos de itens com peculiaridades técnicas semelhantes (símbolo de jurisdição).</p>
+      <p><b>Categorias de material</b>: gêneros, viaturas, sobressalentes, munição, saúde, material comum, combustível, ração operacional, fardamento. O <b>COpAb controla sobressalentes, munição e combustíveis</b>.</p>
+      <h3>Fardamento</h3>
+      <ul>
+        <li><b>CDU</b> (Centros de Distribuição de Uniformes), <b>PDU</b> (Postos de Distribuição — mais estoque e mais itens) e <b>PEU</b> (Postos de Encomenda — atendem prioritariamente por encomenda).</li>
+        <li>RUMB: vol. I normas gerais e básicas · vol. II complementares · vol. III especificações das peças.</li>
+        <li><b>Andainas</b>: <b>Básica</b> (do usuário, obrigatória) · <b>Complementar</b> (do usuário, obrigatória, adicional a certos corpos/quadros) · <b>Especial</b> (da OM, para as atividades do pessoal lotado) · <b>Extraordinária</b> (da OM ou do usuário, peças fora da linha do SAbM).</li>
+      </ul>
+      <p><b>Escalões de reparo</b>: 1º usuário · 2º OM de manutenção · 3º recursos superiores · 4º fora da MB (fabricante). Dotação de bordo e de base.</p>
+      <h3>SINGRA</h3>
+      <p>Sistema de Informações Gerenciais do Abastecimento: apoia suprimento, transporte e manutenção e as atividades técnicas e gerenciais.</p>
+      <ul>
+        <li><b>RMC</b>: requisição de material para consumo (OMC → COpAb/órgão de distribuição). Exige item na dotação da OMC e crédito no SINGRA.</li>
+        <li><b>RD</b>: devolução de material. <b>RME</b>: especial, para pedidos urgentes por mensagem.</li>
+      </ul>
+      <div class="flow"><span>OM emite RMC</span><i>→</i><span>COpAb/CSupAb analisa e libera</span><i>→</i><span>Depósito/CeIM atende</span><i>→</i><span>Entrega</span></div>
+    </div>
+  </details>
+
+  <details class="ue" id="ue05">
+    <summary><span class="ue-code">UE 05</span><span class="ue-title">Gestoria Patrimonial (Material)</span><span class="ue-norm">SGM-303</span></summary>
+    <div class="ue-body">
+      <p>A unidade básica da gestão patrimonial é a OM: a <b>OMC</b> (Organização Militar Consumidora).</p>
+      <h3>Classificação patrimonial na MB</h3>
+      <div class="tbl"><table>
+        <thead><tr><th>Grupo</th><th>Tipo</th><th>Característica</th><th>Exemplo</th></tr></thead>
+        <tbody>
+          <tr><td rowspan="2"><b>Bens de estoque</b><br><small>consumidos, alterados ou incorporados</small></td><td>Consumo</td><td>Consumido, para estoque ou consumo imediato</td><td>Folha A4, lâmpada, grampeador</td></tr>
+          <tr><td>Consumo controlado</td><td>Controlado pela OMCON, responsável pelo símbolo de jurisdição</td><td>Munição</td></tr>
+          <tr><td rowspan="3"><b>Bens móveis</b><br><small>não desaparecem com o uso</small></td><td>Permanente</td><td>Alto valor intrínseco e duração superior a 2 anos</td><td>Notebook</td></tr>
+          <tr><td>Uso duradouro</td><td>Desgaste acentuado, não perde as características, não passa de 2 anos</td><td>—</td></tr>
+          <tr><td>Permanente controlado</td><td>Adquirido pela OMCON responsável pelo símbolo de jurisdição</td><td>Pistola</td></tr>
+        </tbody>
+      </table></div>
+      <p><span class="flag">cai na prova</span>Na associação da última prova, as opções foram os <b>4 tipos</b>: material de consumo, material permanente, material de consumo controlado e material permanente controlado. Folha A4 e grampeador → consumo · munição → consumo controlado · notebook → permanente · pistola → permanente controlado.</p>
+      <p class="note">Base contábil (Portaria STN 448/2002): consumo perde a identidade física e/ou dura até 2 anos; permanente não perde a identidade e dura mais de 2 anos. Grampeador comum e lâmpada estão na lista de material de consumo.</p>
+      <h3>Estrutura funcional da OMC</h3>
+      <p>Titular da OM · Ordenador de Despesa · Agente Fiscal · Gestor Patrimonial · Encarregados de Incumbência · Encarregado de Centro de Consumo · Relatores · Agentes subordinados: <b>Fiel de Armazenagem</b> (recebimento), <b>Fiel de Material</b> (permanente), <b>Fiel de Suprimento</b> (consumo).</p>
+      <ul>
+        <li><span class="flag">cai na prova</span><b>Encarregado de Incumbência</b>: responsável pela custódia e conservação dos bens patrimoniais sob sua guarda e uso. Oficial ou servidor civil designado por OS; inventaria o material, assina o <b>TRI</b>, controla localização e uso, movimenta bens por <b>NMB</b> e faz entrega provisória por <b>cautela</b>.</li>
+        <li><b>Encarregado do Centro de Consumo (CECO)</b>: solicita itens para consumo interno pelo <b>PIM</b> (Pedido Interno de Material, no SISBENS). Se o item não existir, o Fiel de Suprimento emite RMC ou SOLEMP.</li>
+        <li>Incumbência = setores responsáveis pelos bens em uso; CECO = setores que solicitam e aplicam o material consumido internamente.</li>
+      </ul>
+      <h3>Condições de excesso</h3>
+      <ul>
+        <li><b>Ocioso</b>: em perfeitas condições, mas sem aproveitamento ou aplicação na OM.</li>
+        <li><b>Recuperável</b>: em condições precárias, mas recuperável.</li>
+        <li><b>Antieconômico</b>: longo uso, rendimento precário, obsolescência ou manutenção onerosa.</li>
+        <li><b>Inservível</b>: não serve mais ao fim a que se destina.</li>
+      </ul>
+      <p>Destinação: o slide usa 10% (unitário) e 40% (global) do limite de dispensa — R$ 6.272,56 e R$ 25.090,24 com os valores de 2025. Com o limite de 2026 (R$ 65.492,11), ficam R$ 6.549,21 e R$ 26.196,84.</p>
+      <p><span class="flag">cai na prova</span><b>SISBENS</b> (DFM): <b>CADBEM</b> controla os bens móveis; <b>SISTOQUE</b> controla o material em estoque.</p>
+    </div>
+  </details>
+
+  <details class="ue" id="ue06">
+    <summary><span class="ue-code">UE 06</span><span class="ue-title">Gestoria de Municiamento</span><span class="ue-norm">SGM-305</span></summary>
+    <div class="ue-body">
+      <p>Municiamento: alimentação do pessoal com recursos materiais, orçamentários e financeiros, com foco na <b>saúde</b>. Funciona por meio de cinco controles: <b>pessoal municiado</b>, <b>despesa autorizada</b>, <b>movimentação de gêneros</b>, <b>numerário</b> e <b>administração dos ranchos</b>.</p>
+      <h3>Estrutura funcional</h3>
+      <ul>
+        <li><b>OD</b>: Comandante/Diretor. <b>AF</b>: Imediato ou Vice-Diretor. <b>Gestor</b>: preferencialmente Oficial Intendente. <b>Relatores</b>: oficiais de outros corpos e quadros.</li>
+        <li><b>Agente Fiscal</b>: autoriza pedidos de gêneros, controla o número de municiados, aprova vales ao paiol e cardápios, e designa todo mês quem faz o balanço do paiol no último dia do mês.</li>
+        <li><b>Gestor</b>: pedidos de gêneros, lista de preços, cardápio mensal, vales, diário de gêneros e inventários dos paióis.</li>
+        <li><b>Auxiliares</b>: Fiel do Municiamento, Mestre d'Armas, Cozinheiro-Chefe, Paioleiro, Taifeiros, Rancheiros.</li>
+      </ul>
+      <p><span class="flag">cai na prova</span><b>Controle da movimentação de gêneros</b>: o <b>Oficial de Serviço recebe e confere</b> os gêneros entregues; os Relatores fazem o balanço dos paióis — o <b>Relator de Municiamento</b> faz o balanço mensal; o médico de bordo lavra o <b>Termo de Despesa</b>.</p>
+      <ul>
+        <li>OM quanto ao rancho: com rancho próprio organizado (apoiadora, ex.: CIAW) · sem rancho, apoiada · sem rancho e sem apoio (pessoal recebe auxílio-alimentação).</li>
+        <li>Modalidades: navio no porto e OM de terra · navio em viagem no país · navio no exterior (moeda nacional / estrangeira) · indenizável.</li>
+        <li>Alimentação por conta da União: militar da ativa; civil que não optou pelo auxílio em pecúnia e trabalha 8 h ou mais; militar da reserva em <b>TTC</b> com 8 h ou mais (100% da etapa).</li>
+        <li>Indenizável: militar com diária ou ajuda de custo que come na OM (recolhe até o dia 15 do mês seguinte); civil que recebe auxílio em pecúnia e come na OM. Casos omissos: DFM.</li>
+      </ul>
+      <h3>Contas do municiamento</h3>
+      <ul>
+        <li><b>Etapa comum</b>: valor em dinheiro para a alimentação diária do militar em todo o território nacional; fixada por portaria do MD (R$ 13,50 na circular DFM de 2025). <b>Complemento</b>: valor que complementa a etapa em certas situações.</li>
+        <li><span class="flag">completar</span><b>Despesa Autorizada (DA)</b> = soma das etapas e complementos, conforme o número de municiados; calculada por dia e espelhada no <b>BDM</b> (Bilhete Diário de Municiamento).</li>
+        <li><b>MMM</b> (Mapa Mensal de Municiamento) = síntese dos BDM do mês.</li>
+        <li><span class="flag">cai na prova</span><b>Sobras lícitas</b> = DA − gêneros consumidos (vales ao paiol) no mês, quando positivo; constituem receita orçamentária. O slide associa o limite de 25% da DA.</li>
+        <li><b>QUAESTOR</b>: sistema da DFM de apoio às gestorias. <b>SISGÊNEROS</b>: pedidos de gêneros das OM apoiadas às apoiadoras.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="ue" id="ue07">
+    <summary><span class="ue-code">UE 07</span><span class="ue-title">Gestoria de Pagamento de Pessoal</span><span class="ue-norm">SGM-302</span></summary>
+    <div class="ue-body">
+      <p><b>SISPAG</b>: reconhecer, homologar e registrar os direitos remuneratórios e compromissos pecuniários; prever e administrar créditos e recursos; efetuar o pagamento, recolher descontos e cumprir obrigações patronais e fiscais; contabilizar e atestar a correção dos pagamentos.</p>
+      <ul>
+        <li><b>Órgão Pagador (OP) = PAPEM</b>, gerente do sistema: calcula a folha, credita nas contas, registra os fatos e gera informações gerenciais.</li>
+        <li>Estrutura: Informantes Qualificados (IQ-MB, IQ-EX, IQ-P) · Organizações Centralizadoras (OC) · Organizações Militares Centralizadas (OMC) · OMAC do SVPM.</li>
+        <li>Documentos de origem do direito: <b>Ordem de Serviço</b> (a mais comum, no Portal de OS), portaria, ofício judicial, boletim administrativo.</li>
+      </ul>
+      <p><span class="flag">cai na prova</span><b>Fluxo até o SISPAG</b></p>
+      <div class="flow"><span>OS (origem)</span><i>→</i><span>Encarregado de Pessoal</span><i>→</i><span>OS de Pagamento</span><i>→</i><span>Ordenador de Despesa</span><i>(OMC)</i><i>→</i><span>Agente de Pagamento</span><i>→</i><span>Fiel de Pagamento</span><i>(OC)</i><i>→</i><span>PAPEM · SISPAG</span><i>→</i><span>BP</span></div>
+      <p><b>Relatoria</b>: o Relator de Pagamento, designado pelo OD, confere a Ficha Financeira (FF) e a Folha de Alteração de IQ (FAIQ) com os documentos de origem.</p>
+      <h3>Remuneração</h3>
+      <ul>
+        <li><b>Soldo</b>: parcela básica mensal da remuneração e dos proventos, inerente ao posto ou graduação; é <b>irredutível</b>.</li>
+        <li>Remuneração = <b>soldo + adicionais + gratificações</b>. Adicionais: militar, habilitação, compensação por disponibilidade militar, compensação orgânica, permanência. Gratificações: localidade especial, representação.</li>
+        <li>Outros direitos: diária, transporte, ajuda de custo, <b>auxílio-fardamento</b>, auxílio-alimentação, auxílio-natalidade.</li>
+        <li>Descontos <b>obrigatórios</b> (pensão militar, FUSMA, impostos, indenização à Fazenda, pensão alimentícia, taxa de uso e multa de PNR) têm prioridade sobre os <b>autorizados</b> (consignatárias e terceiros). O militar não pode receber menos de 30%.</li>
+      </ul>
+      <p><span class="flag">cai na prova</span><b>Auxílio-fardamento</b> (MP 2.215-10, Tab. II do Anexo IV): 1,5 soldo ao ser declarado GM/Asp ou promovido a 3º-SG; 1 soldo a cada promoção, na convocação/designação e <b>a cada 3 anos no mesmo posto ou graduação</b> (contados da data da promoção); perda em sinistro: sindicância. Calculado sobre o soldo vigente no dia do pagamento.</p>
+      <ul>
+        <li><b>Compensação pecuniária do temporário</b>: 1 remuneração por ano de efetivo serviço (fora o serviço obrigatório), no licenciamento ex officio por término de prorrogação, a pedido ou por conveniência. A bem da disciplina: <b>nenhuma</b>.</li>
+        <li><span class="flag">cai na prova</span><b>PAG-IMED</b>: pagamento suplementar, <b>semanal</b>, sem exercícios anteriores (Cap. 38 da SGM-302): dias vencidos de admitidos ainda não implantados, <b>adicional de férias</b> e adiantamento do natalino, pró-labore do TTC.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="ue" id="ue08">
+    <summary><span class="ue-code">UE 08</span><span class="ue-title">Sistemática OMPS</span><span class="ue-norm">SGM-307</span></summary>
+    <div class="ue-body">
+      <p><b>OMPS</b>: OM que presta serviços a outras OM e a organizações extra-Marinha, podendo cobrar a partir dos custos e despesas incorridos. Exige estrutura de custos; separa custos de produção/serviços dos gastos administrativos. Objetivos: apurar custos, otimizar recursos e avaliar o desempenho.</p>
+      <p><span class="flag">cai na prova</span><b>Autonomia de gestão</b>: modelo de administração gerencial com decisões e ações orientadas para resultados, com foco nas demandas dos clientes, baseado no PEO.</p>
+      <p><b>Contrato de Autonomia de Gestão</b>: a autonomia gerencial, orçamentária e financeira dos dirigentes da OMPS fica condicionada à celebração de contrato específico, com objetivos, metas e indicadores de desempenho (Lei 9.724/1998, art. 3º; Decreto 11.712/2023). Prazo mínimo de 1 ano, renovável.</p>
+      <ul>
+        <li>Controle: <b>DFM</b> econômico-financeiro · <b>DGOM</b> orçamentário · <b>CCIMAR</b> documental e gerencial · <b>COMINSUP</b> missão, objetivos e metas.</li>
+        <li>Tipos: <b>OMPS-I</b> Industrial (14) · <b>OMPS-C</b> Ciência e Tecnologia (3) · <b>OMPS-E</b> Especial (6) = 23 OMPS.</li>
+        <li>Atividades: principal (fim das I/C), secundária (demais, ressarcíveis pelas apoiadas: cais, energia, água, rancho) e especial (OMPS-E).</li>
+      </ul>
+      <h3>Contratação de OMPS I/C</h3>
+      <ol>
+        <li>OM cliente solicita o serviço.</li>
+        <li>OMPS faz o orçamento.</li>
+        <li><b>OM cliente aceita o orçamento</b>.</li>
+        <li>UGE indica o recurso (ALTCRED tipo 18 no SIPLAD, via DGOM).</li>
+        <li>OMPS lança a fatura.</li>
+        <li>OM cliente certifica ou contesta a fatura.</li>
+        <li>Quitação da fatura não contestada.</li>
+      </ol>
+    </div>
+  </details>
+
+  <details class="ue" id="ue09">
+    <summary><span class="ue-code">UE 09</span><span class="ue-title">Controle Interno e Gestão</span><span class="ue-norm">SGM-601</span></summary>
+    <div class="ue-body">
+      <p><b>SCIMB</b> (Portaria MB/MD 18/2021): EMA (ODG) · ODS, com suas DE e <b>ACI</b> (Assessorias de Controle Interno) · <b>SGM, Órgão Central do SCIMB</b> · DAdM (licitações) · DFM (finanças, contabilidade, custos) · DGOM (orçamento) · <b>CCIMAR</b> (auditoria interna) · OM (controles internos) · COFAMAR (mais elevado nível de controle do PA) · COPLAN (ciclo de planejamento).</p>
+      <h3>Três linhas de defesa</h3>
+      <ol>
+        <li><span class="flag">cai na prova</span><b>OM</b>: identifica, avalia, controla e mitiga riscos; controles internos instituídos e mantidos pelos Agentes Responsáveis (OD, AF e Gestores) e pelo Conselho de Gestão.</li>
+        <li><b>ACI</b> (com EMA, ODS e DE): apoia os controles e supervisiona e monitora a 1ª linha — riscos, integridade, conformidade, controle orçamentário-financeiro, orientação e treinamento. COFAMAR e COPLAN também integram.</li>
+        <li><b>CCIMAR</b>: auditoria e consultoria, com independência, autonomia técnica e objetividade.</li>
+      </ol>
+      <p><b>Controle externo</b>: Congresso Nacional, com auxílio do TCU. Prestação de contas anual: Relatório de Gestão, Relatório de Auditoria e Rol de Responsáveis.</p>
+      <p>Avaliação da gestão = <b>conformidade</b> (legalidade + legitimidade + economicidade) + <b>desempenho</b> (eficiência + eficácia + economicidade + efetividade).</p>
+      <h3>Programa Netuno</h3>
+      <div class="flow"><span>Autoavaliação</span><i>→</i><span>Validação</span><i>→</i><span>PMGes</span><i>→</i><span>Implementação</span><i>→</i><span>Controle</span><i>→</i><span>Ação corretiva</span></div>
+      <ul>
+        <li><span class="flag">cai na prova</span>Ferramentas: <b>PMGes</b> (Plano de Melhoria da Gestão, feito com <b>5W3H</b>), <b>PEO</b> (missão, visão, objetivos e iniciativas estratégicas), <b>PGR</b> (gerenciamento de riscos), <b>PAG</b> (acompanhamento da gestão, levado todo mês ao Conselho), gestão de processos e projetos, carta de serviços, pesquisa de clima e satisfação, sistema de indicadores.</li>
+        <li>Depois do PMGes: atualizar o PEO → o PGR → o PAG.</li>
+      </ul>
+      <h3>Conselho de Gestão</h3>
+      <ul>
+        <li>Assessora o Comando na promoção do desenvolvimento organizacional e das melhores práticas. Reunião ordinária até o <b>dia 10</b> do mês; extraordinária em qualquer data.</li>
+        <li>Aprova o PAR e o PMGes do exercício seguinte; examina e emite parecer sobre prestações de contas e legalidade das licitações.</li>
+        <li><b>Relator</b>: oficiais e GM (exceto em estágio) ou servidores qualificados, designados pelo OD, para verificar a regularidade da documentação e relatar as verificações, justificando o parecer.</li>
+      </ul>
+    </div>
+  </details>
+
+  <details class="ue" id="ue10">
+    <summary><span class="ue-code">UE 10</span><span class="ue-title">Licitações e Contratos</span><span class="ue-norm">SGM-102 · Lei 14.133</span></summary>
+    <div class="ue-body">
+      <p>Licitação: processo administrativo → seleção de candidatos → aptidão para celebrar contratos.</p>
+      <p><span class="flag">cai na prova</span><b>Modalidades</b> (Lei 14.133/2021): <b>pregão</b> (bens e serviços comuns) · <b>concorrência</b> (bens e serviços especiais; obras e serviços de engenharia) · <b>concurso</b> (trabalho técnico, científico ou artístico) · <b>leilão</b> (alienação de bens móveis ou imóveis) · <b>diálogo competitivo</b> (quando as demais não servem e é preciso inovar). Convite e tomada de preços foram extintos.</p>
+      <h3>Contratação direta</h3>
+      <div class="tbl"><table>
+        <thead><tr><th></th><th>Dispensa (art. 75)</th><th>Inexigibilidade (art. 74)</th></tr></thead>
+        <tbody>
+          <tr><td>Competição</td><td>Possível, mas a lei permite não licitar</td><td>Inviável</td></tr>
+          <tr><td>Rol</td><td>Taxativo</td><td>Exemplificativo</td></tr>
+          <tr><td>Exemplos</td><td>Baixo valor; emergência; licitação deserta; materiais das Forças Armadas para padronização logística</td><td>Fornecedor exclusivo; artista consagrado; notória especialização; credenciamento; imóvel específico</td></tr>
+        </tbody>
+      </table></div>
+      <p>Limites de dispensa por valor em 2026 (Decreto 12.807/2025): R$ 130.984,20 para obras, engenharia e manutenção de veículos; R$ 65.492,11 para outros serviços e compras.</p>
+      <h3>Fases da licitação (art. 17)</h3>
+      <div class="flow"><span>Preparatória</span><i>→</i><span>Divulgação do edital</span><i>→</i><span>Propostas e lances</span><i>→</i><span>Julgamento</span><i>→</i><span>Habilitação</span><i>→</i><span>Recursal</span><i>→</i><span>Homologação</span></div>
+      <p class="note">A habilitação pode vir antes do julgamento por ato motivado (inversão de fases).</p>
+      <h3>Processo de obtenção na MB</h3>
+      <div class="flow"><span>PA</span><i>→</i><span>Procura</span><i>→</i><span>Licitação</span><i>→</i><span>SOLEMP</span><i>→</i><span>Empenho</span><i>→</i><span>Liquidação</span><i>→</i><span>SISBENS</span></div>
+      <p>Em três blocos: <b>Planejamento</b> (alinhamento ao PEO, revisão do PA, aprovação no PAR da UGR, DFD, equipe de planejamento, ETP com riscos, TR com pesquisa de preços) → <b>Seleção do fornecedor</b> (as 7 fases acima) → <b>Gestão do contrato</b> (designar fiscais, assinatura, reunião inicial, registro de ocorrências, aditamento, recebimento do objeto, sanções).</p>
+      <h3>Quem faz o quê</h3>
+      <ul>
+        <li><span class="flag">cai na prova</span><b>Setor requisitante</b>: identifica a necessidade de bens, serviços e obras e a formaliza (DFD).</li>
+        <li><b>Equipe de planejamento</b>: discrimina as características do objeto e estima o valor (ETP, TR).</li>
+        <li><b>Agente de contratação</b>: designado pela autoridade competente entre servidores efetivos ou empregados dos quadros permanentes; toma decisões, acompanha o trâmite e dá impulso à licitação até a homologação. No pregão, é o pregoeiro.</li>
+        <li><b>Gestor de contratos</b>: coordena e acompanha as fiscalizações técnica, administrativa e setorial e os atos preparatórios e de instrução (reajuste, prorrogação, pagamento, sanções).</li>
+        <li><b>Fiscal / equipe de fiscalização</b>: acompanha e fiscaliza a execução do contrato e registra as ocorrências.</li>
+      </ul>
+      <p><b>Conflito de interesses</b>: quem participa do planejamento não pode ser pregoeiro ou membro da comissão; quem pratica o ato não pode fiscalizá-lo; pregoeiro não pode ser fiscal do contrato.</p>
+    </div>
+  </details>
+  </div>
+</div>
+</section>
+
+<!-- ============ SIMULADO ============ -->
+<section data-view="simulado" aria-labelledby="h-sim" hidden>
+<div class="wrap">
+  <div class="sec-h"><h2 id="h-sim">Simulado</h2></div>
+  <p class="lead">Questões sorteadas do banco (múltipla escolha, V/F, completar e discursivas), no estilo das verificações dos slides e dos bizus. Depois de responder, cada questão mostra a fonte do gabarito: a UE e o número do slide, ou o artigo da norma.</p>
+
+  <div class="controls">
+    <div class="ctl"><span class="lbl">Unidades</span><div class="chips" id="f-ue"></div></div>
+    <div class="ctl"><span class="lbl">Tipo de questão</span><div class="chips" id="f-tipo"></div></div>
+    <div class="ctl"><label for="f-qtd">Quantidade</label>
+      <select id="f-qtd"><option value="10">10 questões</option><option value="15" selected>15 questões</option><option value="25">25 questões</option><option value="999">Todas do filtro</option></select>
+    </div>
+    <div class="btn-row"><button class="btn primary" id="btn-gerar" type="button">Gerar novo simulado</button><button class="btn" id="btn-erradas" type="button" aria-pressed="false">Mostrar só as erradas</button><button class="btn" id="btn-limpar" type="button">Limpar respostas</button></div>
+  </div>
+
+  <div class="score" aria-live="polite">
+    <div class="score-top"><span class="score-big" id="sc-pct">—</span><span class="score-sub" id="sc-txt">Responda para ver o desempenho</span></div>
+    <div class="bar"><span class="g" id="sc-g" style="width:0%"></span><span class="r" id="sc-r" style="width:0%"></span></div>
+  </div>
+
+  <div class="qs" id="qs"></div>
+</div>
+</section>
+
+<!-- ============ PROVA ANTERIOR ============ -->
+<section data-view="prova" aria-labelledby="h-prova" hidden>
+<div class="wrap">
+  <div class="sec-h"><h2 id="h-prova">Prova anterior</h2></div>
+  <p class="lead">O que caiu na última prova, das suas duas anotações, com resposta-modelo. Cada gabarito traz a fonte: a UE e o slide de onde saiu, ou o artigo da norma quando os slides não cobrem o assunto. Escreva no rascunho antes de abrir o gabarito; o rascunho fica salvo neste aparelho.</p>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 1 · discursiva</span></div>
+    <h3>Ciclo de pagamento do auxílio-fardamento — cite os 5 agentes responsáveis</h3>
+    <textarea id="r-af" data-draft="af" placeholder="Seu rascunho…" aria-label="Rascunho: auxílio-fardamento"></textarea>
+    <button class="btn reveal" type="button" data-target="m-af">Ver resposta-modelo</button>
+    <div class="model" id="m-af" hidden>
+      <p>O auxílio-fardamento é um direito remuneratório em pecúnia (MP 2.215-10/2001, art. 2º, I, "d") para custear o fardamento. É calculado sobre o soldo vigente na data do pagamento.</p>
+      <p><b>Quando é pago:</b></p>
+      <ul>
+        <li><b>1,5 soldo</b> ao ser declarado Guarda-Marinha/Aspirante ou promovido a 3º-Sargento (e na nomeação de oficiais e sargentos).</li>
+        <li><b>1 soldo</b> a cada promoção, na convocação, designação ou reinclusão e <b>a cada 3 anos no mesmo posto ou graduação</b>, contados do dia da promoção.</li>
+        <li>Perda do uniforme em sinistro ou calamidade: concessão avaliada por sindicância.</li>
+      </ul>
+      <p><b>Como chega ao contracheque (os 5 agentes):</b> o direito nasce na OS (documento de origem).</p>
+      <ol>
+        <li><b>Encarregado de Pessoal</b> (OMC) elabora a OS de Pagamento.</li>
+        <li><b>Ordenador de Despesa</b> (OMC) assina a OS de Pagamento.</li>
+        <li><b>Agente de Pagamento</b> (OC) lança o direito no SISPAG.</li>
+        <li><b>Fiel de Pagamento</b> (OC) executa e confere os lançamentos.</li>
+        <li><b>PAPEM</b>, Órgão Pagador, calcula a folha e credita na conta; o valor aparece no BP.</li>
+      </ol>
+      <p class="note">Depois do pagamento, o Relator de Pagamento confere a FF e a FAIQ com a OS. Se o professor quiser só pessoas na lista, use o Relator no lugar da PAPEM. O art. 61 do Decreto 4.307, que limitava um novo auxílio dentro de 1 ano, foi revogado em 2025.</p>
+      <p class="ref"><b>FONTE</b>MP 2.215-10/2001, art. 2º, I, “d”, e Anexo IV, Tabela II, alíneas b, c, g, h, i e l · Decreto 4.307/2002, arts. 62 a 64 (o art. 61 foi revogado pelo Decreto 12.645/2025) · UE 07, slide 24 (auxílio-fardamento nos direitos remuneratórios), slides 12 a 15 (fluxo OMC → OC → PAPEM) e slide 29 (relatoria). Os slides não detalham o auxílio: valores e prazos vêm da MP e do decreto.</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-af1"> Direito remuneratório em pecúnia, sobre o soldo</label>
+        <label><input type="checkbox" id="k-af2"> Ingresso 1,5 soldo · promoção 1 soldo</label>
+        <label><input type="checkbox" id="k-af3"> A cada 3 anos no mesmo posto/graduação</label>
+        <label><input type="checkbox" id="k-af4"> OS como documento de origem</label>
+        <label><input type="checkbox" id="k-af5"> EP → OD → Agente de Pagamento → Fiel → PAPEM</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotações 1 e 2 · discursiva</span></div>
+    <h3>Fases da despesa: empenho, liquidação e pagamento (F·E·L·P)</h3>
+    <textarea id="r-felp" data-draft="felp" placeholder="Seu rascunho…" aria-label="Rascunho: fases da despesa"></textarea>
+    <button class="btn reveal" type="button" data-target="m-felp">Ver resposta-modelo</button>
+    <div class="model" id="m-felp" hidden>
+      <p>Antes das fases vem a <b>fixação</b> (a despesa prevista na LOA/PA) e os estágios iniciais: determinação de necessidades, procura e licitação.</p>
+      <ol>
+        <li><b>Empenho</b>: ato do Ordenador de Despesa que cria para o Estado a obrigação de pagamento e debita a dotação de crédito. Gera a Nota de Empenho no SIAFI (a partir da SOLEMP no SAFIN). Nenhuma despesa sem prévio empenho.</li>
+        <li><b>Liquidação</b>: verificação do direito do credor — conferência do material entregue ou do serviço prestado, com certificado de recebimento ou de prestação de serviço. Apura o que, quanto e a quem pagar.</li>
+        <li><b>Pagamento</b>: só pode ocorrer após a liquidação; autorizado pelo OD e feito por Ordem Bancária no SIAFI. Prazo de 30 dias (salvo prazo no contrato), para não gerar multa e juros.</li>
+      </ol>
+      <p class="ref"><b>FONTE</b>UE 03, slide 14 (crédito na LOA), slides 28 a 31 (empenho, liquidação e pagamento), slide 36 (SAFIN × SIAFI) e slides 40–41 (verificação) · Lei 4.320/1964, arts. 58, 60, 62 e 63.</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-fe1"> Empenho debita a dotação e cria compromisso</label>
+        <label><input type="checkbox" id="k-fe2"> Liquidação = verificação do material/serviço</label>
+        <label><input type="checkbox" id="k-fe3"> Pagamento só após a liquidação</label>
+        <label><input type="checkbox" id="k-fe4"> NE e OB no SIAFI; prazo de 30 dias</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotações 1 e 2 · discursiva</span></div>
+    <h3>As três linhas de defesa na MB</h3>
+    <textarea id="r-lin" data-draft="lin" placeholder="Seu rascunho…" aria-label="Rascunho: três linhas de defesa"></textarea>
+    <button class="btn reveal" type="button" data-target="m-lin">Ver resposta-modelo</button>
+    <div class="model" id="m-lin" hidden>
+      <p>O SCIMB segue o modelo das Três Linhas de Defesa (Portaria MB/MD 18/2021):</p>
+      <ol>
+        <li><b>1ª linha — cada OM</b>: identifica, avalia, controla e mitiga os riscos. Os controles internos são instituídos e mantidos pelos Agentes Responsáveis (OD, Agente Fiscal e Gestores) e pelo Conselho de Gestão.</li>
+        <li><b>2ª linha — ACI (Assessorias de Controle Interno)</b> do EMA e dos ODS, com as Diretorias Especializadas: apoiam os controles e fazem a supervisão e o monitoramento da 1ª linha (riscos, integridade, conformidade, controle orçamentário-financeiro, orientação e treinamento). COFAMAR e COPLAN também integram.</li>
+        <li><b>3ª linha — CCIMAR</b>: auditoria interna e consultoria, com independência, autonomia técnica e objetividade.</li>
+      </ol>
+      <p>Fora das linhas, o controle externo é do Congresso Nacional com auxílio do TCU.</p>
+      <p class="ref"><b>FONTE</b>UE 09, slides 9 a 12 (as três linhas) e slide 13 (controle externo) · Portaria MB/MD nº 18/2021, Normas do SCIMB, arts. 6º, 7º e 8º.</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-li1"> 1ª OM (agentes responsáveis)</label>
+        <label><input type="checkbox" id="k-li2"> 2ª ACI: supervisão e monitoramento</label>
+        <label><input type="checkbox" id="k-li3"> 3ª CCIMAR: auditoria e consultoria</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 1 · discursiva</span></div>
+    <h3>Inexigibilidade de licitação — quais são os casos</h3>
+    <textarea id="r-inex" data-draft="inex" placeholder="Seu rascunho…" aria-label="Rascunho: inexigibilidade"></textarea>
+    <button class="btn reveal" type="button" data-target="m-inex">Ver resposta-modelo</button>
+    <div class="model" id="m-inex" hidden>
+      <p>É inexigível a licitação quando a <b>competição é inviável</b> (Lei 14.133/2021, art. 74). O rol é <b>exemplificativo</b>; em especial:</p>
+      <ol>
+        <li>Material, equipamento, gênero ou serviço que só pode ser fornecido por <b>produtor, empresa ou representante comercial exclusivo</b>.</li>
+        <li><b>Profissional do setor artístico</b>, direto ou por empresário exclusivo, consagrado pela crítica ou pela opinião pública.</li>
+        <li><b>Serviços técnicos especializados de natureza predominantemente intelectual</b> com profissionais ou empresas de <b>notória especialização</b> (vedada para publicidade e divulgação).</li>
+        <li>Objetos que devam ou possam ser contratados por <b>credenciamento</b>.</li>
+        <li><b>Aquisição ou locação de imóvel</b> cujas instalações e localização tornem necessária a sua escolha.</li>
+      </ol>
+      <p class="ref"><b>FONTE</b>UE 10, slides 11 e 13 (conceito e rol exemplificativo) · Lei 14.133/2021, art. 74, incisos I a V. Os slides não listam os casos; a lista vem da lei.</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-in1"> Competição inviável · rol exemplificativo</label>
+        <label><input type="checkbox" id="k-in2"> Pelo menos 3 dos 5 casos</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 2 · discursiva</span></div>
+    <h3>Contratação direta: diferença entre dispensa e inexigibilidade</h3>
+    <textarea id="r-dir" data-draft="dir" placeholder="Seu rascunho…" aria-label="Rascunho: contratação direta"></textarea>
+    <button class="btn reveal" type="button" data-target="m-dir">Ver resposta-modelo</button>
+    <div class="model" id="m-dir" hidden>
+      <p>Licitar é a regra; a contratação direta é a exceção e tem duas formas:</p>
+      <ul>
+        <li><b>Dispensa</b> (art. 75): a licitação é <b>possível</b>, mas a lei permite não realizá-la por interesse público. Rol <b>taxativo</b>. Exemplos: baixo valor (2026: R$ 65.492,11 para compras e serviços), emergência ou calamidade, licitação deserta ou fracassada, materiais de uso das Forças Armadas para manter a padronização logística dos meios navais, aéreos e terrestres.</li>
+        <li><b>Inexigibilidade</b> (art. 74): a licitação é <b>inviável</b> porque não há como haver competição. Rol <b>exemplificativo</b>. Exemplos: fornecedor exclusivo, artista consagrado, notória especialização, credenciamento, imóvel específico.</li>
+      </ul>
+      <p>Nas duas, o processo de contratação direta precisa ser instruído e justificado (art. 72): demanda, estimativa de despesa, razão da escolha do contratado e justificativa do preço.</p>
+      <p class="ref"><b>FONTE</b>UE 10, slides 11 a 13 e 20–21 (verificação) · Lei 14.133/2021, arts. 72, 74 e 75 (Forças Armadas: art. 75, IV, “g”) · Decreto 12.807/2025 (valores de 2026).</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-di1"> Dispensa: competição possível, lei permite não licitar</label>
+        <label><input type="checkbox" id="k-di2"> Inexigibilidade: competição inviável</label>
+        <label><input type="checkbox" id="k-di3"> Taxativo × exemplificativo</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 2 · discursiva · 2 pontos</span></div>
+    <h3>Explique como é o processo de pagamento</h3>
+    <textarea id="r-pag" data-draft="pag" placeholder="Seu rascunho…" aria-label="Rascunho: processo de pagamento"></textarea>
+    <button class="btn reveal" type="button" data-target="m-pag">Ver resposta-modelo</button>
+    <div class="model" id="m-pag" hidden>
+      <p>Na UE 7 o tópico se chama "Processo de Pagamento no SISPAG":</p>
+      <ol>
+        <li>O direito nasce num <b>documento de origem</b> — a OS é o mais comum; também portaria, ofício judicial ou boletim administrativo.</li>
+        <li>Na OMC, o <b>Encarregado de Pessoal</b> elabora a OS de Pagamento, assinada pelo <b>Ordenador de Despesa</b>.</li>
+        <li>Na OC, o <b>Agente de Pagamento</b>, com o <b>Fiel de Pagamento</b>, lança no SISPAG.</li>
+        <li>A <b>PAPEM</b> (Órgão Pagador) calcula a folha, credita nas contas e emite o Bilhete de Pagamento.</li>
+        <li><b>Relatoria</b>: o Relator de Pagamento confere a FF e a FAIQ com os documentos de origem.</li>
+      </ol>
+      <p>O que não pode esperar a folha mensal sai pela <b>PAG-IMED</b>, semanal (adicional de férias, adiantamento do natalino, dias vencidos de recém-admitidos, pró-labore do TTC).</p>
+      <p class="note">Se a questão se referir ao pagamento como fase da despesa (UE 3): só após a liquidação, por Ordem Bancária no SIAFI, em até 30 dias, evitando multa e juros.</p>
+      <p class="ref"><b>FONTE</b>UE 07, slides 9 a 15 (SISPAG, estrutura, documentos e fluxo), slide 28 (PAG-IMED) e slide 29 (relatoria) · UE 03, slide 31 (pagamento como fase da despesa).</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-pg1"> Documento de origem (OS)</label>
+        <label><input type="checkbox" id="k-pg2"> OMC → OC → PAPEM/SISPAG</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 2 · discursiva</span></div>
+    <h3>Função do municiamento (conferência)</h3>
+    <textarea id="r-mun" data-draft="mun" placeholder="Seu rascunho…" aria-label="Rascunho: municiamento"></textarea>
+    <button class="btn reveal" type="button" data-target="m-mun">Ver resposta-modelo</button>
+    <div class="model" id="m-mun" hidden>
+      <p>O municiamento cuida da <b>alimentação do pessoal</b>, aplicando recursos materiais, orçamentários e financeiros com foco na saúde. Funciona por cinco controles: pessoal municiado, despesa autorizada, movimentação de gêneros, numerário e administração dos ranchos.</p>
+      <p><b>Na conferência</b> (controle da movimentação de gêneros):</p>
+      <ul>
+        <li>O <b>Oficial de Serviço recebe e confere</b> os gêneros entregues na OM.</li>
+        <li>O <b>Relator de Municiamento</b> faz o balanço mensal do paiol de gêneros no último dia do mês, designado pelo Agente Fiscal; os demais oficiais relatores fazem os balanços dos paióis.</li>
+        <li>O <b>médico de bordo</b> lavra o Termo de Despesa.</li>
+        <li>O <b>Agente Fiscal</b> autoriza os pedidos, aprova vales ao paiol e cardápios; o <b>Gestor</b> faz pedidos, cardápio, vales, diário de gêneros e inventários.</li>
+      </ul>
+      <p class="ref"><b>FONTE</b>UE 06, slides 8–9 (finalidade e controles), slides 11 a 13 (agente fiscal, gestor e auxiliares), slide 14 (controle da movimentação de gêneros) e slides 18–19 (verificação).</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-mu1"> Alimentação do pessoal / cinco controles</label>
+        <label><input type="checkbox" id="k-mu2"> Oficial de Serviço recebe e confere</label>
+        <label><input type="checkbox" id="k-mu3"> Relator faz o balanço mensal do paiol</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 2 · discursiva</span></div>
+    <h3>Contrato de autonomia de gestão (o que permite a OMPS operar)</h3>
+    <textarea id="r-cag" data-draft="cag" placeholder="Seu rascunho…" aria-label="Rascunho: contrato de autonomia de gestão"></textarea>
+    <button class="btn reveal" type="button" data-target="m-cag">Ver resposta-modelo</button>
+    <div class="model" id="m-cag" hidden>
+      <p><b>Autonomia de gestão</b> é o modelo de administração gerencial em que decisões e ações são orientadas para resultados, com foco nas demandas dos clientes da organização, baseado no Planejamento Estratégico Organizacional (PEO).</p>
+      <p>A autonomia gerencial, orçamentária e financeira dos dirigentes das OMPS fica <b>condicionada à celebração de contrato específico</b>: o <b>Contrato de Autonomia de Gestão</b> (Lei 9.724/1998, art. 3º; Decreto 11.712/2023). Ele estabelece os <b>objetivos, as metas e os indicadores de desempenho</b> da OMPS, os recursos necessários e os instrumentos de avaliação. Prazo mínimo de 1 ano, renovável. Serve de instrumento de acompanhamento e avaliação do desempenho.</p>
+      <p>As OMPS (I, C e E) prestam serviços a outras OM e a clientes extra-Marinha e cobram a partir dos custos incorridos.</p>
+      <p class="ref"><b>FONTE</b>UE 08, slides 9–10 e 19–20 (verificação) · Lei 9.724/1998, art. 3º · Decreto 11.712/2023, art. 1º, §§ 1º e 2º.</p>
+      <div class="keys"><span class="lbl">Pontos que o corretor procura</span>
+        <label><input type="checkbox" id="k-ca1"> Gestão orientada para resultados (PEO)</label>
+        <label><input type="checkbox" id="k-ca2"> Autonomia condicionada ao contrato</label>
+        <label><input type="checkbox" id="k-ca3"> Objetivos, metas e indicadores de desempenho</label>
+      </div>
+    </div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 1 · associação</span></div>
+    <h3>Diga que material é cada objeto</h3>
+    <div class="match" id="mt-mat"></div>
+    <div class="btn-row"><button class="btn primary" type="button" data-check="mt-mat">Conferir</button><button class="btn" type="button" data-reset="mt-mat">Refazer</button></div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 1 · associação</span></div>
+    <h3>Associe cada ator do contrato à sua função</h3>
+    <div class="match" id="mt-ctr"></div>
+    <div class="btn-row"><button class="btn primary" type="button" data-check="mt-ctr">Conferir</button><button class="btn" type="button" data-reset="mt-ctr">Refazer</button></div>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 1 · associação</span></div>
+    <h3>Sistemas: a que área pertence cada um</h3>
+    <div class="match" id="mt-sis"></div>
+    <div class="btn-row"><button class="btn primary" type="button" data-check="mt-sis">Conferir</button><button class="btn" type="button" data-reset="mt-sis">Refazer</button></div>
+    <p class="note">SINGRA: Sistema de Informações Gerenciais do Abastecimento, onde a OM faz RMC, RD e RME. Plano Diretor: instrumento permanente de planejamento, execução e acompanhamento; seu sistema é o SIPLAD.<span class="ref"><b>FONTE</b>UE 04, slides 28–30 · UE 02, slides 19–20 e 32–34</span></p>
+  </div>
+
+  <div class="pa">
+    <div class="pa-h"><span class="src">Anotação 2 · definição</span></div>
+    <h3>ODS ligado à Intendência</h3>
+    <button class="btn reveal" type="button" data-target="m-ods">Ver resposta</button>
+    <div class="model" id="m-ods" hidden>
+      <p><b>SGM — Secretaria-Geral da Marinha</b>, Órgão de Direção Setorial responsável pelas atividades de Intendência (orçamento, finanças, abastecimento, patrimônio, pagamento, licitações). Também é o Órgão Central do SCIMB e o órgão de superintendência do SAbM. O EMA é o Órgão de Direção Geral.</p>
+      <p class="ref"><b>FONTE</b>UE 01, slides 9, 10 e 20 (verificação) · UE 04, slide 15 · Portaria MB/MD nº 18/2021, art. 4º, III.</p>
+    </div>
+  </div>
+
+  <div class="sec-h"><h2>Bizus do grupo geral</h2></div>
+  <p class="lead">Perguntas do arquivo de bizus. Toque no cartão para ver a resposta. Formato relatado: maioria de múltipla escolha, algumas de citar, questões de associar e de completar, e 1 discursiva; licitação caiu pouco.</p>
+  <div class="cards" id="bizus"></div>
+
+  <div class="sec-h"><h2>O que estudar</h2></div>
+  <p class="lead">Lista do grupo. Marque o que já revisou; fica salvo neste aparelho.</p>
+  <div class="check" id="todo"></div>
+
+  <footer><p>Como ler as fontes do gabarito: “UE 03, slide 29” é o slide 29 do PDF da UE 03, o número que aparece no canto inferior direito do slide. “Bizus do grupo” é o arquivo de bizus do grupo geral.</p><p>Fontes: slides NSI-SMV UE 01–10 (CIAW) e bizus do grupo; Lei 4.320/1964 (fases da despesa); MP 2.215-10/2001 e Decreto 4.307/2002 (auxílio-fardamento); Lei 9.724/1998 e Decreto 11.712/2023 (OMPS); Portaria MB/MD 18/2021 (SCIMB); Lei 14.133/2021 e Decreto 12.807/2025 (valores de 2026); Portaria STN 448/2002 (classificação de material).</p></footer>
+</div>
+</section>
+
+<!-- ============ BOI ============ -->
+<section data-view="boi" aria-labelledby="h-boi" hidden>
+<div class="wrap">
+  <div class="sec-h"><h2 id="h-boi">Boi</h2><button class="btn" id="btn-treino" type="button" aria-pressed="false">Modo treino</button></div>
+  <p class="lead">Os bizus do boi, organizados por unidade e conferidos com os slides e as normas. A fonte segue o padrão do gabarito: UE e número do slide. No modo treino, as respostas ficam escondidas até você tocar no título.</p>
+  <div class="boi-sum" id="boi-sum"></div>
+  <div class="boi-fix" id="boi-fix"></div>
+  <div id="boi-list"></div>
+  <p class="boi-src">Fontes: slides NSI-SMV UE 01 a UE 10 (CIAW); SGM-301, itens 1.2 e 1.3 (conta de gestão e conta de responsabilidade); CF/1988, art. 165, § 2º; Lei 4.320/1964, art. 63; Portaria MB/MD nº 18/2021.</p>
+</div>
+</section>
+</main>
+
+<script>
+(function(){
+"use strict";
+var store={get:function(k,d){try{var v=localStorage.getItem(k);return v?JSON.parse(v):d}catch(e){return d}},set:function(k,v){try{localStorage.setItem(k,JSON.stringify(v))}catch(e){}}};
+function $(s,r){return (r||document).querySelector(s)}
+function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s))}
+function esc(s){return String(s).replace(/[&<>"]/g,function(c){return {"&":"&amp;","<":"&lt;",">":"&gt;",'"':"&quot;"}[c]})}
+function norm(s){return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g,"").replace(/[^a-z0-9]/g,"")}
+
+/* ---------- navegação por abas ---------- */
+var VIEWS=["resumo","simulado","prova","boi"];
+function showView(){
+  var h=location.hash.slice(1);
+  var target=VIEWS.indexOf(h)>=0?h:"resumo";
+  if(VIEWS.indexOf(h)<0 && /^ue\d\d$/.test(h)){var d=document.getElementById(h);if(d)d.open=true}
+  $$("section[data-view]").forEach(function(s){s.hidden=s.getAttribute("data-view")!==target});
+  $$(".tab").forEach(function(t){t.setAttribute("aria-selected",t.getAttribute("data-view")===target?"true":"false")});
+}
+window.addEventListener("hashchange",function(){showView();var hh=$(".top").offsetHeight;if(VIEWS.indexOf(location.hash.slice(1))>=0&&window.scrollY>hh){window.scrollTo(0,hh)}});
+showView();
+
+$("#btn-expand").addEventListener("click",function(){$$("details.ue").forEach(function(d){d.open=true})});
+$("#btn-collapse").addEventListener("click",function(){$$("details.ue").forEach(function(d){d.open=false})});
+
+/* ---------- banco de questões ---------- */
+var TIPOS={mc:"Múltipla escolha",vf:"Verdadeiro ou falso",fill:"Completar",disc:"Discursiva"};
+var Q=[
+{id:"m01",ue:1,t:"mc",p:"O Órgão de Direção Setorial responsável pelas atividades de Intendência na MB é a:",o:["DGPM","SGM","DGMM","EMA"],a:1,e:"A SGM é o ODS da Intendência. O EMA é o Órgão de Direção Geral."},
+{id:"m02",ue:1,t:"mc",p:"A norma que rege o Sistema de Controle Interno da MB (SCIMB) é a:",o:["SGM-302","SGM-201","SGM-601","SGM-305"],a:2,e:"SGM-601 (série 600, CCIMAR). 302 = pagamento; 201 = abastecimento; 305 = municiamento."},
+{id:"m03",ue:1,t:"mc",p:"A norma SGM-305 trata de:",o:["Pagamento de pessoal","Municiamento","Gestão patrimonial","Custos"],a:1,e:"SGM-305 = Normas sobre Municiamento."},
+{id:"m04",ue:2,t:"mc",p:"“Parcela do Plano Diretor correspondente a um exercício financeiro” é o(a):",o:["Meta","Ação Interna","Agregador","Plano de Ação"],a:3,e:"O PA é a fatia do PD de um exercício — o orçamento da MB no ano."},
+{id:"m05",ue:2,t:"mc",p:"Em qual ciclo do Plano Diretor as OM encaminham subsídios para a proposta orçamentária da MB?",o:["Ciclo de Planejamento","Ciclo de Execução","Ciclo de Controle","Ciclo de Avaliação"],a:0,e:"Subsídios das OM (jan–mar) fazem parte do Ciclo de Planejamento."},
+{id:"m06",ue:2,t:"mc",p:"Quem preside o COFAMAR?",o:["O CEMA","O Secretário-Geral da Marinha","O Comandante da Marinha","O Diretor da DGOM"],a:2,e:"COFAMAR: Comandante da Marinha, reuniões trimestrais. COPLAN: CEMA, 2 a 3 reuniões por ano."},
+{id:"m07",ue:2,t:"mc",p:"O instrumento de materialização das metas da MB, com detalhamento e identificação clara e objetiva, é a:",o:["Ação Interna","Nota de Empenho","Meta prioritária","SOLEMP"],a:0,e:"A Ação Interna (AI) materializa a meta. Ex.: meta hospital → AI-1 projeto executivo, AI-2 construção."},
+{id:"m08",ue:3,t:"mc",p:"Para uma OM realizar execução financeira, precisa de pelo menos dois agentes responsáveis:",o:["OD e Agente Fiscal","OD e Agente Financeiro","Agente Fiscal e Gestor Patrimonial","Gestor e Relator"],a:1,e:"Mínimo: Ordenador de Despesa e Agente Financeiro (gestor da execução financeira)."},
+{id:"m09",ue:3,t:"mc",p:"Auxilia o OD no controle, fiscalização e acompanhamento, e normalmente é o Imediato ou Vice-Diretor:",o:["Agente Financeiro","Relator","Agente Fiscal","Gestor Patrimonial"],a:2,e:"Agente Fiscal: Imediato/Vice-Diretor, mais antigo que os demais agentes."},
+{id:"m10",ue:3,t:"mc",p:"Os estágios iniciais da despesa são:",o:["Empenho, liquidação e pagamento","Fixação, empenho e liquidação","Determinação de necessidades, procura e licitação","Planejamento, execução e controle"],a:2,e:"D·P·L. Empenho, liquidação e pagamento são as fases da despesa."},
+{id:"m11",ue:3,t:"mc",p:"A SOLEMP é registrada no ____ e a Nota de Empenho no ____.",o:["SIAFI · SAFIN","SAFIN · SIAFI","SIPLAD · SIAFI","SINGRA · SAFIN"],a:1,e:"SAFIN (MB): PAR e SOLEMP. SIAFI (Governo Federal): NE e Ordem Bancária."},
+{id:"m12",ue:3,t:"mc",p:"Prazo máximo de aplicação de um Suprimento de Fundos fixado pelo OD:",o:["30 dias","60 dias","90 dias","120 dias"],a:2,e:"Até 90 dias de aplicação; prestação de contas em até 30 dias depois."},
+{id:"m13",ue:4,t:"mc",p:"O órgão de direção gerencial do Sistema de Abastecimento da Marinha é a:",o:["SGM","DAbM","COpAb","CSupAb"],a:1,e:"DAbM = direção gerencial. SGM = superintendência. COpAb/CSupAb = controle."},
+{id:"m14",ue:4,t:"mc",p:"Categorias de material controladas pelo COpAb:",o:["Gêneros, fardamento e saúde","Sobressalentes, munição e combustíveis","Viaturas, material comum e ração","Fardamento, munição e gêneros"],a:1,e:"COpAb: sobressalentes, munição e combustíveis."},
+{id:"m15",ue:4,t:"mc",p:"Qual a diferença entre PDU e PEU?",o:["O PEU mantém mais estoque que o PDU","O PDU tem estoque maior e mais itens; o PEU atende prioritariamente por encomenda","O PDU só atende oficiais","Não há diferença"],a:1,e:"Verificação da UE 4: PDU com níveis de estoque e variedade maiores; PEU prioriza encomendas."},
+{id:"m16",ue:4,t:"mc",p:"Andaina de propriedade da OM, necessária ao efetivo exercício das atividades do pessoal nela lotado:",o:["Básica","Complementar","Especial","Extraordinária"],a:2,e:"Especial = da OM. Básica e Complementar = do usuário. Extraordinária = da OM ou do usuário, fora da linha do SAbM."},
+{id:"m17",ue:4,t:"mc",p:"Requisição do SINGRA usada para pedidos urgentes, solicitados por mensagem:",o:["RMC","RD","RME","PIM"],a:2,e:"RME = Requisição de Material Especial. RMC = consumo; RD = devolução; PIM é do SISBENS."},
+{id:"m18",ue:5,t:"mc",p:"“Responsável pela custódia e conservação dos bens patrimoniais sob sua guarda e uso; assina o TRI.” Trata-se do:",o:["Encarregado de Centro de Consumo","Fiel de Suprimento","Encarregado de Incumbência","Gestor Patrimonial"],a:2,e:"Encarregado de Incumbência — bizu do grupo: o professor dá a definição e pergunta quem é."},
+{id:"m19",ue:5,t:"mc",p:"Quem solicita itens para consumo interno da OM por meio do PIM no SISBENS?",o:["Encarregado do Centro de Consumo","Fiel de Armazenagem","Agente Fiscal","Encarregado de Incumbência"],a:0,e:"O Encarregado do CECO usa o PIM. Se o item não existir, o Fiel de Suprimento emite RMC ou SOLEMP."},
+{id:"m20",ue:5,t:"mc",p:"Material em perfeitas condições de uso, mas sem aproveitamento ou aplicação na OM:",o:["Recuperável","Ocioso","Antieconômico","Inservível"],a:1,e:"Ocioso. Recuperável = precário mas recuperável; antieconômico = obsoleto/caro de manter; inservível = não serve mais."},
+{id:"m21",ue:5,t:"mc",p:"No SISBENS, o módulo que controla os bens móveis é o:",o:["SISTOQUE","CADBEM","QUAESTOR","SINGRA"],a:1,e:"CADBEM = bens móveis; SISTOQUE = estoque."},
+{id:"m22",ue:5,t:"mc",p:"Na classificação patrimonial da MB, uma pistola é:",o:["Material de consumo","Material de consumo controlado","Material permanente controlado","Material permanente"],a:2,e:"Bem móvel adquirido pela OM Controladora responsável pelo símbolo de jurisdição: material permanente controlado. Munição é material de consumo controlado."},
+{id:"m23",ue:6,t:"mc",p:"Quem realiza o Balanço Mensal no Paiol de Gêneros?",o:["Gestor de Municiamento","Relator de Municiamento","Cozinheiro-Chefe","Fiel do Municiamento"],a:1,e:"Relator de Municiamento, designado pelo Agente Fiscal, no último dia do mês."},
+{id:"m24",ue:6,t:"mc",p:"Quem recebe e confere os gêneros entregues na OM?",o:["O Oficial de Serviço","O Agente Fiscal","O médico de bordo","O Paioleiro"],a:0,e:"Oficial de Serviço. O médico lavra o Termo de Despesa; os relatores fazem os balanços."},
+{id:"m25",ue:6,t:"mc",p:"A síntese dos Bilhetes Diários de Municiamento do mês é o(a):",o:["Mapa Mensal de Municiamento","Diário de Gêneros","Termo de Despesa","Vale ao Paiol"],a:0,e:"MMM = síntese dos BDM do mês."},
+{id:"m26",ue:6,t:"mc",p:"A diferença positiva entre a Despesa Autorizada e os gêneros consumidos no mês constitui:",o:["Complemento alimentar","Etapa comum","Sobras lícitas","Municiamento indenizável"],a:2,e:"Sobras lícitas — constituem receita orçamentária."},
+{id:"m27",ue:6,t:"mc",p:"Ferramenta para navios e OM apoiadas encaminharem pedidos de aquisição de gêneros às OM apoiadoras:",o:["QUAESTOR","SISGÊNEROS","SINGRA","SAFIN"],a:1,e:"SISGÊNEROS. O QUAESTOR é o sistema da DFM de apoio às gestorias."},
+{id:"m28",ue:7,t:"mc",p:"O Órgão Pagador, gerente do SISPAG, é a:",o:["DFM","PAPEM","DGOM","CCIMAR"],a:1,e:"PAPEM: calcula a folha, credita nas contas, registra os fatos e gera informações gerenciais."},
+{id:"m29",ue:7,t:"mc",p:"O documento de origem do direito mais comum no pagamento de pessoal é a:",o:["Portaria","Ordem de Serviço","Ofício Judicial","Ficha Financeira"],a:1,e:"OS, via Portal de Ordens de Serviço."},
+{id:"m30",ue:7,t:"mc",p:"Componentes da remuneração do militar:",o:["Soldo, adicionais e gratificações","Soldo, diárias e auxílios","Soldo e descontos","Adicionais e indenizações"],a:0,e:"Verificação da UE 7: soldo, adicionais e gratificações."},
+{id:"m31",ue:7,t:"mc",p:"Militar temporário transferido a bem da disciplina para a reserva não remunerada recebe quantas remunerações de compensação pecuniária?",o:["Uma por ano de serviço","Metade","Nenhuma","Três"],a:2,e:"Nenhuma: o licenciamento a bem da disciplina é a exceção."},
+{id:"m32",ue:7,t:"mc",p:"O gestor de pagamento precisa pagar o adicional de férias de um militar fora da folha. Usa a:",o:["SISBENS","PAG-IMED","SOLEMP","RME"],a:1,e:"PAG-IMED: pagamento suplementar semanal (bizu do grupo)."},
+{id:"m33",ue:7,t:"mc",p:"Permanecendo no mesmo posto ou graduação, o militar recebe novo auxílio-fardamento a cada:",o:["1 ano","2 anos","3 anos","4 anos"],a:2,e:"A cada 3 anos (alínea h da Tab. II do Anexo IV da MP 2.215-10), contados do dia da promoção."},
+{id:"m34",ue:8,t:"mc",p:"Quem realiza o aceite de um orçamento de OMPS?",o:["A própria OMPS","A OM Cliente","A DGOM","A DFM"],a:1,e:"OM Cliente (passo 3 da contratação de OMPS I/C)."},
+{id:"m35",ue:8,t:"mc",p:"O controle de missão, objetivos e metas das OMPS cabe ao:",o:["DFM","DGOM","CCIMAR","COMINSUP"],a:3,e:"DFM econômico-financeiro, DGOM orçamentário, CCIMAR documental e gerencial, COMINSUP missão/objetivos/metas."},
+{id:"m36",ue:8,t:"mc",p:"Os tipos de OMPS são:",o:["OMPS-I, OMPS-C e OMPS-E","OMPS-A, OMPS-B e OMPS-C","OMPS-I, OMPS-H e OMPS-T","OMPS-N, OMPS-F e OMPS-E"],a:0,e:"Industrial (14), Ciência e Tecnologia (3) e Especial (6) = 23."},
+{id:"m37",ue:9,t:"mc",p:"A 2ª linha de defesa da MB é representada:",o:["Por cada OM","Pelas ACI do EMA e dos ODS, com as DE","Pelo CCIMAR","Pelo TCU"],a:1,e:"1ª OM · 2ª ACI · 3ª CCIMAR. O TCU é controle externo."},
+{id:"m38",ue:9,t:"mc",p:"O controle externo da Administração Pública Federal é exercido:",o:["Pelo CCIMAR","Pelo COFAMAR","Pelo Congresso Nacional, com auxílio do TCU","Pela SGM"],a:2,e:"Controle externo: Congresso Nacional por intermédio do TCU."},
+{id:"m39",ue:9,t:"mc",p:"O Plano de Melhoria da Gestão (PMGes) do Programa Netuno é elaborado com a ferramenta:",o:["SWOT","5W3H","Ishikawa","Pareto"],a:1,e:"5W3H, a partir do resultado da autoavaliação."},
+{id:"m40",ue:9,t:"mc",p:"As reuniões ordinárias do Conselho de Gestão ocorrem:",o:["Até o dia 5 do mês","Até o dia 10 do mês","Trimestralmente","Semestralmente"],a:1,e:"Ordinária até o dia 10; extraordinária em qualquer data."},
+{id:"m41",ue:10,t:"mc",p:"Modalidade de licitação para alienação de bens móveis ou imóveis:",o:["Pregão","Concurso","Leilão","Diálogo competitivo"],a:2,e:"Leilão. Concurso = trabalho técnico, científico ou artístico."},
+{id:"m42",ue:10,t:"mc",p:"Setor responsável por identificar a necessidade de contratação de bens, serviços e obras e requerê-la:",o:["Agente de contratação","Gestor de contratos","Setor requisitante","Equipe de fiscalização"],a:2,e:"Setor requisitante: formaliza a necessidade (DFD)."},
+{id:"m43",ue:10,t:"mc",p:"Sobre dispensa e inexigibilidade, é correto afirmar:",o:["Na dispensa a competição é inviável","Na inexigibilidade a competição é inviável e o rol é exemplificativo","Ambas têm rol taxativo","A inexigibilidade só vale para baixo valor"],a:1,e:"Dispensa: competição possível, rol taxativo (art. 75). Inexigibilidade: competição inviável, rol exemplificativo (art. 74)."},
+{id:"m44",ue:10,t:"mc",p:"A primeira fase da licitação na Lei 14.133/2021 é a:",o:["Divulgação do edital","Preparatória","Julgamento","Habilitação"],a:1,e:"Preparatória → divulgação → propostas e lances → julgamento → habilitação → recursal → homologação."},
+{id:"m45",ue:10,t:"mc",p:"Quando devem ser discriminadas todas as características do objeto e estimado seu valor de mercado?",o:["Na homologação","No planejamento da contratação","Na gestão do contrato","No julgamento"],a:1,e:"Verificação da UE 10: no Planejamento da Contratação (ETP e TR com pesquisa de preços)."},
+{id:"m46",ue:3,t:"mc",p:"Qual a diferença entre Unidade Orçamentária e Unidade Gestora?",o:["A UG recebe dotações na LOA; a UO gere os recursos","A UO recebe dotações na LOA para programas de trabalho; a UG gere créditos e recursos financeiros","São sinônimos","A UO só existe em OMPS"],a:1,e:"UO: consignada na LOA. UG: investida de autoridade para gerir créditos e recursos (UGR/UGE)."},
+{id:"m47",ue:5,t:"mc",p:"Na classificação patrimonial da MB, munição é:",o:["Material de consumo","Material de consumo controlado","Material permanente","Material permanente controlado"],a:1,e:"É consumida no uso (bem de estoque) e controlada pela OM Controladora responsável pelo símbolo de jurisdição: material de consumo controlado."},
+{id:"m48",ue:5,t:"mc",p:"Na classificação patrimonial da MB, um notebook é:",o:["Material de consumo","Material de consumo controlado","Material permanente","Material permanente controlado"],a:2,e:"Bem móvel de alto valor intrínseco e duração superior a 2 anos: material permanente."},
+{id:"m49",ue:5,t:"mc",p:"Pela Portaria STN 448/2002, um grampeador comum é:",o:["Material de consumo","Material de consumo controlado","Material permanente","Material permanente controlado"],a:0,e:"Está na lista de material de expediente (consumo), apesar de durar mais de 2 anos. É pegadinha comum."},
+{id:"v01",ue:4,t:"vf",p:"O SINGRA pertence à Gestoria de Pagamento de Pessoal.",a:false,e:"Falso. SINGRA é do Abastecimento (UE 4)."},
+{id:"v02",ue:9,t:"vf",p:"A SGM é o Órgão Central do SCIMB.",a:true,e:"Verdadeiro (Portaria MB/MD 18/2021)."},
+{id:"v03",ue:3,t:"vf",p:"Em caso de urgência, o pagamento pode ser feito antes da liquidação.",a:false,e:"Falso. O pagamento só pode ser efetuado após a liquidação."},
+{id:"v04",ue:10,t:"vf",p:"O rol de hipóteses de inexigibilidade do art. 74 da Lei 14.133 é taxativo.",a:false,e:"Falso. É exemplificativo; o da dispensa (art. 75) é que é taxativo."},
+{id:"v05",ue:10,t:"vf",p:"O pregoeiro pode ser o fiscal do contrato decorrente do pregão que conduziu.",a:false,e:"Falso. Regra de conflito de interesses/segregação de funções."},
+{id:"v06",ue:6,t:"vf",p:"A Despesa Autorizada é a soma das etapas e complementos dos municiados.",a:true,e:"Verdadeiro; é espelhada no BDM."},
+{id:"v07",ue:5,t:"vf",p:"Material de uso duradouro tem desgaste acentuado com o uso, não perde as características e não ultrapassa 2 anos.",a:true,e:"Verdadeiro — é um tipo de bem móvel na classificação da MB."},
+{id:"v08",ue:2,t:"vf",p:"O COFAMAR é presidido pelo Chefe do Estado-Maior da Armada.",a:false,e:"Falso. COFAMAR: Comandante da Marinha. COPLAN: CEMA."},
+{id:"v09",ue:6,t:"vf",p:"Militar da reserva prestando TTC tem alimentação por conta da União se o horário exigir permanência de 8 horas ou mais por dia.",a:true,e:"Verdadeiro — 100% da etapa."},
+{id:"v10",ue:8,t:"vf",p:"OMPS-E são as OMPS de Ensino.",a:false,e:"Falso. E = Especial (serviços gráficos, projetos de engenharia, facilidades portuárias…)."},
+{id:"v11",ue:9,t:"vf",p:"O CCIMAR, 3ª linha de defesa, presta serviços de auditoria e consultoria com independência e autonomia técnica.",a:true,e:"Verdadeiro."},
+{id:"v12",ue:5,t:"vf",p:"Lâmpada é material permanente.",a:false,e:"Falso. Lâmpada é material de consumo: está em material elétrico e eletrônico, na lista de consumo da Portaria STN 448/2002. Os bizus só trazem a pergunta."},
+{id:"v13",ue:3,t:"vf",p:"O Suprimento de Fundos é concedido preferencialmente por meio do Cartão de Pagamento do Governo Federal.",a:true,e:"Verdadeiro. Conta bancária só se o CPGF não for possível."},
+{id:"v14",ue:4,t:"vf",p:"Nas ações sistêmicas do abastecimento, as atividades gerenciais antecedem as técnicas.",a:false,e:"Falso. As técnicas sempre antecedem: as gerenciais usam os padrões fixados por elas."},
+{id:"v15",ue:7,t:"vf",p:"A PAG-IMED pode quitar pagamentos de exercícios anteriores.",a:false,e:"Falso. A PAG-IMED não paga exercícios anteriores."},
+{id:"v16",ue:1,t:"vf",p:"A série SGM-400 de normas é da DGOM.",a:true,e:"Verdadeiro: 100 DAdM, 200 DAbM, 300 DFM, 400 DGOM, 600 CCIMAR."},
+{id:"c01",ue:1,t:"fill",p:"A aposição do ______ de quem atua é condição obrigatória.",acc:["cpf"],show:"CPF",e:"Questão de completar relatada pelo grupo."},
+{id:"c02",ue:6,t:"fill",p:"______ é a soma das etapas e complementos, correspondente ao número de municiados em um período.",acc:["despesaautorizada","da"],show:"Despesa Autorizada",e:"Bizu do grupo: questão de completar."},
+{id:"c03",ue:4,t:"fill",p:"O órgão de direção gerencial do abastecimento é a ______.",acc:["dabm","diretoriadeabastecimentodamarinha"],show:"DAbM",e:"Questão aberta relatada pelo grupo."},
+{id:"c04",ue:4,t:"fill",p:"As fases básicas do abastecimento são determinação de necessidades, obtenção e ______.",acc:["distribuicao"],show:"Distribuição",e:"D·O·D."},
+{id:"c05",ue:9,t:"fill",p:"Na MB, a 3ª linha de defesa é o ______.",acc:["ccimar","centrodecontroleinternodamarinha"],show:"CCIMAR",e:"1ª OM · 2ª ACI · 3ª CCIMAR."},
+{id:"c06",ue:6,t:"fill",p:"O Mapa Mensal de Municiamento é a síntese dos ______ do mês.",acc:["bdm","bilhetesdiariosdemuniciamento","bilhetediariodemuniciamento"],show:"BDM (Bilhetes Diários de Municiamento)",e:"MMM = síntese dos BDM."},
+{id:"c07",ue:7,t:"fill",p:"O sistema de pagamento de pessoal da Marinha é o ______.",acc:["sispag","sispag2"],show:"SISPAG",e:"Gerenciado pela PAPEM."},
+{id:"c08",ue:2,t:"fill",p:"O sistema informatizado de acompanhamento do Plano Diretor é o ______.",acc:["siplad"],show:"SIPLAD",e:"Sistema de Acompanhamento do Plano Diretor."},
+{id:"d01",ue:3,t:"disc",p:"Cite e explique as fases da despesa.",m:"<b>Empenho</b>: ato do OD que cria a obrigação de pagamento e debita a dotação (NE no SIAFI). <b>Liquidação</b>: verificação do material entregue ou do serviço prestado. <b>Pagamento</b>: só após a liquidação, por Ordem Bancária, em até 30 dias, evitando multa e juros.",k:["Empenho debita a dotação","Liquidação verifica material/serviço","Pagamento só após liquidação"]},
+{id:"d02",ue:10,t:"disc",p:"Descreva o processo de obtenção (como comprar material) na MB.",m:"Previsão no <b>PA</b> → <b>determinação de necessidades</b> e planejamento (DFD, ETP, TR, PAR na UGR) → <b>procura</b> (pesquisa de fornecedores e preços) → <b>licitação</b> (ou contratação direta) → <b>SOLEMP</b> no SAFIN → <b>empenho</b> (NE no SIAFI) → recebimento e <b>liquidação</b> → <b>pagamento</b> (OB) → incorporação no <b>SISBENS</b>.",k:["PA e determinação de necessidades","Procura e licitação","SOLEMP → empenho → liquidação","Incorporação no SISBENS"]},
+{id:"d03",ue:9,t:"disc",p:"Explique as três linhas de defesa do SCIMB.",m:"<b>1ª OM</b>: controles internos dos agentes responsáveis (OD, AF, Gestores) e do Conselho de Gestão. <b>2ª ACI</b> (EMA, ODS, DE; COFAMAR e COPLAN): supervisão e monitoramento da 1ª linha. <b>3ª CCIMAR</b>: auditoria e consultoria independentes.",k:["1ª OM","2ª ACI","3ª CCIMAR"]},
+{id:"d04",ue:8,t:"disc",p:"Defina autonomia de gestão e explique o contrato que a viabiliza nas OMPS.",m:"Autonomia de gestão: administração gerencial orientada para resultados, focada nos clientes, com base no PEO. A autonomia gerencial, orçamentária e financeira da OMPS depende do <b>Contrato de Autonomia de Gestão</b> (Lei 9.724/1998), que fixa objetivos, metas e indicadores de desempenho.",k:["Orientada para resultados","Condicionada a contrato","Objetivos, metas e indicadores"]},
+{id:"d05",ue:7,t:"disc",p:"Descreva o fluxo dos documentos de pagamento até o SISPAG.",m:"OS (documento de origem) → <b>Encarregado de Pessoal</b> elabora a OS de Pagamento → <b>OD</b> assina (OMC) → <b>Agente de Pagamento</b> e <b>Fiel de Pagamento</b> lançam (OC) → <b>PAPEM</b> processa no SISPAG e credita (BP). Relator confere FF e FAIQ.",k:["OS como origem","OMC: EP e OD","OC: Agente e Fiel","PAPEM/SISPAG"]},
+{id:"d06",ue:5,t:"disc",p:"Cite os quatro tipos de material da classificação patrimonial, com um exemplo de cada.",m:"<b>Bens de estoque</b> (consumidos, alterados ou incorporados): <b>material de consumo</b> (folha A4, lâmpada, grampeador) e <b>material de consumo controlado</b> (munição). <b>Bens móveis</b> (não desaparecem com o uso): <b>material permanente</b> (notebook: alto valor e mais de 2 anos) e <b>material permanente controlado</b> (pistola). Os controlados ficam a cargo da OM Controladora, responsável pelo símbolo de jurisdição. Controle no SISBENS: SISTOQUE (estoque) e CADBEM (bens móveis).",k:["Consumo e consumo controlado (bens de estoque)","Permanente e permanente controlado (bens móveis)","Um exemplo certo para cada tipo","Controlados: OM Controladora e símbolo de jurisdição"]}
+];
+var UES={1:"Serviço de Intendência",2:"Plano Diretor",3:"Execução Financeira",4:"Abastecimento",5:"Gestoria Patrimonial",6:"Municiamento",7:"Pagamento de Pessoal",8:"OMPS",9:"Controle Interno",10:"Licitações"};
+var QBY={};Q.forEach(function(q){QBY[q.id]=q});
+/* fonte de cada gabarito: UE + slide (número do PDF) ou artigo da norma */
+var REFS={
+m01:"UE 01, slides 9, 10 e 20 (verificação)",
+m02:"UE 01, slides 13 e 21 (verificação)",
+m03:"UE 01, slide 14 · UE 06, slide 7",
+m04:"UE 02, slide 27",
+m05:"UE 02, slides 29 e 38–39 (verificação)",
+m06:"UE 02, slides 13–14",
+m07:"UE 02, slides 24–25",
+m08:"UE 03, slide 11",
+m09:"UE 03, slide 9",
+m10:"UE 03, slides 18–21",
+m11:"UE 03, slides 36 e 38",
+m12:"UE 03, slide 33",
+m13:"UE 04, slide 15 · Bizus do grupo",
+m14:"UE 04, slides 35–36 (verificação)",
+m15:"UE 04, slides 23 e 37–38 (verificação)",
+m16:"UE 04, slide 25",
+m17:"UE 04, slide 30",
+m18:"UE 05, slides 13 e 20–21 (verificação) · Bizus do grupo",
+m19:"UE 05, slide 14",
+m20:"UE 05, slide 15",
+m21:"UE 05, slide 18",
+m22:"UE 05, slides 9 e 22 (verificação)",
+m23:"UE 06, slides 11, 14 e 18–19 (verificação)",
+m24:"UE 06, slide 14",
+m25:"UE 06, slide 34",
+m26:"UE 06, slide 35",
+m27:"UE 06, slides 31–32",
+m28:"UE 07, slide 11",
+m29:"UE 07, slide 12",
+m30:"UE 07, slides 22 e 31–32 (verificação)",
+m31:"UE 07, slides 27 e 33–34 (verificação)",
+m32:"UE 07, slide 28 · Bizus do grupo",
+m33:"MP 2.215-10/2001, Anexo IV, Tabela II, alínea h · Decreto 4.307/2002, art. 64",
+m34:"UE 08, slides 18 e 21–22 (verificação)",
+m35:"UE 08, slide 11",
+m36:"UE 08, slide 12",
+m37:"UE 09, slides 9 e 11 · Portaria MB/MD 18/2021, art. 7º",
+m38:"UE 09, slide 13",
+m39:"UE 09, slide 25",
+m40:"UE 09, slide 33",
+m41:"UE 10, slide 14 · Lei 14.133/2021, art. 28",
+m42:"UE 10, slides 36–37 e 41 (verificação)",
+m43:"UE 10, slides 11–13 · Lei 14.133/2021, arts. 74 e 75",
+m44:"UE 10, slide 15 · Lei 14.133/2021, art. 17",
+m45:"UE 10, slides 34–35 (verificação)",
+m46:"UE 03, slides 13 e 25–26 (verificação)",
+m47:"UE 05, slide 9 · UE 04, slides 35–36",
+m48:"UE 05, slides 9 e 22",
+m49:"Portaria STN 448/2002, Anexo I (material de expediente) · UE 05, slide 22",
+v01:"UE 04, slides 28–29",
+v02:"UE 09, slide 7 · Portaria MB/MD 18/2021, art. 4º, III",
+v03:"UE 03, slide 31 · Lei 4.320/1964, art. 62",
+v04:"UE 10, slide 11 · Lei 14.133/2021, art. 74",
+v05:"UE 10, slide 32",
+v06:"UE 06, slide 27",
+v07:"UE 05, slide 9",
+v08:"UE 02, slides 13–14",
+v09:"UE 06, slides 21 e 38–39 (verificação)",
+v10:"UE 08, slides 12 e 17",
+v11:"UE 09, slides 9 e 12 · Portaria MB/MD 18/2021, art. 8º",
+v12:"Portaria STN 448/2002, Anexo I (material elétrico e eletrônico) · UE 05, slide 9",
+v13:"UE 03, slide 32",
+v14:"UE 04, slide 12",
+v15:"UE 07, slide 28",
+v16:"UE 01, slide 12",
+c01:"UE 01, slide 16 · Bizus do grupo",
+c02:"UE 06, slide 27 · Bizus do grupo",
+c03:"UE 04, slide 15 · Bizus do grupo",
+c04:"UE 04, slides 11 e 18–19 (verificação)",
+c05:"UE 09, slides 9 e 12",
+c06:"UE 06, slide 34",
+c07:"UE 07, slide 9",
+c08:"UE 02, slides 9 e 32–34",
+d01:"UE 03, slides 28–31 e 40–41 (verificação) · Lei 4.320/1964, arts. 58, 62 e 63",
+d02:"UE 10, slides 23–27 · UE 03, slides 18–21 e 36 · Bizus do grupo",
+d03:"UE 09, slides 9–12 · Portaria MB/MD 18/2021, arts. 6º a 8º",
+d04:"UE 08, slides 9–10 e 19–20 (verificação) · Lei 9.724/1998, art. 3º",
+d05:"UE 07, slides 12–15 e 29",
+d06:"UE 05, slides 9, 18 e 22 · Portaria STN 448/2002 (lâmpada e grampeador)"
+};
+function refHtml(r){return r?'<span class="ref"><b>FONTE</b>'+esc(r)+'</span>':''}
+
+/* ---------- estado do simulado ---------- */
+var SKEY="nsi-simulado-v1";
+var st=store.get(SKEY,null);
+var filt={ue:[],tipo:[]};
+if(!st||!st.ids||!st.ids.every(function(id){return QBY[id]})){st={ids:[],ans:{},f:filt,qtd:15}}
+filt=st.f||filt;
+var onlyWrong=false;
+function shuffleOnce(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+if(st.ids.length&&!st.perm){st.perm={};st.ids.forEach(function(id){var q=QBY[id];if(q&&q.t==="mc")st.perm[id]=shuffleOnce(q.o.map(function(_,i){return i}))})}
+
+function shuffle(a){a=a.slice();for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t}return a}
+function pool(){return Q.filter(function(q){return (!filt.ue.length||filt.ue.indexOf(q.ue)>=0)&&(!filt.tipo.length||filt.tipo.indexOf(q.t)>=0)})}
+function makePerms(ids){var pm={};ids.forEach(function(id){var q=QBY[id];if(q&&q.t==="mc")pm[id]=shuffle(q.o.map(function(_,i){return i}))});return pm}
+function gerar(){
+  var n=parseInt($("#f-qtd").value,10)||15;
+  var p=shuffle(pool());
+  var ids=p.slice(0,n).map(function(q){return q.id});
+  st={ids:ids,ans:{},f:filt,qtd:n,perm:makePerms(ids)};
+  store.set(SKEY,st);renderQs();
+}
+
+/* filtros */
+function buildChips(){
+  var fu=$("#f-ue");fu.innerHTML="";
+  var all=document.createElement("button");all.type="button";all.className="chip";all.id="chip-ue-todas";all.textContent="Todas";
+  all.setAttribute("aria-pressed",filt.ue.length?"false":"true");
+  all.addEventListener("click",function(){filt.ue=[];buildChips()});fu.appendChild(all);
+  Object.keys(UES).forEach(function(k){
+    var u=parseInt(k,10);var b=document.createElement("button");b.type="button";b.className="chip";b.id="chip-ue-"+u;
+    b.textContent=(u<10?"0":"")+u+" "+UES[k];b.setAttribute("aria-pressed",filt.ue.indexOf(u)>=0?"true":"false");
+    b.addEventListener("click",function(){var i=filt.ue.indexOf(u);if(i>=0)filt.ue.splice(i,1);else filt.ue.push(u);buildChips()});
+    fu.appendChild(b);
+  });
+  var ft=$("#f-tipo");ft.innerHTML="";
+  var allT=document.createElement("button");allT.type="button";allT.className="chip";allT.id="chip-tipo-todos";allT.textContent="Todos";
+  allT.setAttribute("aria-pressed",filt.tipo.length?"false":"true");
+  allT.addEventListener("click",function(){filt.tipo=[];buildChips()});ft.appendChild(allT);
+  Object.keys(TIPOS).forEach(function(t){
+    var b=document.createElement("button");b.type="button";b.className="chip";b.id="chip-tipo-"+t;b.textContent=TIPOS[t];
+    b.setAttribute("aria-pressed",filt.tipo.indexOf(t)>=0?"true":"false");
+    b.addEventListener("click",function(){var i=filt.tipo.indexOf(t);if(i>=0)filt.tipo.splice(i,1);else filt.tipo.push(t);buildChips()});
+    ft.appendChild(b);
+  });
+}
+
+function fbHtml(ok,txt,e,partial,ref){
+  var cls=ok?"fb ok":(partial?"fb":"fb no");
+  var head=ok?"Certo":(partial?"Parcial":"Errado");
+  return '<div class="'+cls+'"><b class="res">'+head+(txt?" — "+txt:"")+'</b>'+e+refHtml(ref)+'</div>';
+}
+
+function renderQ(q,idx){
+  var a=st.ans[q.id];
+  var el=document.createElement("article");el.className="q";el.setAttribute("data-id",q.id);
+  var meta='<div class="q-meta"><span class="n">'+(idx+1)+'</span><span class="tag">UE '+(q.ue<10?"0":"")+q.ue+'</span><span>'+TIPOS[q.t]+'</span></div>';
+  var body='<p class="q-p">'+esc(q.p)+'</p>';
+  if(q.t==="mc"){
+    var order=(st.perm&&st.perm[q.id])||q.o.map(function(_,i){return i});
+    body+='<div class="opts">'+order.map(function(i,pos){
+      var cls="opt";if(a){if(i===q.a)cls+=" right";else if(a.v===i)cls+=" wrong"}
+      return '<button type="button" class="'+cls+'" id="o-'+q.id+'-'+i+'" data-i="'+i+'"'+(a?" disabled":"")+'><span class="k">'+"ABCD"[pos]+'</span><span>'+esc(q.o[i])+'</span></button>'}).join("")+'</div>';
+    if(a)body+=fbHtml(a.pts===1,a.pts===1?"":"resposta: "+"ABCD"[order.indexOf(q.a)],esc(q.e),false,REFS[q.id]);
+  }else if(q.t==="vf"){
+    body+='<div class="vf">'+[true,false].map(function(v){
+      var cls="opt";if(a){if(v===q.a)cls+=" right";else if(a.v===v)cls+=" wrong"}
+      return '<button type="button" class="'+cls+'" id="o-'+q.id+'-'+(v?"v":"f")+'" data-v="'+(v?"1":"0")+'"'+(a?" disabled":"")+'>'+(v?"Verdadeiro":"Falso")+'</button>'}).join("")+'</div>';
+    if(a)body+=fbHtml(a.pts===1,"",esc(q.e),false,REFS[q.id]);
+  }else if(q.t==="fill"){
+    body+='<div class="fill"><input type="text" id="in-'+q.id+'" autocomplete="off" aria-label="Sua resposta" value="'+(a?esc(a.v):"")+'"'+(a?" disabled":"")+'><button type="button" class="btn" id="bt-'+q.id+'"'+(a?" disabled":"")+'>Responder</button></div>';
+    if(a)body+=fbHtml(a.pts===1,"resposta: "+esc(q.show),esc(q.e),false,REFS[q.id]);
+  }else{
+    body+='<textarea id="tx-'+q.id+'" aria-label="Sua resposta">'+(a&&a.v?esc(a.v):"")+'</textarea>';
+    if(!a||a.pts===undefined){
+      body+='<div class="btn-row"><button type="button" class="btn" id="bt-'+q.id+'">Ver resposta-modelo</button></div>';
+      if(a&&a.open)body+=discModel(q);
+    }else{
+      body+=discModel(q,true)+fbHtml(a.pts===1,"",a.pts===0.5?"Contou meio ponto.":"",a.pts===0.5);
+    }
+  }
+  el.innerHTML=meta+body;
+  return el;
+}
+function discModel(q,locked){
+  var h='<div class="model"><p>'+q.m+'</p>'+refHtml(REFS[q.id])+'<div class="keys"><span class="lbl">Confira se você citou</span>'+q.k.map(function(k){return '<span>• '+esc(k)+'</span>'}).join("")+'</div>';
+  if(!locked)h+='<div class="self"><button type="button" class="btn" data-self="1">Acertei</button><button type="button" class="btn" data-self="0.5">Parcial</button><button type="button" class="btn" data-self="0">Errei</button></div>';
+  return h+'</div>';
+}
+
+function renderQs(){
+  var box=$("#qs");box.innerHTML="";
+  var list=st.ids.map(function(id){return QBY[id]}).filter(Boolean);
+  if(!list.length){box.innerHTML='<p class="empty">Nenhuma questão com esses filtros. Ajuste as unidades ou o tipo e toque em “Gerar novo simulado”.</p>';updScore();return}
+  var shown=0;
+  list.forEach(function(q,i){
+    var a=st.ans[q.id];
+    if(onlyWrong&&!(a&&a.pts!==undefined&&a.pts<1))return;
+    box.appendChild(renderQ(q,i));shown++;
+  });
+  if(onlyWrong&&!shown)box.innerHTML='<p class="empty">Nenhuma questão errada até agora.</p>';
+  updScore();
+}
+function updScore(){
+  var n=st.ids.length,done=0,pts=0;
+  st.ids.forEach(function(id){var a=st.ans[id];if(a&&a.pts!==undefined){done++;pts+=a.pts}});
+  if(!done){$("#sc-pct").textContent="—";$("#sc-txt").textContent=n+" questões · responda para ver o desempenho"}
+  else{$("#sc-pct").textContent=Math.round(pts/done*100)+"%";$("#sc-txt").textContent=done+" de "+n+" respondidas · "+(pts%1?pts.toFixed(1).replace(".",","):pts)+" pontos"}
+  $("#sc-g").style.width=(n?pts/n*100:0)+"%";$("#sc-r").style.width=(n?(done-pts)/n*100:0)+"%";
+}
+function save(){store.set(SKEY,st)}
+
+$("#qs").addEventListener("click",function(ev){
+  var art=ev.target.closest(".q");if(!art)return;var q=QBY[art.getAttribute("data-id")];if(!q)return;
+  var btn=ev.target.closest("button");if(!btn||btn.disabled)return;
+  if(q.t==="mc"&&btn.hasAttribute("data-i")){var i=+btn.getAttribute("data-i");st.ans[q.id]={v:i,pts:i===q.a?1:0}}
+  else if(q.t==="vf"&&btn.hasAttribute("data-v")){var v=btn.getAttribute("data-v")==="1";st.ans[q.id]={v:v,pts:v===q.a?1:0}}
+  else if(q.t==="fill"&&btn.id==="bt-"+q.id){var val=$("#in-"+q.id).value.trim();if(!val)return;var ok=q.acc.indexOf(norm(val))>=0;st.ans[q.id]={v:val,pts:ok?1:0}}
+  else if(q.t==="disc"&&btn.id==="bt-"+q.id){st.ans[q.id]={v:$("#tx-"+q.id).value,open:true}}
+  else if(q.t==="disc"&&btn.hasAttribute("data-self")){var tx=$("#tx-"+q.id);st.ans[q.id]={v:tx?tx.value:"",pts:parseFloat(btn.getAttribute("data-self"))}}
+  else return;
+  save();var idx=st.ids.indexOf(q.id);var fresh=renderQ(q,idx);art.replaceWith(fresh);updScore();
+});
+$("#qs").addEventListener("keydown",function(ev){
+  if(ev.key==="Enter"&&ev.target.matches("input[id^='in-']")){var b=$("#bt-"+ev.target.id.slice(3));if(b)b.click()}
+});
+
+$("#btn-gerar").addEventListener("click",gerar);
+$("#btn-limpar").addEventListener("click",function(){st.ans={};save();renderQs()});
+$("#btn-erradas").addEventListener("click",function(){onlyWrong=!onlyWrong;this.setAttribute("aria-pressed",onlyWrong?"true":"false");this.textContent=onlyWrong?"Mostrar todas":"Mostrar só as erradas";renderQs()});
+if(st.qtd){var sel=$("#f-qtd");if(sel.querySelector('option[value="'+st.qtd+'"]'))sel.value=String(st.qtd)}
+buildChips();
+if(!st.ids.length){gerar()}else{renderQs()}
+
+/* ---------- prova anterior: gabaritos e rascunhos ---------- */
+var DKEY="nsi-rascunhos-v1";var drafts=store.get(DKEY,{});
+$$("textarea[data-draft]").forEach(function(t){var k=t.getAttribute("data-draft");if(drafts[k])t.value=drafts[k];
+  t.addEventListener("input",function(){drafts[k]=t.value;store.set(DKEY,drafts)})});
+$$(".reveal").forEach(function(b){var label=b.textContent;b.setAttribute("aria-expanded","false");b.addEventListener("click",function(){var m=document.getElementById(b.getAttribute("data-target"));if(!m)return;m.hidden=!m.hidden;b.textContent=m.hidden?label:"Esconder resposta";b.setAttribute("aria-expanded",m.hidden?"false":"true")})});
+var CKEY="nsi-checks-v1";var checks=store.get(CKEY,{});
+$$(".keys input[type=checkbox]").forEach(function(c){c.checked=!!checks[c.id];c.addEventListener("change",function(){checks[c.id]=c.checked;store.set(CKEY,checks)})});
+
+/* associações */
+var MATCH={
+ "mt-mat":{opts:["Material de consumo","Material permanente","Material de consumo controlado","Material permanente controlado"],rows:[
+  ["Folha A4","Material de consumo","Consumida no uso — bem de estoque de consumo."],
+  ["Notebook","Material permanente","Alto valor intrínseco e duração superior a 2 anos — bem móvel permanente."],
+  ["Pistola","Material permanente controlado","Bem móvel durável, adquirido pela OM Controladora responsável pelo símbolo de jurisdição."],
+  ["Munição","Material de consumo controlado","É consumida no uso (bem de estoque), mas fica sob controle da OM Controladora responsável pelo símbolo de jurisdição. O COpAb controla munição."],
+  ["Grampeador","Material de consumo","É material de expediente na Portaria STN 448/2002, apesar de durar bastante. Pegadinha."]]},
+ "mt-ctr":{opts:["Coordena e acompanha as fiscalizações e os atos de instrução do processo (reajuste, prorrogação, pagamento, sanções)","Acompanha e fiscaliza a execução do contrato e registra as ocorrências","Toma decisões e dá impulso à licitação até a homologação","Identifica a necessidade e a formaliza (DFD)"],rows:[
+  ["Gestor de contratos","Coordena e acompanha as fiscalizações e os atos de instrução do processo (reajuste, prorrogação, pagamento, sanções)","Coordena a fiscalização técnica, administrativa e setorial."],
+  ["Fiscal de contrato","Acompanha e fiscaliza a execução do contrato e registra as ocorrências","Equipe de fiscalização: acompanha a execução."],
+  ["Agente de contratação","Toma decisões e dá impulso à licitação até a homologação","Designado entre servidores efetivos ou empregados permanentes; no pregão, é o pregoeiro."],
+  ["Setor requisitante","Identifica a necessidade e a formaliza (DFD)","Responsável por formalizar a necessidade."]]},
+ "mt-sis":{opts:["Abastecimento","Plano Diretor","Execução Financeira","Gestoria Patrimonial","Municiamento","Pagamento de Pessoal","Controle Interno e Gestão"],rows:[
+  ["SINGRA","Abastecimento","Sistema de Informações Gerenciais do Abastecimento."],
+  ["SIPLAD","Plano Diretor","Sistema de Acompanhamento do Plano Diretor."],
+  ["SAFIN","Execução Financeira","PAR e SOLEMP."],
+  ["SIAFI","Execução Financeira","Nota de Empenho e Ordem Bancária."],
+  ["SISBENS","Gestoria Patrimonial","CADBEM e SISTOQUE."],
+  ["QUAESTOR","Municiamento","Sistema da DFM de apoio às gestorias."],
+  ["SISGÊNEROS","Municiamento","Pedidos de gêneros às OM apoiadoras."],
+  ["SISPAG","Pagamento de Pessoal","Folha da MB, gerida pela PAPEM."],
+  ["Programa Netuno","Controle Interno e Gestão","PEO, PGR, PAG, PMGes."]]}
+};
+function buildMatch(id){
+  var m=MATCH[id];var box=document.getElementById(id);box.innerHTML="";
+  m.rows.forEach(function(r,i){
+    var row=document.createElement("div");row.className="mrow";
+    var sid=id+"-s"+i;
+    row.innerHTML='<b><label for="'+sid+'">'+esc(r[0])+'</label></b><select id="'+sid+'"><option value="">Escolha…</option>'+m.opts.map(function(o){return '<option>'+esc(o)+'</option>'}).join("")+'</select>';
+    box.appendChild(row);
+  });
+}
+var MREF={
+ "mt-mat":["UE 05, slides 9 e 22","UE 05, slides 9 e 22","UE 05, slides 9 e 22 (a pistola ilustra o material permanente controlado)","UE 05, slide 9 · UE 04, slides 35–36","Portaria STN 448/2002, Anexo I (material de expediente) · UE 05, slide 22"],
+ "mt-ctr":["UE 10, slides 30 e 39","UE 10, slide 40 · Lei 14.133/2021, art. 117","UE 10, slide 38 · Lei 14.133/2021, art. 8º","UE 10, slides 37 e 41"],
+ "mt-sis":["UE 04, slides 28–30","UE 02, slides 9 e 32–34","UE 03, slides 36–38","UE 03, slides 36–38","UE 05, slides 17–18","UE 06, slide 29","UE 06, slides 31–32","UE 07, slides 9 e 11","UE 09, slides 22–30"]
+};
+Object.keys(MATCH).forEach(buildMatch);
+$$("[data-check]").forEach(function(b){b.addEventListener("click",function(){
+  var id=b.getAttribute("data-check");var m=MATCH[id];
+  $$(".mrow",document.getElementById(id)).forEach(function(row,i){
+    var sel=row.querySelector("select");var ok=sel.value===m.rows[i][1];
+    row.classList.toggle("right",ok);row.classList.toggle("wrong",!ok);
+    var w=row.querySelector(".why");if(!w){w=document.createElement("span");w.className="why";row.appendChild(w)}
+    w.innerHTML=esc((ok?"Certo. ":"Resposta: "+m.rows[i][1]+". ")+m.rows[i][2])+refHtml(MREF[id]&&MREF[id][i]);
+  });
+})});
+$$("[data-reset]").forEach(function(b){b.addEventListener("click",function(){buildMatch(b.getAttribute("data-reset"))})});
+
+/* bizus */
+var BIZ=[
+ ["Você é o gestor de pagamento: como paga quem vai tirar férias?","PAG-IMED — pagamento suplementar semanal; cobre adicional de férias e adiantamento do natalino."],
+ ["Como faz para comprar material?","Processo de obtenção: PA → determinação de necessidades → procura → licitação → SOLEMP → empenho → liquidação → pagamento → SISBENS."],
+ ["Lâmpada é que tipo de material?","Material de consumo (bem de estoque)."],
+ ["Cite ferramentas do Programa Netuno.","PEO, PGR, PAG, PMGes (5W3H), autoavaliação da gestão, gestão de processos, projetos e riscos, carta de serviços, pesquisa de clima, sistema de indicadores."],
+ ["SISPAG e PAG-IMED são de qual área?","Gestoria de Pagamento de Pessoal (UE 7)."],
+ ["SAFIN e SIAFI são de onde?","Da Execução Financeira (UE 3)."],
+ ["Qual o órgão de direção gerencial do abastecimento?","DAbM — Diretoria de Abastecimento da Marinha."],
+ ["SINGRA faz parte de qual tópico?","Abastecimento (UE 4)."],
+ ["Completar: “A aposição do ___ de quem atua é condição obrigatória.”","CPF."],
+ ["Cite 3 modalidades de licitação.","Pregão, concorrência, concurso, leilão e diálogo competitivo."],
+ ["Completar: “É a soma das etapas e complementos…”","Despesa Autorizada."],
+ ["Definição: “responsável pela custódia e conservação dos bens sob sua guarda e uso”.","Encarregado de Incumbência. Os outros dois que confundem: Encarregado de Centro de Consumo (PIM) e Gestor Patrimonial."],
+ ["Agentes responsáveis: quais são os 3 tipos?","Ordenador de Despesa, Agente Fiscal e Gestor (na execução financeira, o Agente Financeiro)."],
+ ["Fases da despesa — questão de citar.","Empenho, liquidação e pagamento."],
+ ["Estágios iniciais da despesa.","Determinação de necessidades, procura e licitação."],
+ ["SISBENS e suas divisões.","CADBEM (bens móveis) e SISTOQUE (estoque)."]
+];
+var BREF=[
+ "Bizus do grupo · UE 07, slide 28",
+ "Bizus do grupo · UE 10, slides 23–27",
+ "Bizus do grupo (só a pergunta) · resposta: Portaria STN 448/2002, Anexo I (material elétrico e eletrônico) e UE 05, slide 9",
+ "Bizus do grupo · UE 09, slides 22–30",
+ "Bizus do grupo · UE 07, slides 9 e 28",
+ "Bizus do grupo · UE 03, slides 36–38",
+ "Bizus do grupo · UE 04, slide 15",
+ "Bizus do grupo · UE 04, slides 28–29",
+ "Bizus do grupo · UE 01, slide 16",
+ "Bizus do grupo · UE 10, slides 14 e 18–19",
+ "Bizus do grupo · UE 06, slide 27",
+ "Bizus do grupo · UE 05, slides 12–14 e 20–21",
+ "Bizus do grupo · UE 03, slides 7–10 e 23–24 · UE 05, slide 12",
+ "Bizus do grupo · UE 03, slides 28 e 40–41",
+ "Bizus do grupo · UE 03, slide 18",
+ "Bizus do grupo · UE 05, slide 18"
+];
+var bz=$("#bizus");
+BIZ.forEach(function(b,i){
+  var el=document.createElement("button");el.type="button";el.className="flip";el.id="biz-"+i;el.setAttribute("aria-expanded","false");
+  el.innerHTML='<span class="fq">'+esc(b[0])+'</span><span class="hint">Toque para ver a resposta</span><span class="fa" hidden>'+esc(b[1])+refHtml(BREF[i])+'</span>';
+  el.addEventListener("click",function(){var a=el.querySelector(".fa"),h=el.querySelector(".hint");a.hidden=!a.hidden;h.hidden=!a.hidden;el.setAttribute("aria-expanded",a.hidden?"false":"true")});
+  bz.appendChild(el);
+});
+
+/* checklist */
+var TODO=[
+ "Serviço de Intendência — ODS (SGM)",
+ "Plano Diretor — SIPLAD e ciclos do PD",
+ "Execução Financeira — contas de gestão e responsabilidade, estágios iniciais, fases da despesa, SAFIN × SIAFI",
+ "Abastecimento — definição do SAbM, órgão de direção gerencial, CDU/PDU/PEU, andaina, SINGRA",
+ "Gestoria de Material — bem de estoque × bem permanente, SISBENS e divisões",
+ "Municiamento — controle da movimentação de gêneros, QUAESTOR, sobras lícitas",
+ "Pagamento de Pessoal — documentos e fluxo até o SISPAG, soldo, descontos, gratificações",
+ "Sistema OMPS — autonomia de gestão",
+ "Verificações de todos os slides",
+ "Fases da licitação"
+];
+var TKEY="nsi-todo-v1";var td=store.get(TKEY,{});var tbox=$("#todo");
+TODO.forEach(function(t,i){
+  var id="todo-"+i;var lab=document.createElement("label");lab.setAttribute("for",id);
+  lab.innerHTML='<input type="checkbox" id="'+id+'"'+(td[id]?" checked":"")+'><span'+(td[id]?' class="done"':'')+'>'+esc(t)+'</span>';
+  lab.querySelector("input").addEventListener("change",function(e){td[id]=e.target.checked;store.set(TKEY,td);lab.querySelector("span").className=e.target.checked?"done":""});
+  tbox.appendChild(lab);
+});
+
+/* ---------- boi ---------- */
+var BOI=[
+ {g:"UE 01–02 · Estrutura e Plano Diretor",items:[
+  {id:"b01",k:"Órgão gestor",v:"ODS (Órgão de Direção Setorial). Na Intendência, é a SGM.",s:"ok",r:"UE 01, slides 9, 10 e 20"},
+  {id:"b02",k:"Instrumentos de planejamento orçamentário",v:"PPA (4 anos) · LDO (anual: metas e prioridades) · LOA (anual).",s:"ajuste",n:"No boi: “instrumento financeira”. Nos slides, são os instrumentos orçamentários do Governo Federal.",r:"UE 02, slides 8 e 17–18 · CF/1988, art. 165, § 2º (LDO)"},
+  {id:"b03",k:"COPLAN",v:"Presidido pelo CEMA. Compatibiliza as necessidades dos setores com o teto orçamentário da MB e monta o PA do ano seguinte.",s:"ajuste",n:"No boi: “teto de empenho”. O slide fala em teto orçamentário.",r:"UE 02, slide 13"},
+  {id:"b04",k:"COFAMAR",v:"Presidido pelo CM. Fiscaliza e acompanha: avalia a execução físico-financeira do PA em reuniões trimestrais.",s:"ok",r:"UE 02, slide 14 · UE 09, slide 6"},
+  {id:"b05",k:"Ciclos do Sistema do Plano Diretor",v:"3 ciclos: planejamento, execução e controle.",s:"ok",r:"UE 02, slide 28"},
+  {id:"b06",k:"Sistema de acompanhamento orçamentário",v:"SIPLAD.",s:"ok",r:"UE 02, slides 32–34"}
+ ]},
+ {g:"UE 03 · Execução Financeira",items:[
+  {id:"b07",k:"Sistema da execução orçamentária e financeira",v:"SIAFI. É nele que você empenha (Nota de Empenho) e paga (Ordem Bancária).",s:"ok",n:"Pegadinha: o SAFIN é o sistema interno da MB, onde ficam o PAR e a SOLEMP.",r:"UE 03, slide 36"},
+  {id:"b09",k:"Conta de responsabilidade",v:"Temporária, para situações excepcionais que não seguem o regime normal. É pessoal e intransferível, de um servidor designado. Ex.: suprimento de fundos (cartão de pagamento).",s:"ok",r:"UE 03, slides 7 e 32–33 · SGM-301, item 1.3"},
+  {id:"b10",k:"Fases da despesa",v:"Empenho → liquidação (reconhecimento da dívida: confere o material ou serviço) → pagamento.",s:"ok",r:"UE 03, slides 28–31 · Lei 4.320/1964, art. 63"}
+ ]},
+ {g:"UE 04 · Abastecimento",items:[
+  {id:"b11",k:"Fases básicas do abastecimento",v:"3 fases: determinação de necessidades, obtenção e distribuição.",s:"ok",r:"UE 04, slides 11 e 18–19"},
+  {id:"b12",k:"Fardamento",v:"CDU (centro de distribuição) · PDU (posto de distribuição: mais estoque e mais itens) · PEU (posto de encomenda: atende sobretudo por encomenda).",s:"ok",r:"UE 04, slides 23 e 37–38"},
+  {id:"b14",k:"Sistema do abastecimento",v:"SINGRA.",s:"ok",r:"UE 04, slides 28–29"}
+ ]},
+ {g:"UE 05 · Gestoria Patrimonial",items:[
+  {id:"b15",k:"Classificação dos bens",v:"Bens de estoque e bens móveis.",s:"ok",r:"UE 05, slide 9"},
+  {id:"b16",k:"Fases da gestão patrimonial",v:"3 fases: aquisição, registro e descarte.",s:"fora",n:"Não aparece nos slides da UE 05; deve ter sido dito em aula. A destinação do material em excesso, que corresponde ao descarte, está nos slides 15 e 16.",r:"Boi · UE 05, slides 15–16"},
+  {id:"b17",k:"Aquisição: 2 modos",v:"Mercado → empenha pelo SIAFI (a partir da SOLEMP) · SAbM → pede pelo SINGRA (RMC).",s:"ok",n:"No slide 14 da UE 05: para o item que não há na OM, o Fiel de Suprimento emite a RMC ou a SOLEMP.",r:"UE 05, slide 14 · UE 04, slides 30–31 · UE 03, slide 36"},
+  {id:"b19",k:"Destinação: 2 modos",v:"Qualificada: valor unitário a partir de 10% do limite de dispensa, ou global a partir de 40%; o ODT define · contábil: comissão e laudo de vistoria, avaliação e destinação; o OD define.",s:"ok",r:"UE 05, slide 16"},
+  {id:"b20",k:"Classificação de material",v:"Munição → consumo controlado · arma → permanente controlado · móvel (mobiliário, ex.: mesa) → permanente · clipes e caneta → estoque para consumo.",s:"ok",r:"UE 05, slides 9 e 22"}
+ ]},
+ {g:"UE 06 · Municiamento",items:[
+  {id:"b21",k:"Municiamento",v:"É conta de gestão.",s:"ok",r:"SGM-301, item 1.2.2 · UE 06, slides 10–12"}
+ ]},
+ {g:"UE 08 · OMPS",items:[
+  {id:"b22",k:"Tipos de OMPS",v:"3: I (Industrial), C (Ciência e Tecnologia) e E (Especial).",s:"ok",r:"UE 08, slide 12"},
+  {id:"b23",k:"O que cada uma faz",v:"I → reparo, manutenção e construção naval · C → pesquisa · E → serviços especiais (gráficos, projetos de engenharia, aluguel de equipamentos, facilidades portuárias).",s:"ok",r:"UE 08, slides 15–17"},
+  {id:"b24",k:"Pegadinhas",v:"Reparo não é C · pesquisa não é E.",s:"ok",r:"UE 08, slides 15–17"}
+ ]},
+ {g:"UE 09 · Controle Interno e Gestão",items:[
+  {id:"b25",k:"3 linhas de defesa",v:"1ª: OM (relatores) · 2ª: ACI · 3ª: CCIMAR (auditoria).",s:"ok",r:"UE 09, slides 9–12 · Portaria MB/MD 18/2021, arts. 6º a 8º"},
+  {id:"b26",k:"Documentos da prestação de contas anual",v:"Relatório de gestão, relatório de auditoria e rol de responsáveis.",s:"ok",r:"UE 09, slides 14 e 19–20"},
+  {id:"b27",k:"Relator",v:"Preenche o PACI (Parecer de Análise de Contas Inicial) e registra as impropriedades encontradas; o OD ratifica ou retifica o parecer.",s:"ok",r:"UE 09, slides 36–37"}
+ ]}
+];
+var BOI_LBL={ajuste:"ajuste de termo",erro:"corrigido",fora:"fora dos slides"};
+function renderBoi(){
+  var all=[];BOI.forEach(function(g){g.items.forEach(function(it){all.push(it)})});
+  var c={ok:0,ajuste:0,erro:0,fora:0};all.forEach(function(it){c[it.s]++});
+  $("#boi-sum").innerHTML='<span class="sum-chip"><b>'+all.length+'</b> bizus</span><span class="sum-chip"><b>'+c.ok+'</b> conferem com o material</span>'+(c.erro?'<span class="sum-chip st-erro"><b>'+c.erro+'</b> corrigidos</span>':'')+(c.ajuste?'<span class="sum-chip st-ajuste"><b>'+c.ajuste+'</b> com ajuste de termo</span>':'')+(c.fora?'<span class="sum-chip st-fora"><b>'+c.fora+'</b> fora dos slides</span>':'');
+  var errs=all.filter(function(it){return it.s==="erro"});$("#boi-fix").hidden=!errs.length;
+  $("#boi-fix").innerHTML='<h3>Corrija antes da prova</h3><ul>'+errs.map(function(it){return '<li><button type="button" class="linkish" data-goto="'+it.id+'">'+esc(it.fix)+'</button></li>'}).join("")+'</ul>';
+  $("#boi-list").innerHTML=BOI.map(function(g){
+    return '<div class="bgroup"><h3>'+esc(g.g)+'</h3>'+g.items.map(function(it){
+      return '<article class="bz '+it.s+'" id="'+it.id+'"><div class="bz-top"><button type="button" class="bk" id="bk-'+it.id+'">'+esc(it.k)+'</button>'+(BOI_LBL[it.s]?'<span class="bst '+it.s+'">'+BOI_LBL[it.s]+'</span>':'')+'</div><p class="bhint">Toque no título para ver a resposta</p><p class="bv">'+esc(it.v)+'</p>'+(it.n?'<p class="bn">'+esc(it.n)+'</p>':'')+refHtml(it.r)+'</article>';
+    }).join("")+'</div>';
+  }).join("");
+}
+var BKEY="nsi-boi-treino";var treino=!!store.get(BKEY,false);
+function setTreino(on){
+  treino=on;store.set(BKEY,on);
+  var sec=$('section[data-view="boi"]');sec.classList.toggle("treino",on);
+  var b=$("#btn-treino");b.setAttribute("aria-pressed",on?"true":"false");b.textContent=on?"Sair do modo treino":"Modo treino";
+  $$(".bz",sec).forEach(function(a){a.classList.remove("show");var k=a.querySelector(".bk");k.tabIndex=on?0:-1;if(on)k.setAttribute("aria-expanded","false");else k.removeAttribute("aria-expanded")});
+}
+renderBoi();setTreino(treino);
+$("#btn-treino").addEventListener("click",function(){setTreino(!treino)});
+$("#boi-list").addEventListener("click",function(ev){
+  var k=ev.target.closest(".bk");if(!k||!treino)return;
+  var a=k.closest(".bz");var on=!a.classList.contains("show");a.classList.toggle("show",on);k.setAttribute("aria-expanded",on?"true":"false");
+});
+$("#boi-fix").addEventListener("click",function(ev){
+  var b=ev.target.closest("[data-goto]");if(!b)return;
+  var el=document.getElementById(b.getAttribute("data-goto"));if(!el)return;
+  if(treino){el.classList.add("show");var k=el.querySelector(".bk");if(k)k.setAttribute("aria-expanded","true")}
+  var rm=window.matchMedia&&window.matchMedia("(prefers-reduced-motion: reduce)").matches;
+  el.scrollIntoView({behavior:rm?"auto":"smooth",block:"center"});
+  el.classList.add("flash");setTimeout(function(){el.classList.remove("flash")},1600);
+});
+})();
+</script>
+
+<!-- PDF do resumo: o que entra no PDF deste app (explicado no README) -->
+<script>
+window.PDF_RESUMO = [
+  {"arquivo":"intendencia","titulo":"Resumo de Intendência (NSI)","aba":"#tab-resumo","raiz":"section[data-view=resumo]","depois":".sec-h","esconder":["#btn-expand","#btn-collapse"]}
+];
+</script>
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->
+</body></html>

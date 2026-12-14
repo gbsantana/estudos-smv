@@ -1,0 +1,14 @@
+{
+  "name": "estudos-smv",
+  "private": true,
+  "type": "module",
+  "description": "Estudos SMV: apps de estudo do curso, por matéria, com PDF de cada resumo.",
+  "scripts": {
+    "site": "npx --yes http-server -p 8080 -c-1 .",
+    "pdfs": "node scripts/gerar-pdfs.mjs",
+    "aplicar-pdf": "node scripts/aplicar-pdf.mjs"
+  },
+  "devDependencies": {
+    "playwright": "^1.63.0"
+  }
+}

@@ -1,0 +1,48 @@
+name: Gerar PDFs dos resumos
+
+on:
+  push:
+    branches: [main]
+    paths:
+      - "apps/**"
+      - "scripts/**"
+      - ".github/workflows/pdfs.yml"
+  workflow_dispatch:
+
+permissions:
+  contents: write
+
+concurrency:
+  group: pdfs
+  cancel-in-progress: true
+
+jobs:
+  pdfs:
+    runs-on: ubuntu-latest
+    steps:
+      - uses: actions/checkout@v4
+
+      - uses: actions/setup-node@v4
+        with:
+          node-version: 22
+
+      - name: Instalar o Playwright
+        run: |
+          npm install --no-audit --no-fund
+          npx playwright install --with-deps chromium
+
+      - name: Gerar os PDFs
+        run: npm run pdfs
+
+      - name: Salvar os PDFs no repositório
+        run: |
+          if [ -z "$(git status --porcelain pdf)" ]; then
+            echo "Os PDFs já estavam atualizados."
+            exit 0
+          fi
+          git config user.name "github-actions[bot]"
+          git config user.email "41898282+github-actions[bot]@users.noreply.github.com"
+          git add pdf
+          git commit -m "PDFs dos resumos atualizados"
+          git pull --rebase origin main
+          git push

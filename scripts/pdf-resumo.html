@@ -1,0 +1,226 @@
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->

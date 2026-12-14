@@ -1,0 +1,837 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1"><style>:root{color-scheme:light}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}</style></head><body>
+<title>Organização da Marinha do Brasil</title>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<style>
+  :root {
+    --bg: #F6F8FA;
+    --surface: #FFFFFF;
+    --ink: #1B2735;
+    --ink-soft: #4A5A6E;
+    --line: #D8DFE7;
+    --navy: #0E3A5F;
+    --navy-soft: #E8EEF5;
+    --brass: #A98A44;
+    --brass-soft: #F5EEDD;
+    --warn-bg: #FBF3E2;
+    --warn-line: #C9A85C;
+    --quote-bg: #EDF2F7;
+    --chip-bg: #0E3A5F;
+    --chip-ink: #F2F6FA;
+  }
+  @media (prefers-color-scheme: dark) {
+    :root:not([data-theme="light"]) {
+      --bg: #0C141E;
+      --surface: #121D2B;
+      --ink: #DCE4EE;
+      --ink-soft: #93A3B8;
+      --line: #24344A;
+      --navy: #7FAAD2;
+      --navy-soft: #16283C;
+      --brass: #CDAA61;
+      --brass-soft: #2A2415;
+      --warn-bg: #251F10;
+      --warn-line: #8A7135;
+      --quote-bg: #16222F;
+      --chip-bg: #1D3B5C;
+      --chip-ink: #E4EDF6;
+    }
+  }
+  :root[data-theme="dark"] {
+    --bg: #0C141E;
+    --surface: #121D2B;
+    --ink: #DCE4EE;
+    --ink-soft: #93A3B8;
+    --line: #24344A;
+    --navy: #7FAAD2;
+    --navy-soft: #16283C;
+    --brass: #CDAA61;
+    --brass-soft: #2A2415;
+    --warn-bg: #251F10;
+    --warn-line: #8A7135;
+    --quote-bg: #16222F;
+    --chip-bg: #1D3B5C;
+    --chip-ink: #E4EDF6;
+  }
+
+  body {
+    background: var(--bg);
+    color: var(--ink);
+    font-family: "Segoe UI", -apple-system, "Helvetica Neue", Arial, sans-serif;
+    line-height: 1.65;
+    margin: 0;
+    padding: 0 1.25rem 5rem;
+  }
+  main { max-width: 46rem; margin: 0 auto; }
+
+  header.masthead {
+    padding: 3.5rem 0 2rem;
+    border-bottom: 3px double var(--brass);
+    margin-bottom: 2rem;
+  }
+  .eyebrow {
+    font-size: .72rem;
+    letter-spacing: .18em;
+    text-transform: uppercase;
+    color: var(--brass);
+    font-weight: 600;
+    margin: 0 0 .75rem;
+  }
+  h1 {
+    font-size: clamp(1.7rem, 4.5vw, 2.5rem);
+    line-height: 1.15;
+    margin: 0 0 .5rem;
+    color: var(--navy);
+    text-wrap: balance;
+    letter-spacing: .01em;
+    font-weight: 700;
+    text-transform: uppercase;
+  }
+  .sub { color: var(--ink-soft); margin: 0; font-size: 1rem; }
+
+  nav.toc {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    padding: 1rem 1.25rem;
+    margin-bottom: 2.5rem;
+    font-size: .9rem;
+  }
+  nav.toc strong {
+    display: block;
+    font-size: .7rem;
+    letter-spacing: .16em;
+    text-transform: uppercase;
+    color: var(--ink-soft);
+    margin-bottom: .5rem;
+  }
+  nav.toc ol { margin: 0; padding-left: 1.25rem; columns: 2; column-gap: 2rem; }
+  nav.toc li { margin: .2rem 0; break-inside: avoid; }
+  nav.toc a { color: var(--navy); text-decoration: none; }
+  nav.toc a:hover, nav.toc a:focus-visible { text-decoration: underline; }
+  @media (max-width: 540px) { nav.toc ol { columns: 1; } }
+
+  section { margin-bottom: 3rem; }
+  h2 {
+    font-size: 1.15rem;
+    text-transform: uppercase;
+    letter-spacing: .08em;
+    color: var(--navy);
+    border-bottom: 1px solid var(--line);
+    padding-bottom: .4rem;
+    margin: 0 0 1rem;
+  }
+  h2 .n {
+    color: var(--brass);
+    font-variant-numeric: tabular-nums;
+    margin-right: .5rem;
+  }
+  h3 {
+    font-size: .95rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink);
+    margin: 1.5rem 0 .5rem;
+  }
+  p { margin: .6rem 0; }
+  ul, ol { margin: .5rem 0; padding-left: 1.4rem; }
+  li { margin: .25rem 0; }
+  strong { color: var(--navy); }
+  em { color: var(--ink-soft); }
+
+  blockquote {
+    background: var(--quote-bg);
+    border-left: 3px solid var(--navy);
+    margin: 1rem 0;
+    padding: .75rem 1rem;
+    border-radius: 0 6px 6px 0;
+    font-style: italic;
+  }
+  blockquote p { margin: 0; }
+
+  .callout {
+    background: var(--warn-bg);
+    border: 1px solid var(--warn-line);
+    border-radius: 6px;
+    padding: .75rem 1rem;
+    margin: 1rem 0;
+  }
+  .callout .tag {
+    display: inline-block;
+    font-size: .68rem;
+    font-weight: 700;
+    letter-spacing: .14em;
+    text-transform: uppercase;
+    color: var(--brass);
+    margin-bottom: .25rem;
+  }
+  .callout p { margin: 0; }
+
+  .table-wrap { overflow-x: auto; margin: 1rem 0; border: 1px solid var(--line); border-radius: 6px; }
+  table { border-collapse: collapse; width: 100%; font-size: .88rem; background: var(--surface); }
+  th, td { text-align: left; padding: .55rem .75rem; border-bottom: 1px solid var(--line); vertical-align: top; }
+  th {
+    font-size: .7rem;
+    text-transform: uppercase;
+    letter-spacing: .1em;
+    color: var(--ink-soft);
+    background: var(--navy-soft);
+  }
+  tr:last-child td { border-bottom: none; }
+  td:first-child { white-space: nowrap; font-weight: 600; color: var(--navy); }
+
+  .numeros {
+    display: flex;
+    flex-wrap: wrap;
+    gap: .6rem;
+    margin: 1.25rem 0;
+  }
+  .numeros .bloco {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-top: 3px solid var(--brass);
+    border-radius: 6px;
+    padding: .6rem .8rem;
+    flex: 1 1 8.5rem;
+    min-width: 8.5rem;
+  }
+  .numeros .qtd {
+    font-size: 1.6rem;
+    font-weight: 700;
+    color: var(--navy);
+    font-variant-numeric: tabular-nums;
+    line-height: 1;
+  }
+  .numeros .rot {
+    font-size: .72rem;
+    text-transform: uppercase;
+    letter-spacing: .06em;
+    color: var(--ink-soft);
+    margin-top: .3rem;
+    line-height: 1.35;
+  }
+  .numeros .sig { font-size: .78rem; color: var(--ink); margin-top: .25rem; line-height: 1.4; }
+
+  .chips { display: flex; flex-wrap: wrap; gap: .4rem; margin: .5rem 0; }
+  .chip {
+    background: var(--chip-bg);
+    color: var(--chip-ink);
+    font-size: .75rem;
+    font-weight: 600;
+    padding: .2rem .6rem;
+    border-radius: 999px;
+    letter-spacing: .03em;
+  }
+
+  details.q {
+    background: var(--surface);
+    border: 1px solid var(--line);
+    border-radius: 6px;
+    margin: .5rem 0;
+    padding: 0;
+  }
+  details.q summary {
+    cursor: pointer;
+    padding: .7rem 1rem;
+    font-weight: 600;
+    color: var(--ink);
+    list-style-position: inside;
+  }
+  details.q summary:hover { color: var(--navy); }
+  details.q summary:focus-visible { outline: 2px solid var(--brass); outline-offset: 2px; border-radius: 6px; }
+  details.q[open] summary { border-bottom: 1px solid var(--line); color: var(--navy); }
+  details.q .resp { padding: .7rem 1rem; font-size: .92rem; }
+  details.q .resp p { margin: .3rem 0; }
+
+  footer.rodape {
+    border-top: 1px solid var(--line);
+    margin-top: 3rem;
+    padding-top: 1rem;
+    font-size: .8rem;
+    color: var(--ink-soft);
+  }
+</style>
+
+<main>
+<header class="masthead">
+  <p class="eyebrow">Formação Militar Naval · SMO-Md 2026 · U.E. 9.0 · Cap. 1</p>
+  <h1>Organização da Marinha do Brasil</h1>
+  <p class="sub">Guia de estudo completo — extraído dos 150 slides e das notas do apresentador da aula.</p>
+</header>
+
+<nav class="toc" aria-label="Sumário">
+  <strong>Sumário</strong>
+  <ol>
+    <li><a href="#s1">Destinação constitucional das FA</a></li>
+    <li><a href="#s2">A MB no Ministério da Defesa</a></li>
+    <li><a href="#s3">Missão da MB</a></li>
+    <li><a href="#s4">Poder Marítimo e Poder Naval</a></li>
+    <li><a href="#s5">Atribuições subsidiárias</a></li>
+    <li><a href="#s6">OM e organização genérica</a></li>
+    <li><a href="#s7">Estrutura organizacional</a></li>
+    <li><a href="#s8">Distritos Navais</a></li>
+    <li><a href="#s9">Setor operativo</a></li>
+    <li><a href="#s10">Autoteste (22 questões)</a></li>
+  </ol>
+</nav>
+
+<section id="s1">
+  <h2><span class="n">1</span>Destinação constitucional das Forças Armadas</h2>
+  <p>As Forças Armadas — <strong>Marinha, Exército e Aeronáutica</strong> — são instituições nacionais <strong>PERMANENTES</strong> e <strong>REGULARES</strong>, organizadas com base na <strong>HIERARQUIA</strong> e na <strong>DISCIPLINA</strong>, sob autoridade suprema do <strong>Presidente da República</strong>, destinadas à:</p>
+  <ol>
+    <li><strong>Defesa da Pátria</strong>;</li>
+    <li><strong>Garantia dos poderes constitucionais</strong>; e</li>
+    <li>por iniciativa de qualquer destes, da <strong>lei e da ordem</strong>.</li>
+  </ol>
+  <div class="callout"><span class="tag">Decore</span><p>As palavras que o slide grifa em caixa alta: permanentes, regulares, hierarquia, disciplina, Presidente da República.</p></div>
+</section>
+
+<section id="s2">
+  <h2><span class="n">2</span>A MB no contexto do Ministério da Defesa</h2>
+  <p>O <strong>Ministério da Defesa</strong> é <strong>órgão da administração direta</strong> e tem a seu cargo a <strong>direção superior das Forças Armadas</strong>. Ministro citado na aula: <strong>José Múcio Monteiro Filho</strong>.</p>
+  <p>A <strong>MB é órgão da Administração Federal subordinado ao MD</strong>; o <strong>Comandante da Marinha (CM)</strong> administra a MB e a prepara para o cumprimento de sua destinação constitucional.</p>
+  <h3>Estrutura básica do MD</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Sigla</th><th>Órgão</th></tr>
+    <tr><td>CMiD</td><td>Conselho Militar de Defesa</td></tr>
+    <tr><td>EMCFA</td><td>Estado-Maior Conjunto das Forças Armadas</td></tr>
+    <tr><td>MB · EB · FAB</td><td>As três Forças singulares</td></tr>
+    <tr><td>SEORI</td><td>Secretaria de Organização Institucional</td></tr>
+    <tr><td>SEPROD</td><td>Secretaria de Produtos de Defesa</td></tr>
+    <tr><td>SEPESD</td><td>Secretaria de Pessoal, Ensino, Saúde e Desporto</td></tr>
+    <tr><td>ESG</td><td>Escola Superior de Guerra</td></tr>
+  </table></div>
+  <h3>Competências do Comando da Marinha</h3>
+  <ul>
+    <li>Formular a <strong>política naval</strong> e a <strong>doutrina militar naval</strong>;</li>
+    <li>Propor constituição, organização e efetivos e executar o <strong>aprestamento</strong> das forças navais;</li>
+    <li>Formular o <strong>planejamento estratégico</strong> e executar o <strong>emprego</strong> das Forças Navais na defesa do País;</li>
+    <li>Orientar e realizar <strong>estudos e pesquisas</strong> de seu interesse;</li>
+    <li>Produzir <strong>material bélico</strong> de seu interesse;</li>
+    <li>Realizar o <strong>adestramento militar</strong> e supervisionar o adestramento civil no interesse da segurança da navegação nacional.</li>
+  </ul>
+  <div class="callout"><span class="tag">Conceito-chave</span><p><strong>Aprestamento</strong>: conjunto de medidas de prontificação ou preparo de uma força (instrução, adestramento, pessoal, material, logística) para que possa ser <strong>empregada a qualquer momento</strong>.</p></div>
+  <h3>Competências do MD (notas da aula)</h3>
+  <p>Entre os assuntos de competência do MD: política nacional de defesa; política e estratégia militares; doutrina e planejamento de emprego das FA; <strong>orçamento de Defesa</strong>; legislação militar; mobilização nacional; material de defesa; ciência e tecnologia; logística militar; <strong>serviço militar</strong>; <strong>política marítima nacional</strong>; <strong>segurança do tráfego aquaviário e salvaguarda da vida humana no mar</strong>; política aeronáutica nacional.</p>
+  <div class="callout"><span class="tag">Livro Branco</span><p>Compete ao MD elaborar o <strong>Livro Branco de Defesa Nacional</strong> — documento de <strong>caráter público</strong>, com dados estratégicos, orçamentários, institucionais e materiais detalhados sobre as FA.</p></div>
+  <h3>Classificação dos órgãos públicos (base para a estrutura da MB)</h3>
+  <ul>
+    <li><strong>Estrutura:</strong> <strong>simples/unitários</strong> (sem subdivisões) × <strong>compostos</strong> (reúnem órgãos menores — desconcentração);</li>
+    <li><strong>Atuação funcional:</strong> <strong>singulares/unipessoais</strong> (decide só o chefe — ex.: Presidência) × <strong>colegiados/pluripessoais</strong> (decisão conjunta dos membros — ex.: Congresso, STF). <em>Cuidado: órgão singular pode ter vários agentes — quem decide é o chefe;</em></li>
+    <li><strong>Posição estatal:</strong> <strong>independentes</strong> (previstos na CF) × <strong>autônomos</strong> (cúpula da Administração; autonomia administrativa, financeira e técnica, sem independência — ex.: Ministérios) × ativos, consultivos ou de controle;</li>
+    <li><strong>Órgãos vinculados:</strong> entidades descentralizadas — <strong>administração indireta</strong>, maior autonomia de gestão.</li>
+  </ul>
+</section>
+
+<section id="s3">
+  <h2><span class="n">3</span>Missão da MB</h2>
+  <blockquote><p>"Preparar e empregar o Poder Naval, a fim de contribuir para a defesa da Pátria; para a garantia dos poderes constitucionais e, por iniciativa de qualquer destes, da lei e da ordem; para o cumprimento das atribuições subsidiárias previstas em Lei; e para o apoio à Política Externa."</p></blockquote>
+  <p><strong>Missão básica:</strong> "Preparar e empregar o Poder Naval, a fim de contribuir para a defesa da Pátria."</p>
+</section>
+
+<section id="s4">
+  <h2><span class="n">4</span>Poder Nacional, Poder Marítimo e Poder Naval</h2>
+  <h3>Poder Nacional</h3>
+  <p>Capacidade que tem a Nação para <strong>alcançar e manter os Objetivos Nacionais</strong>, em conformidade com a vontade nacional. Manifesta-se em <strong>5 expressões</strong>:</p>
+  <div class="chips">
+    <span class="chip">política</span><span class="chip">econômica</span><span class="chip">psicossocial</span><span class="chip">militar</span><span class="chip">científico-tecnológica</span>
+  </div>
+  <h3>Poder Marítimo</h3>
+  <p>É a <strong>projeção do Poder Nacional</strong>, resultante da <strong>integração dos recursos</strong> da Nação para a utilização do <strong>mar e das águas interiores</strong>, quer como <strong>instrumento de ação política e militar</strong>, quer como <strong>fator de desenvolvimento econômico e social</strong>, visando conquistar e manter os Objetivos Nacionais.</p>
+  <p><strong>Elementos do Poder Marítimo (9):</strong></p>
+  <ol>
+    <li>Indústria de <strong>pesca</strong>;</li>
+    <li>Indústria <strong>naval</strong> (estaleiros de construção e reparos);</li>
+    <li><strong>Infraestrutura hidroviária</strong> (portos, terminais, apoio e controle);</li>
+    <li>Indústria <strong>bélica</strong> de interesse do aprestamento naval;</li>
+    <li><strong>Marinha Mercante</strong> (transportes marítimo e fluvial);</li>
+    <li><strong>Pessoal</strong> ligado ao mar e estabelecimentos de formação/treinamento;</li>
+    <li>O <strong>Poder Naval</strong>;</li>
+    <li>Organizações e meios de <strong>pesquisa e desenvolvimento tecnológico</strong>;</li>
+    <li>Organizações e meios de <strong>exploração/explotação dos recursos do mar</strong>, leito e subsolo.</li>
+  </ol>
+  <h3>Poder Naval</h3>
+  <p>Componente da <strong>expressão militar</strong> do Poder Nacional e <strong>integrante do Poder Marítimo</strong>, capaz de atuar <strong>no mar, nas águas interiores e em certas áreas terrestres limitadas</strong> de interesse para as operações navais, <strong>incluindo o espaço aéreo sobrejacente</strong>, visando contribuir para os <strong>Objetivos Militares e Setoriais de Defesa</strong>.</p>
+  <div class="callout"><span class="tag">Direto ao ponto</span><p>No Brasil, o Poder Naval é exercido pela <strong>MB</strong>.</p></div>
+  <p><em>Definição alternativa (notas da aula): componente militar do Poder Marítimo, capaz de atuar no mar e nas águas interiores, visando contribuir para os objetivos identificados na <strong>Política Nacional de Defesa (PND)</strong>.</em></p>
+  <p><strong>Composição:</strong> meios <strong>navais, aeronavais e de fuzileiros navais</strong>; <strong>bases</strong> e posições de apoio; estruturas de <strong>comando e controle, logística e administrativa</strong>; e <strong>forças/meios não orgânicos da MB</strong> quando vinculados à missão da MB, sob orientação, comando ou controle de autoridade naval.</p>
+  <h3>Características (MPVF)</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Característica</th><th>Definição</th></tr>
+    <tr><td>Mobilidade</td><td>Deslocar-se <strong>prontamente e a grandes distâncias</strong>, com elevado nível de prontidão (emprego imediato)</td></tr>
+    <tr><td>Permanência</td><td>Operar <strong>continuamente, com independência e por longos períodos</strong>, em áreas distantes e de grandes dimensões</td></tr>
+    <tr><td>Versatilidade</td><td><strong>Regular o poder de destruição</strong> e alterar a postura militar, mantendo aptidão para ampla gama de tarefas</td></tr>
+    <tr><td>Flexibilidade</td><td><strong>Organizar grupamentos operativos de diferentes valores</strong>, em função da missão</td></tr>
+  </table></div>
+</section>
+
+<section id="s5">
+  <h2><span class="n">5</span>Atribuições subsidiárias da MB</h2>
+  <p><strong>Geral</strong> (LC nº 97, de 9/6/1999, comum às três Forças): <strong>cooperar com o desenvolvimento nacional e a defesa civil</strong>, na forma determinada pelo Presidente da República.</p>
+  <p><strong>Específicas da Marinha:</strong></p>
+  <ol type="a">
+    <li><strong>Orientar e controlar a Marinha Mercante</strong> e atividades correlatas, no que interessa à defesa nacional;</li>
+    <li><strong>Prover a segurança da navegação aquaviária</strong> (e a salvaguarda da vida humana no mar);</li>
+    <li>Contribuir para a <strong>formulação e condução de políticas nacionais</strong> que digam respeito ao mar;</li>
+    <li><strong>Implementar e fiscalizar leis e regulamentos</strong> no mar e nas águas interiores, em coordenação com outros órgãos do Poder Executivo;</li>
+    <li><strong>Cooperar com órgãos federais na repressão aos delitos</strong> de repercussão nacional/internacional (mar, águas interiores, áreas portuárias) — apoio <strong>logístico, de inteligência, de comunicações e de instrução</strong>;</li>
+    <li><strong>Executar a Inspeção Naval</strong>.</li>
+  </ol>
+</section>
+
+<section id="s6">
+  <h2><span class="n">6</span>Organização Militar e organização genérica da MB</h2>
+  <blockquote><p><strong>OM</strong>: denominação genérica atribuída à unidade de tropa, repartição, estabelecimento, navio, base, arsenal ou qualquer outra unidade administrativa, tática ou operativa das Forças Armadas.</p></blockquote>
+  <p><strong>Características de toda OM:</strong> Denominação Oficial · Estrutura administrativa · Tabela de Lotação (TL). Exemplos: Centro de Instrução Almirante Alexandrino, NAM "Atlântico", Comando-Geral do CFN.</p>
+  <div class="callout"><span class="tag">Classificação geral</span><p>As OM classificam-se, de maneira geral, em <strong>Administrativas e/ou de Apoio do Poder Naval → PREPARO</strong>; e <strong>Operativas → PREPARO E EMPREGO</strong> do Poder Naval.</p></div>
+  <h3>Documentos por tipo de OM</h3>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>OM Administrativa ("de terra")</th><th>OM Operativa</th></tr>
+    <tr><td>Origem</td><td><strong>Ato de Criação</strong></td><td><strong>Ato de Incorporação</strong></td></tr>
+    <tr><td>Doc. 1</td><td><strong>Regulamento</strong> — missão, organização, estrutura</td><td><strong>Organização Administrativa</strong> — rotina e gestão</td></tr>
+    <tr><td>Doc. 2</td><td><strong>Regimento Interno</strong> — atribuições e deveres funcionais</td><td><strong>Organização de Combate</strong> — guerra e emergências</td></tr>
+    <tr><td>Pessoal</td><td>TMFT (Tabela Mestra de Força de Trabalho)</td><td>TMFT</td></tr>
+  </table></div>
+  <h3>Organização de Combate × Organização Administrativa</h3>
+  <p>A diferença está no <strong>propósito</strong> e no <strong>cenário de atuação</strong>. <strong>Ambas são organizadas pela OGSA</strong> (Ordenança Geral do Serviço da Armada).</p>
+  <div class="table-wrap"><table>
+    <tr><th></th><th>Organização de Combate (OC)</th><th>Organização Administrativa (OA)</th></tr>
+    <tr><td>Foco</td><td>Guerra, defesa do navio, emergências: postos de combate, incêndio, alagamento, suspender/fundear, DEM</td><td>Rotina, manutenção, gestão, fainas, rancho, adestramentos</td></tr>
+    <tr><td>Característica</td><td>Ativada para ação; tripulação em setores de combate, armas/sensores, reparos do CAV, enfermaria</td><td>Prontidão operacional em tempo de paz</td></tr>
+    <tr><td>Estrutura</td><td>Controle de danos, armamentos, sensores, operação aérea/antissubmarino, navegação em cenário hostil</td><td>Departamentos (Máquinas, Armamento, Navegação, Operações, Aviação) chefiados por oficiais</td></tr>
+    <tr><td>Liderança</td><td><strong>Comandante</strong> no passadiço/CIC/COC — <em>combater, navegar e flutuar</em></td><td><strong>Imediato</strong> administra recursos humanos e materiais (OGSA)</td></tr>
+  </table></div>
+</section>
+
+<section id="s7">
+  <h2><span class="n">7</span>Estrutura organizacional da MB</h2>
+  <p>Prevista na Estrutura Regimental do Comando da Marinha — <strong>Decreto nº 5.417, de 13 de abril de 2005</strong>.</p>
+  <div class="numeros">
+    <div class="bloco"><div class="qtd">1</div><div class="rot">Assessoramento Superior</div><div class="sig">Almirantado</div></div>
+    <div class="bloco"><div class="qtd">6</div><div class="rot">Assistência direta ao CM</div><div class="sig">CCSM, CIM, GCM, CCIMAR, PEM, SECIRM</div></div>
+    <div class="bloco"><div class="qtd">9</div><div class="rot">Órgãos colegiados</div><div class="sig">Os slides citam 8: CAL, CEUM, CPO*, COFAMAR, CONCITEM, COPLAN, COPLAPE, COTIM</div></div>
+    <div class="bloco"><div class="qtd">1</div><div class="rot">Órgão autônomo</div><div class="sig">Tribunal Marítimo</div></div>
+    <div class="bloco"><div class="qtd">2</div><div class="rot">Entidades vinculadas</div><div class="sig">EMGEPRON, AMAZUL</div></div>
+    <div class="bloco"><div class="qtd">1</div><div class="rot">Direção-Geral (ODG)</div><div class="sig">EMA</div></div>
+    <div class="bloco"><div class="qtd">7</div><div class="rot">Direção Setorial (ODS)</div><div class="sig">ComOpNav, SGM, DGMM, DGPM, DGDNTM, DGN, CGCFN</div></div>
+  </div>
+  <p><em>+ várias Diretorias Especializadas (DE) e diversas OM. (*) Um slide grafa "CFO" na lista de colegiados; o restante do material usa <strong>CPO</strong> — Comissão de Promoções de Oficiais.</em></p>
+  <p><em>Os números seguem a <strong>FI</strong>, que é a referência da prova: <strong>6</strong> órgãos de assistência direta e <strong>9</strong> colegiados. Os slides da aula falam em 8 e 8: incluem EsIMar e SecNSNQ entre os de assistência direta e listam 8 colegiados.</em></p>
+
+  <h3>ODG — Estado-Maior da Armada (EMA)</h3>
+  <p><strong>Competências:</strong></p>
+  <ol type="I">
+    <li><strong>Assessorar o CM</strong> na direção do Comando da Marinha e nas atribuições no <strong>Conselho Militar de Defesa</strong> e no <strong>Conselho de Defesa Nacional</strong>;</li>
+    <li>Elaborar a <strong>doutrina, a política e o planejamento estratégico</strong> da Marinha;</li>
+    <li><strong>Coordenar e controlar os ODS</strong>;</li>
+    <li><strong>Planejar a logística naval</strong> e supervisionar sua execução;</li>
+    <li><strong>Planejar a mobilização marítima</strong>.</li>
+  </ol>
+  <ul>
+    <li>É o <strong>mais importante órgão de Planejamento</strong> da Marinha;</li>
+    <li>Realiza as <strong>ligações administrativas</strong> com os demais órgãos da Administração Pública;</li>
+    <li>O <strong>CEMA</strong> é o <strong>substituto eventual do CM</strong> e preside CONCITEM, COPLAPE, COPLAN e <strong>CPO</strong>.</li>
+  </ul>
+
+  <h3>Os 7 ODS</h3>
+  <div class="table-wrap"><table>
+    <tr><th>ODS</th><th>Propósito</th><th>Subordinados destacados</th></tr>
+    <tr><td>ComOpNav</td><td><strong>ODS operativo da MB.</strong> Coordenação, orientação, planejamento e controle do <strong>aprestamento</strong> das Forças Navais, Aeronavais e de Fuzileiros Navais para o adequado emprego do Poder Naval</td><td>ComemCh, Com1º–9ºDN, ComFFE, CoNavOpEsp, COMPAAz, CDDGN</td></tr>
+    <tr><td>SGM</td><td><strong>Orçamento</strong>, Economia e Finanças, <strong>Logística (Abastecimento)</strong>, Administração Geral e Documentação</td><td>DAdM, DFM, DAbM, DPHDM, DGOM, CCCPM, CNBE, CNBW</td></tr>
+    <tr><td>DGMM</td><td><strong>Material e TI</strong>: Projetos, Construção, Aquisição e Manutenção dos meios navais e aeronavais</td><td>DSAM, DEN, DAerM, DCTIM, DOCM, DGePM, DIM</td></tr>
+    <tr><td>DGPM</td><td><strong>Política, Formação, Assistência e Controle da Distribuição do Pessoal</strong></td><td>DPM, DEnsM, DSM, DASM, DPCvM</td></tr>
+    <tr><td>DGN</td><td>Assuntos marítimos, <strong>segurança da navegação, hidrografia, oceanografia e meteorologia</strong>; supervisiona a Marinha Mercante</td><td>DPC, DHN, CIAGA, GNHo, BHMN, CAMR, CHM, CIAARA</td></tr>
+    <tr><td>DGDNTM</td><td><strong>Ciência, tecnologia e inovação</strong>; PROSUB e Programa Nuclear da Marinha</td><td>CTMRJ, CTMSP, COGESN, CPSN</td></tr>
+    <tr><td>CGCFN</td><td><strong>Apoio específico</strong> às Forças e Unidades de FN: Doutrina, Aquisição e Manutenção de meios, Preparo e Controle do pessoal FN</td><td>CDM, CEFAN, CDefNBQR-MB, CTDDCFN, CPesFN, CMatFN</td></tr>
+  </table></div>
+  <div class="callout"><span class="tag">Pegadinha clássica</span><p>As <strong>OM operativas dos Fuzileiros Navais</strong> são subordinadas ao <strong>ComOpNav</strong> — não ao CGCFN. A DPC e a DHN (subordinadas à DGN) executam <strong>grande parte das atividades subsidiárias</strong> da MB.</p></div>
+
+  <h3>Almirantado (Assessoramento Superior)</h3>
+  <ul>
+    <li>Assessora o CM na <strong>direção e gestão da Força</strong>; como <strong>Alto Comando da Marinha</strong>, é órgão de <strong>processamento das promoções</strong>;</li>
+    <li>Constituído pelos <strong>Almirantes-de-Esquadra da ativa</strong>; convocado e presidido pelo <strong>CM</strong> (que pode convocar outros oficiais-generais);</li>
+    <li>Comandante da Marinha citado na aula: <strong>AE Marcos Sampaio Olsen</strong>.</li>
+  </ul>
+
+  <h3>Colegiados em destaque</h3>
+  <p><strong>CAL — Conselho de Almirantes:</strong> assessora o CM em assuntos de interesse relevante apresentados por membros do Almirantado; constituído pelos <strong>Almirantes em serviço ativo</strong>; presidido pelo CM.</p>
+  <p><strong>CPO — Comissão de Promoções de Oficiais:</strong> assessora o CM nos processos de seleção de Oficiais (promoções por <strong>antiguidade, merecimento</strong> e, na 1ª fase, por <strong>escolha</strong>); <strong>subordinada diretamente ao CM</strong>, caráter <strong>permanente</strong>, <strong>presidida pelo CEMA</strong>; Secretário: VA ou CA (geralmente da reserva). Membros natos: DGPM, Diretor do Pessoal Militar, Comandante do Pessoal de FN e Chefe do EM do ComOpNav. Membros efetivos: <strong>9 OG do Corpo da Armada + 1 Intendente + 1 Saúde + 1 Engenheiro Naval</strong>.</p>
+  <p><em>Demais colegiados: COFAMAR (financeiro-administrativo), CONCITEM (C&amp;T), COPLAN (Plano Diretor), COPLAPE (planejamento de pessoal), COTIM (TI), CEUM (uniformes).</em></p>
+
+  <h3>Tribunal Marítimo (órgão autônomo)</h3>
+  <ul>
+    <li>Jurisdição em <strong>todo o território nacional</strong>; <strong>vinculado ao Comando da MB</strong>;</li>
+    <li><strong>Julga acidentes e fatos da navegação</strong> marítima, fluvial e lacustre + <strong>Registro Geral de embarcações e armadores</strong> (Lei 2.180/54);</li>
+    <li>Penas <strong>administrativas</strong>; crime → <strong>justiça comum</strong> (o processo compõe o Inquérito Penal);</li>
+    <li><strong>7 juízes</strong>; Presidente e juízes nomeados pelo <strong>Presidente da República</strong>, mediante proposta do CM.</li>
+  </ul>
+
+  <h3>Entidades vinculadas</h3>
+  <p><strong>EMGEPRON</strong> — Empresa Pública, de <strong>direito privado</strong>, independente: promove a <strong>Indústria Militar Naval</strong>, gerencia projetos aprovados pelo Comando da Marinha e executa obtenção/manutenção de material militar naval.</p>
+  <p><strong>AMAZUL</strong> — promove, desenvolve, transfere e mantém <strong>tecnologias sensíveis</strong> ao <strong>PNM, PROSUB e PNB</strong>; missão primordial: <strong>viabilizar o submarino de propulsão nuclear</strong>.</p>
+
+  <h3>Assistência direta e imediata ao CM</h3>
+  <div class="table-wrap"><table>
+    <tr><th>Órgão</th><th>Função</th></tr>
+    <tr><td>GCM</td><td>Gabinete: assessora o CM, prepara documentos e expediente, acompanha projetos no Congresso Nacional</td></tr>
+    <tr><td>CIM</td><td>Inteligência: produção e salvaguarda de conhecimentos; assessoria social ao CM</td></tr>
+    <tr><td>PEM</td><td>Zela, <strong>perante o Tribunal Marítimo</strong>, pela observância da Constituição e das leis nas atividades marítimas, fluviais e lacustres</td></tr>
+    <tr><td>SECIRM</td><td>Secretaria da CIRM (coordenada pelo CM): <strong>PSRM</strong> — Política Setorial para os Recursos do Mar — e <strong>PROANTAR</strong> — Programa Antártico Brasileiro</td></tr>
+    <tr><td>CCSM</td><td>Comunicação social da MB</td></tr>
+    <tr><td>CCIMAR</td><td>Controle interno do Comando da Marinha (supervisão técnica da Secretaria de Controle Interno do MD)</td></tr>
+    <tr><td>EsIMar · SecNSNQ</td><td>Aparecem nos slides da aula, mas não na lista da FI, que traz só os 6 acima (SecNSNQ = Secretaria Naval de Segurança Nuclear e Qualidade)</td></tr>
+  </table></div>
+
+  <h3>Diretorias Especializadas (DE)</h3>
+  <p><strong>Subordinadas aos ODS</strong>; competem-lhes <strong>planejar, dirigir, coordenar, orientar, acompanhar e avaliar</strong> as atividades de suas áreas. Algumas OM recebem <em>orientação técnica</em> das DE mas são <em>subordinadas aos Distritos Navais</em> (ex.: CIABA → subordinado ao Com4ºDN, supervisão funcional da DPC).</p>
+  <div class="table-wrap"><table>
+    <tr><th>DE</th><th>Subordinação</th><th>Área</th></tr>
+    <tr><td>DEnsM</td><td>DGPM</td><td>Ensino: formação, especialização, aperfeiçoamento, instrução, adestramento</td></tr>
+    <tr><td>DEN</td><td>DGMM</td><td>Engenharia naval: construção, manutenção, reparos</td></tr>
+    <tr><td>DSM</td><td>DGPM</td><td>Sistema de Saúde da Marinha</td></tr>
+    <tr><td>DAbM</td><td>SGM</td><td>Abastecimento (SAbM): viaturas, material comum, gêneros, fardamento</td></tr>
+    <tr><td>DCTIM</td><td>DGMM</td><td>Comunicações e TI: SISCOM, defesa cibernética, governança de TI</td></tr>
+    <tr><td>DPC</td><td>DGN</td><td>Marinha Mercante, tráfego aquaviário, prevenção da poluição, fiscalização</td></tr>
+    <tr><td>DAerM</td><td>DGMM</td><td>Aviação Naval</td></tr>
+    <tr><td>DHN</td><td>DGN</td><td>Hidrografia, oceanografia, cartografia, meteorologia, sinalização náutica</td></tr>
+    <tr><td>DSAM</td><td>DGMM</td><td>Sistemas de Armas e de Comando e Controle</td></tr>
+    <tr><td>DAdM</td><td>SGM</td><td>Gestão administrativa, licitações, patrimônio, estatística</td></tr>
+    <tr><td>DFM</td><td>SGM</td><td>Finanças, contabilidade, pagamento de pessoal</td></tr>
+    <tr><td>DPM</td><td>DGPM</td><td>Pessoal militar: carreira, movimentação, justiça e disciplina</td></tr>
+    <tr><td>DPCvM</td><td>DGPM</td><td>Pessoal civil: carreira, movimentação, justiça e disciplina</td></tr>
+    <tr><td>DASM</td><td>DGPM</td><td>Assistência social: militares, civis, dependentes e pensionistas</td></tr>
+  </table></div>
+  <details class="q"><summary>Siglas por extenso (subordinadas citadas na aula)</summary><div class="resp"><p>GNHo = Grupamento de Navios Hidroceanográficos · BHMN = Base de Hidrografia da Marinha em Niterói · CAMR = Centro de Auxílios à Navegação Almirante Moraes Rego · CHM = Centro de Hidrografia da Marinha · CIAARA = Centro de Instrução e Adestramento Almirante Radler de Aquino · CIAGA = Centro de Instrução Almirante Graça Aranha · DPHDM = Diretoria do Patrimônio Histórico e Documentação da Marinha · DGOM = Diretoria de Gestão Orçamentária da Marinha · CCCPM = Caixa de Construções de Casas para o Pessoal da Marinha · DGePM = Diretoria de Gestão de Programas da Marinha · DIM = Diretoria Industrial da Marinha · CPSN = Centro de Projetos de Sistemas Navais · COGESN = Coordenadoria-Geral do Programa de Desenvolvimento de Submarino com Propulsão Nuclear.</p></div></details>
+</section>
+
+<section id="s8">
+  <h2><span class="n">8</span>Distritos Navais</h2>
+  <p><strong>9 Distritos Navais</strong>, com áreas de jurisdição marítima, fluvial/lacustre e terrestre, e responsabilidade de <strong>Busca e Salvamento (SAR)</strong> — MRCC (Maritime Rescue Coordination Center).</p>
+  <div class="table-wrap"><table>
+    <tr><th>DN</th><th>Sede</th><th>Área terrestre (resumo)</th></tr>
+    <tr><td>1º DN</td><td>Rio de Janeiro</td><td>RJ, ES, sudeste de MG + Trindade e Martim Vaz</td></tr>
+    <tr><td>2º DN</td><td>Salvador</td><td>BA, SE, norte e sudoeste de MG</td></tr>
+    <tr><td>3º DN</td><td>Natal</td><td>CE, RN, PB, PE, AL + Fernando de Noronha, São Pedro e São Paulo, Atol das Rocas</td></tr>
+    <tr><td>4º DN</td><td>Belém</td><td>AP, PA, MA, PI</td></tr>
+    <tr><td>5º DN</td><td>Rio Grande</td><td>RS, SC</td></tr>
+    <tr><td>6º DN</td><td>Ladário</td><td>MT, MS</td></tr>
+    <tr><td>7º DN</td><td>Brasília</td><td>TO, GO, DF</td></tr>
+    <tr><td>8º DN</td><td>São Paulo</td><td>SP, PR, sul de MG</td></tr>
+    <tr><td>9º DN</td><td>Manaus</td><td>RR, AC, AM, RO</td></tr>
+  </table></div>
+  <div class="callout"><span class="tag">Pegadinha</span><p>Os <strong>7º e 8º DN não possuem Base Naval / Estação Naval</strong>.</p></div>
+  <h3>Jurisdições fluviais e marítimas que caem em prova</h3>
+  <ul>
+    <li>Hidrovia do <strong>rio São Francisco</strong>: a <strong>montante</strong> de Paulo Afonso → <strong>2º DN</strong>; a <strong>jusante</strong> → <strong>3º DN</strong>;</li>
+    <li><strong>7º DN</strong>: hidrovias do <strong>Araguaia</strong> e do <strong>Tocantins</strong> (até a foz do Araguaia);</li>
+    <li><strong>8º DN</strong>: mar territorial de SP e PR + hidrovias do <strong>Paraná</strong> (até a foz do Paranapanema), <strong>Paranaíba</strong> e <strong>Paranapanema</strong>;</li>
+    <li><strong>3º DN</strong> (área marítima): Fernando de Noronha, São Pedro e São Paulo, Atol das Rocas; <strong>1º DN</strong>: Trindade e Martim Vaz.</li>
+  </ul>
+  <h3>Tarefas dos ComDN (15)</h3>
+  <ol>
+    <li>Executar operações navais, aeronavais, de FN e terrestres de caráter naval (Forças Distritais);</li>
+    <li>Apoiar Unidades e Forças, subordinadas ou não, em operação em sua área;</li>
+    <li>Atividades do Sistema de <strong>Mobilização Marítima</strong>;</li>
+    <li>Atividades de <strong>Inteligência e Contra-Inteligência</strong>;</li>
+    <li>Acompanhar o <strong>tráfego marítimo e fluvial</strong>;</li>
+    <li>Atividades de <strong>segurança da navegação</strong>;</li>
+    <li><strong>PATNAV, INSPNAV, SAR e Salvamento</strong>;</li>
+    <li>Utilização racional dos <strong>recursos do mar</strong>, plataforma continental e águas interiores;</li>
+    <li>Atividades da <strong>Lei do Serviço Militar</strong> (recrutamento distrital);</li>
+    <li>Concorrer para a <strong>Segurança Interna</strong>, com as demais Forças;</li>
+    <li><strong>Apoiar o pessoal</strong> da Marinha e seus dependentes;</li>
+    <li>Colaborar com atividades de interesse do <strong>Poder Marítimo</strong>;</li>
+    <li><strong>Estimular e apoiar</strong> as atividades do Poder Marítimo;</li>
+    <li><strong>Assistência Cívico-Social</strong> às populações ribeirinhas;</li>
+    <li>Atribuições de <strong>Comando redistribuidor</strong>.</li>
+  </ol>
+</section>
+
+<section id="s9">
+  <h2><span class="n">9</span>Setor operativo</h2>
+  <h3>Esquadra — ComemCh (Comando-em-Chefe da Esquadra)</h3>
+  <ul>
+    <li><strong>ComForSup</strong> (Superfície): ComEsqdE-1/E-2, ComEsqdAp-1, NE Brasil, NVe Cisne Branco, <strong>NAM Atlântico</strong>, CAAML, ComDiv-1/2;</li>
+    <li><strong>ComForS</strong> (Submarinos): GRUMEC, S Tupi, S Tikuna, <strong>S Riachuelo</strong>, <strong>S Humaitá</strong>, NSS Guillobel, CIAMA;</li>
+    <li><strong>ComForAerNav</strong> (Aeronaval): EsqdHA-1, HI-1, HS-1, HU-1, HU-2, VF-1, QE-1, CIAAN;</li>
+    <li>Apoio: BNRJ, CEME, CASOP (Centro de Apoio a Sistemas Operativos).</li>
+  </ul>
+  <h3>FFE — Força de Fuzileiros da Esquadra</h3>
+  <p><strong>Um dos principais vetores de projeção do Poder Naval sobre terra</strong>: executa <strong>operações terrestres de caráter naval</strong> e <strong>operações anfíbias</strong> (tropas lançadas do mar para conquistar faixa de terra no litoral).</p>
+  <blockquote><p><strong>Missão:</strong> preparar e prover <strong>Grupamentos Operativos de Fuzileiros Navais (GptOpFuzNav)</strong> para as operações e ações de guerra naval e demais situações de emprego previstas na Doutrina Básica da Marinha.</p></blockquote>
+  <p>Estrutura: CmdoTrDbq · ComDivAnf (1º/2º/3º BtlInfFuzNav, BtlArtFuzNav, BtlCmdoCt, BtlBldFuzNav, BtlOpEspFuzNav, BtlCmbAe) · ComDivLit · BFNIG, BFNRM, BFNIF · BtlEngFuzNav, BtlLogFuzNav, BtlVtrAnf, BtlDefNBQR, CiaPol, UMEM.</p>
+  <h3>Fuzileiros Navais nos Distritos Navais</h3>
+  <ul>
+    <li><strong>GptFN</strong> (EM + CiaCmdoSv + CiaFuzNav): GptFNRJ, GptFNSa, GptFNNa, GptFNB, GptFNRG, GptFNSantos;</li>
+    <li><strong>1º ao 5º BtlOpLitFN</strong> (Operações Litorâneas);</li>
+    <li><strong>BtlOpRib</strong> (Operações Ribeirinhas): 1º em Manaus (pelotão em Tabatinga), 2º em Belém, 3º;</li>
+    <li><strong>BtlDefNBQR</strong>: Itaguaí e Aramar.</li>
+  </ul>
+</section>
+
+<section id="s10">
+  <h2><span class="n">10</span>Autoteste</h2>
+  <p>Tente responder antes de expandir. As respostas vêm do próprio material da aula.</p>
+
+  <details class="q"><summary>1. Quais são as três destinações constitucionais das Forças Armadas?</summary><div class="resp"><p>Defesa da Pátria; garantia dos poderes constitucionais; e, por iniciativa de qualquer destes, da lei e da ordem.</p></div></details>
+  <details class="q"><summary>2. Qual a natureza do Ministério da Defesa e sua atribuição quanto às FA?</summary><div class="resp"><p>Órgão da administração direta; tem a seu cargo a direção superior das Forças Armadas.</p></div></details>
+  <details class="q"><summary>3. Enuncie a missão completa da MB e a missão básica.</summary><div class="resp"><p>"Preparar e empregar o Poder Naval, a fim de contribuir para a defesa da Pátria; para a garantia dos poderes constitucionais e, por iniciativa de qualquer destes, da lei e da ordem; para o cumprimento das atribuições subsidiárias previstas em Lei; e para o apoio à Política Externa." Missão básica: preparar e empregar o Poder Naval para contribuir para a defesa da Pátria.</p></div></details>
+  <details class="q"><summary>4. Em quais 5 expressões se manifesta o Poder Nacional?</summary><div class="resp"><p>Política, econômica, psicossocial, militar e científico-tecnológica.</p></div></details>
+  <details class="q"><summary>5. Diferencie Poder Marítimo de Poder Naval. Quem exerce o Poder Naval?</summary><div class="resp"><p>Poder Marítimo: projeção do Poder Nacional — integração dos recursos da Nação para utilizar o mar e as águas interiores (ação política/militar e desenvolvimento econômico-social). Poder Naval: componente da expressão militar do Poder Nacional, integrante do Poder Marítimo, atuando no mar, águas interiores e certas áreas terrestres limitadas + espaço aéreo sobrejacente. No Brasil é exercido pela MB.</p></div></details>
+  <details class="q"><summary>6. Cite pelo menos 6 dos 9 elementos do Poder Marítimo.</summary><div class="resp"><p>Indústria de pesca; indústria naval; infraestrutura hidroviária; indústria bélica; Marinha Mercante; pessoal ligado ao mar e estabelecimentos de formação; Poder Naval; organizações/meios de pesquisa e desenvolvimento tecnológico; organizações/meios de exploração/explotação dos recursos do mar, leito e subsolo.</p></div></details>
+  <details class="q"><summary>7. Defina as 4 características do Poder Naval.</summary><div class="resp"><p>Mobilidade: deslocar-se prontamente e a grandes distâncias com prontidão elevada. Permanência: operar continuamente, com independência, por longos períodos, em áreas distantes. Versatilidade: regular o poder de destruição e alterar a postura militar. Flexibilidade: organizar grupamentos operativos de diferentes valores conforme a missão.</p></div></details>
+  <details class="q"><summary>8. Atribuição subsidiária geral (LC 97/1999) e 3 específicas da MB?</summary><div class="resp"><p>Geral: cooperar com o desenvolvimento nacional e a defesa civil. Específicas (exemplos): orientar e controlar a Marinha Mercante; prover a segurança da navegação aquaviária; contribuir para políticas nacionais sobre o mar; implementar e fiscalizar leis no mar; cooperar na repressão a delitos; executar a Inspeção Naval.</p></div></details>
+  <details class="q"><summary>9. O que é uma OM e quais suas 3 características?</summary><div class="resp"><p>Denominação genérica de unidade de tropa, repartição, estabelecimento, navio, base, arsenal ou qualquer outra unidade administrativa, tática ou operativa das FA. Características: denominação oficial, estrutura administrativa e Tabela de Lotação (TL).</p></div></details>
+  <details class="q"><summary>10. Documentos da OM administrativa e da OM operativa? Documento que rege ambas as organizações de bordo?</summary><div class="resp"><p>Administrativa: Ato de Criação, Regulamento, Regimento Interno, TMFT. Operativa: Ato de Incorporação, Organização Administrativa, Organização de Combate, TMFT. Ambas as organizações (OA e OC) são organizadas pela OGSA.</p></div></details>
+  <details class="q"><summary>11. Diferencie OC de OA (foco e liderança).</summary><div class="resp"><p>OC: guerra e emergências; comandante dirige do passadiço/CIC/COC — combater, navegar e flutuar. OA: rotina, manutenção e gestão em tempo de paz; o Imediato administra recursos humanos e materiais conforme a OGSA.</p></div></details>
+  <details class="q"><summary>12. Qual decreto estabelece a estrutura regimental do Comando da Marinha?</summary><div class="resp"><p>Decreto nº 5.417, de 13 de abril de 2005.</p></div></details>
+  <details class="q"><summary>13. Recite a composição numérica da estrutura da MB.</summary><div class="resp"><p>1 órgão de Assessoramento Superior; 6 órgãos de assistência direta e imediata ao CM; 9 órgãos colegiados (números da FI; os slides falam em 8 e 8); 1 órgão autônomo vinculado (TM); 2 entidades vinculadas; 1 ODG (EMA); 7 ODS; várias DE; diversas OM.</p></div></details>
+  <details class="q"><summary>14. Quais as 5 competências do EMA e as funções que o CEMA acumula?</summary><div class="resp"><p>I) assessorar o CM (inclusive no CMiD e no Conselho de Defesa Nacional); II) elaborar doutrina, política e planejamento estratégico; III) coordenar e controlar os ODS; IV) planejar a logística naval; V) planejar a mobilização marítima. O CEMA preside CONCITEM, COPLAPE, COPLAN e CPO, e é o substituto eventual do CM.</p></div></details>
+  <details class="q"><summary>15. Qual é o ODS operativo? A quem se subordinam as OM operativas de FN?</summary><div class="resp"><p>ComOpNav. As OM operativas dos Fuzileiros Navais subordinam-se ao ComOpNav (não ao CGCFN).</p></div></details>
+  <details class="q"><summary>16. O que compete à DGN e quais diretorias executam grande parte das atividades subsidiárias?</summary><div class="resp"><p>Assuntos marítimos, segurança da navegação, hidrografia, oceanografia e meteorologia; supervisão da Marinha Mercante. DPC e DHN.</p></div></details>
+  <details class="q"><summary>17. Quem constitui o Almirantado e quem o preside?</summary><div class="resp"><p>Os Almirantes-de-Esquadra da ativa; convocado e presidido pelo Comandante da Marinha.</p></div></details>
+  <details class="q"><summary>18. Quem preside a CPO e quais são seus membros natos?</summary><div class="resp"><p>Presidida pelo CEMA. Membros natos: Diretor-Geral do Pessoal da Marinha, Diretor do Pessoal Militar da Marinha, Comandante do Pessoal de Fuzileiros Navais e Chefe do Estado-Maior do ComOpNav.</p></div></details>
+  <details class="q"><summary>19. Quantos juízes tem o Tribunal Marítimo e qual a natureza das penas?</summary><div class="resp"><p>7 juízes, nomeados pelo Presidente da República mediante proposta do CM. Penas administrativas; havendo crime, o processo vai à justiça comum.</p></div></details>
+  <details class="q"><summary>20. Diferencie EMGEPRON de AMAZUL.</summary><div class="resp"><p>EMGEPRON: empresa pública de direito privado que promove a Indústria Militar Naval e gerencia projetos e material militar naval. AMAZUL: mantém tecnologias sensíveis do PNM, PROSUB e PNB — missão primordial: viabilizar o submarino de propulsão nuclear.</p></div></details>
+  <details class="q"><summary>21. Sedes dos 9 DN? Quais não possuem Base Naval?</summary><div class="resp"><p>1º Rio de Janeiro, 2º Salvador, 3º Natal, 4º Belém, 5º Rio Grande, 6º Ladário, 7º Brasília, 8º São Paulo, 9º Manaus. O 7º e o 8º DN não possuem Base Naval/Estação Naval.</p></div></details>
+  <details class="q"><summary>22. Qual a missão da FFE e por que é um dos principais vetores de projeção sobre terra?</summary><div class="resp"><p>Preparar e prover GptOpFuzNav para operações e ações de guerra naval e demais situações de emprego previstas na Doutrina Básica da Marinha. É um dos principais vetores porque executa operações terrestres de caráter naval e operações anfíbias, lançando tropas do mar para conquistar faixas de terra no litoral.</p></div></details>
+</section>
+
+<footer class="rodape">
+  <p>Guia gerado a partir do texto integral dos 150 slides e notas do apresentador de "Cap 1 — Organização da MB — FMN_Coordenação_2026". Conteúdo espelha o material da aula; confirme sempre com a apostila oficial do curso.</p>
+</footer>
+</main>
+
+<!-- PDF do resumo: o que entra no PDF deste app (explicado no README) -->
+<script>
+window.PDF_RESUMO = [
+  {"arquivo":"org-mb","titulo":"Guia de Organização da Marinha do Brasil","raiz":"main","depois":"header.masthead"}
+];
+</script>
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->
+</body></html>

@@ -1,0 +1,1657 @@
+<!doctype html><html lang="pt-BR"><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style>
+<meta name="description" content="Resumos, flashcards e simulados do curso, por matéria, com o PDF de cada resumo. Material feito por alunos, não oficial.">
+<meta property="og:type" content="website">
+<meta property="og:title" content="Estudos SMV">
+<meta property="og:description" content="Resumos, flashcards e simulados do curso, por matéria, com o PDF de cada resumo. Material feito por alunos, não oficial.">
+<meta property="og:image" content="https://gbsantana.github.io/estudos-smv/thumb.png">
+<meta name="twitter:card" content="summary_large_image">
+<link rel="icon" href="data:image/svg+xml,%3Csvg xmlns=%27http://www.w3.org/2000/svg%27 viewBox=%270 0 100 100%27%3E%3Ctext y=%27.9em%27 font-size=%2790%27%3E%E2%9A%93%3C/text%3E%3C/svg%3E">
+</head><body>
+<title>Estudos SMV</title>
+<link rel="artifact-thumbnail" href="thumb.png">
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Barlow+Condensed:wght@600;700&family=IBM+Plex+Mono:wght@500;600&family=Source+Sans+3:wght@400;600;700&display=swap">
+<style>
+/* Layout: sala de cartas. Uma faixa azul-marinho com grade de carta náutica abre a página, com a sigla SMV
+   içada em bandeiras e uma vigia de latão com a ilustração; a busca encosta na faixa. Abaixo, o quadro de
+   matérias em mosaico (cada sigla escrita em bandeiras do Código Internacional de Sinais) e uma seção por
+   matéria, com seus apps e os capítulos para marcar. Ao abrir um app, ele ocupa a tela inteira, com uma
+   barra de volta no topo. */
+:root {
+  --bg: #ECF0F4;
+  --surface: #FFFFFF;
+  --surface-2: #F5F7FA;
+  --ink: #10233A;
+  --ink-soft: #4C6074;
+  --line: #CCD6E0;
+  --navy: #0D2F52;
+  --navy-ink: #F3F6F9;
+  --navy-soft: #E2EAF3;
+  --brass: #8C6A1E;
+  --brass-soft: #F3EAD5;
+  --ok: #2E7A4C;
+  --ok-soft: #E0EFE5;
+  --warn-soft: #FBF1D6;
+  --warn-line: #D6B055;
+  --danger: #A6402F;
+  --danger-bg: #A6402F;
+  --focus: #C2952B;
+  --shadow: rgba(9, 28, 48, .30);
+  --sea: #0A2643;
+  --sea-2: #134170;
+  --sea-ink: #EEF3F8;
+  --sea-soft: #A8BCD1;
+  --sea-grid: rgba(168, 188, 209, .08);
+  --sea-grid-2: rgba(168, 188, 209, .16);
+  --brass-hi: #D9B35E;
+  --brass-1: #6F521A;
+  --brass-2: #E9CD86;
+  --brass-3: #A47E31;
+  --t-rev-bg: #E1EAF5; --t-rev-ink: #1B4775;
+  --t-gui-bg: #DCEEE8; --t-gui-ink: #1B6152;
+  --t-tre-bg: #F4EAD0; --t-tre-ink: #6C5011;
+  --t-sim-bg: #F6DFDA; --t-sim-ink: #8F2E1E;
+  --t-ano-bg: #E6EAEE; --t-ano-ink: #3A4754;
+  --f-red: #D52B1E;
+  --f-blue: #0B3D91;
+  --f-yellow: #F9C80E;
+  --f-black: #111111;
+  --f-white: #FFFFFF;
+  --f-edge: #6B7A89;
+  --f-edge-sea: rgba(238, 243, 248, .5);
+  --display: "Barlow Condensed", "Arial Narrow", "Roboto Condensed", sans-serif;
+  --body: "Source Sans 3", "Segoe UI", system-ui, -apple-system, sans-serif;
+  --mono: "IBM Plex Mono", ui-monospace, "Cascadia Mono", Consolas, monospace;
+}
+@media (prefers-color-scheme: dark) {
+  :root:not([data-theme="light"]) {
+    --bg: #07111B;
+    --surface: #0E1B29;
+    --surface-2: #112131;
+    --ink: #DCE5EE;
+    --ink-soft: #93A6B9;
+    --line: #213449;
+    --navy: #8DB8E0;
+    --navy-ink: #07111B;
+    --navy-soft: #13283D;
+    --brass: #D3B06A;
+    --brass-soft: #2A2416;
+    --ok: #6CC08E;
+    --ok-soft: #13271B;
+    --warn-soft: #2A2416;
+    --warn-line: #8C7234;
+    --danger: #E58B7B;
+    --focus: #D9B35E;
+    --shadow: rgba(0, 0, 0, .55);
+    --sea: #061525;
+    --sea-2: #0D2E52;
+    --sea-ink: #E7EEF5;
+    --sea-soft: #9DB2C8;
+    --sea-grid: rgba(157, 178, 200, .07);
+    --sea-grid-2: rgba(157, 178, 200, .13);
+    --t-rev-bg: #15304B; --t-rev-ink: #A9C8E8;
+    --t-gui-bg: #12342D; --t-gui-ink: #97D3C3;
+    --t-tre-bg: #33290F; --t-tre-ink: #E2C47F;
+    --t-sim-bg: #3A1D18; --t-sim-ink: #F0A898;
+    --t-ano-bg: #1C2733; --t-ano-ink: #B8C4CF;
+    --f-edge: #9DAFC1;
+    color-scheme: dark;
+  }
+}
+:root[data-theme="dark"] {
+  --bg: #07111B;
+  --surface: #0E1B29;
+  --surface-2: #112131;
+  --ink: #DCE5EE;
+  --ink-soft: #93A6B9;
+  --line: #213449;
+  --navy: #8DB8E0;
+  --navy-ink: #07111B;
+  --navy-soft: #13283D;
+  --brass: #D3B06A;
+  --brass-soft: #2A2416;
+  --ok: #6CC08E;
+  --ok-soft: #13271B;
+  --warn-soft: #2A2416;
+  --warn-line: #8C7234;
+  --danger: #E58B7B;
+  --focus: #D9B35E;
+  --shadow: rgba(0, 0, 0, .55);
+  --sea: #061525;
+  --sea-2: #0D2E52;
+  --sea-ink: #E7EEF5;
+  --sea-soft: #9DB2C8;
+  --sea-grid: rgba(157, 178, 200, .07);
+  --sea-grid-2: rgba(157, 178, 200, .13);
+  --t-rev-bg: #15304B; --t-rev-ink: #A9C8E8;
+  --t-gui-bg: #12342D; --t-gui-ink: #97D3C3;
+  --t-tre-bg: #33290F; --t-tre-ink: #E2C47F;
+  --t-sim-bg: #3A1D18; --t-sim-ink: #F0A898;
+  --t-ano-bg: #1C2733; --t-ano-ink: #B8C4CF;
+  --f-edge: #9DAFC1;
+  color-scheme: dark;
+}
+
+* { box-sizing: border-box; }
+body {
+  margin: 0;
+  background: var(--bg);
+  color: var(--ink);
+  font-family: var(--body);
+  font-size: 16px;
+  line-height: 1.5;
+}
+html.reading { overflow: hidden; }
+button, input, select, textarea { font: inherit; color: inherit; }
+:focus-visible { outline: 2px solid var(--focus); outline-offset: 2px; }
+a { color: var(--navy); }
+.wrap {
+  width: 100%;
+  max-width: 62rem;
+  margin-inline: auto;
+  padding-left: max(16px, env(safe-area-inset-left, 0px));
+  padding-right: max(16px, env(safe-area-inset-right, 0px));
+}
+
+/* ---------- bandeiras (Código Internacional de Sinais, mesmo desenho do app de Comunicações) ---------- */
+.fl { display: block; width: 100%; height: auto; aspect-ratio: 62 / 42; }
+.fr { fill: var(--f-red); } .fb { fill: var(--f-blue); } .fy { fill: var(--f-yellow); }
+.fk { fill: var(--f-black); } .fw { fill: var(--f-white); }
+.sr-line { stroke: var(--f-red); fill: none; } .sw-line { stroke: var(--f-white); fill: none; }
+.fe { fill: none; stroke: var(--f-edge); stroke-width: 1; vector-effect: non-scaling-stroke; }
+.flags { display: flex; align-items: flex-start; gap: 4px; }
+.flags .fl { flex: 0 1 var(--fw, 32px); min-width: 0; }
+.flags .gap { flex: 0 0 10px; }
+
+/* ---------- botões comuns ---------- */
+.btn-primary, .btn {
+  display: inline-flex; align-items: center; justify-content: center; gap: .45rem;
+  border-radius: 8px; padding: .6rem 1.05rem; font-weight: 700; cursor: pointer; text-decoration: none;
+  border: 1px solid var(--navy);
+}
+.btn-primary { background: var(--navy); color: var(--navy-ink); }
+.btn-primary:hover { filter: brightness(1.1); }
+.btn { background: var(--surface); color: var(--navy); }
+.btn:hover { background: var(--navy-soft); }
+.link-btn {
+  border: 0; background: none; padding: 0; cursor: pointer; color: var(--navy);
+  text-decoration: underline; text-underline-offset: 2px; font-size: .9rem;
+}
+
+/* ---------- topo: carta náutica, vigia e bandeiras ---------- */
+.hero {
+  position: relative;
+  overflow: hidden;
+  margin-top: calc(-1 * env(safe-area-inset-top, 0px));
+  padding-top: env(safe-area-inset-top, 0px);
+  color: var(--sea-ink);
+  background-color: var(--sea);
+  background-image:
+    linear-gradient(var(--sea-grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sea-grid-2) 1px, transparent 1px),
+    linear-gradient(var(--sea-grid) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sea-grid) 1px, transparent 1px),
+    radial-gradient(120% 130% at 82% 0%, var(--sea-2), transparent 68%);
+  background-size: 160px 160px, 160px 160px, 40px 40px, 40px 40px, 100% 100%;
+  background-position: center top;
+  border-bottom: 3px solid var(--brass-hi);
+}
+.hero-in { position: relative; display: grid; gap: 1.1rem; padding-block: 1.6rem 4.6rem; }
+.hero .eyebrow {
+  margin: 0; font-family: var(--mono); font-size: .75rem; font-weight: 600;
+  letter-spacing: .16em; text-transform: uppercase; color: var(--brass-hi);
+}
+.hero-grid { display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: 2.5rem; align-items: center; }
+.hero-copy { display: grid; gap: .9rem; min-width: 0; }
+h1 {
+  margin: 0; font-family: var(--display); font-weight: 700; text-transform: uppercase;
+  font-size: clamp(3.1rem, 9.5vw, 5.75rem); line-height: .88; letter-spacing: .005em; color: var(--sea-ink);
+  text-wrap: balance;
+}
+h1 span { color: var(--brass-hi); }
+.lede { margin: 0; color: var(--sea-soft); font-size: 1.12rem; max-width: 34rem; }
+.tally {
+  margin: 0; font-family: var(--mono); font-size: .8rem; color: var(--sea-soft);
+  font-variant-numeric: tabular-nums;
+}
+.hero-actions { display: flex; flex-wrap: wrap; gap: .55rem; }
+.hbtn {
+  display: inline-flex; align-items: center; gap: .45rem; cursor: pointer; text-decoration: none;
+  font-size: .92rem; font-weight: 700; padding: .5rem .9rem; border-radius: 8px;
+  border: 1px solid color-mix(in srgb, var(--sea-ink) 32%, transparent);
+  background: color-mix(in srgb, var(--sea-ink) 6%, transparent); color: var(--sea-ink);
+}
+.hbtn:hover { background: color-mix(in srgb, var(--sea-ink) 15%, transparent); }
+.hbtn.brass { background: var(--brass-hi); border-color: var(--brass-hi); color: var(--sea); }
+.hbtn.brass:hover { filter: brightness(1.08); }
+.hero :focus-visible { outline-color: var(--brass-hi); }
+
+/* progresso como derrota na carta: o navio avança conforme os capítulos marcados */
+.voyage { display: grid; gap: .35rem; max-width: 32rem; margin-top: .35rem; }
+.voyage-row { display: flex; justify-content: space-between; align-items: baseline; gap: 1rem; font-size: .92rem; }
+.voyage-row span { font-family: var(--mono); font-size: .78rem; color: var(--sea-soft); font-variant-numeric: tabular-nums; text-align: right; }
+.track { --p: 0; position: relative; height: 26px; }
+.track::before {
+  content: ""; position: absolute; left: 4px; right: 4px; top: 17px;
+  border-top: 2px dashed color-mix(in srgb, var(--sea-soft) 55%, transparent);
+}
+.track::after {
+  content: ""; position: absolute; right: 0; top: 13px; width: 10px; height: 10px; border-radius: 50%;
+  border: 2px solid var(--brass-hi); background: var(--sea);
+}
+.wake {
+  position: absolute; left: 4px; top: 17px; height: 2px;
+  width: calc((100% - 30px) * var(--p)); background: var(--brass-hi);
+  transition: width .5s ease;
+}
+.ship {
+  position: absolute; top: 0; left: calc((100% - 34px) * var(--p)); width: 34px; height: 20px;
+  color: var(--sea-ink); transition: left .5s ease;
+}
+.voyage-hint { margin: 0; font-size: .85rem; color: var(--sea-soft); }
+
+.porthole { position: relative; margin: 0 4.75rem 0 0; width: clamp(12rem, 24vw, 16rem); aspect-ratio: 1; max-width: 100%; }
+.glass {
+  position: absolute; inset: 7%; border-radius: 50%; overflow: hidden;
+  background: radial-gradient(circle at 35% 30%, var(--sea-2), var(--sea) 72%);
+  box-shadow: inset 0 6px 22px rgba(0, 0, 0, .5);
+}
+.glass img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.glass::after {
+  content: ""; position: absolute; inset: 0; border-radius: 50%; pointer-events: none;
+  background: radial-gradient(60% 45% at 30% 22%, rgba(255, 255, 255, .22), transparent 70%);
+}
+.rose { position: absolute; inset: 6%; width: 88%; height: 88%; }
+.rose .rl { fill: none; stroke: var(--brass-hi); stroke-width: 1; opacity: .7; }
+.rose .rl.thin { stroke-width: .6; opacity: .45; }
+.rose .rs-a { fill: var(--brass-hi); }
+.rose .rs-b { fill: var(--sea-soft); opacity: .55; }
+.rose .rs-hub { fill: var(--sea); stroke: var(--brass-hi); stroke-width: 1.2; }
+.rim { position: absolute; inset: 0; width: 100%; height: 100%; filter: drop-shadow(0 14px 22px rgba(0, 0, 0, .45)); }
+.rim .b1 { stop-color: var(--brass-1); } .rim .b2 { stop-color: var(--brass-2); } .rim .b3 { stop-color: var(--brass-3); }
+.rim .rim-in { fill: none; stroke: var(--brass-1); stroke-width: .8; }
+.rim .bolt { fill: var(--brass-1); stroke: var(--brass-2); stroke-width: .35; }
+
+/* sigla içada: as bandeiras presas pela adriça, do lado do mastro */
+.hoist {
+  position: absolute; top: 0; right: max(16px, env(safe-area-inset-right, 0px));
+  width: 54px; padding-top: 1.25rem; display: grid; gap: 7px;
+}
+.hoist::before {
+  content: ""; position: absolute; left: 0; top: 0; bottom: -14px; width: 2px;
+  background: color-mix(in srgb, var(--sea-soft) 70%, transparent);
+}
+.hoist .fl { transform-origin: 0 50%; animation: sway 7s ease-in-out infinite; }
+.hoist .fl:nth-child(2) { animation-delay: -2.3s; }
+.hoist .fl:nth-child(3) { animation-delay: -4.6s; }
+.hoist .fe { stroke: var(--f-edge-sea); }
+@keyframes sway { 0%, 100% { transform: skewY(0deg) scaleX(1); } 50% { transform: skewY(-3deg) scaleX(.97); } }
+
+/* ---------- miolo ---------- */
+main.wrap { display: grid; gap: 2.5rem; padding-block: 0 4rem; }
+
+.tools { position: relative; z-index: 1; margin-top: -2.4rem; }
+.search {
+  display: flex; align-items: center; gap: .7rem;
+  background: var(--surface); border: 1px solid var(--line); border-radius: 12px;
+  padding: 0 1.05rem; box-shadow: 0 14px 34px -16px var(--shadow);
+}
+.search:focus-within { border-color: var(--navy); }
+.search svg { flex: none; color: var(--ink-soft); }
+.search input { flex: 1; min-width: 0; border: 0; background: transparent; padding: .95rem 0; outline: none; font-size: 1.02rem; }
+.search input::placeholder { color: var(--ink-soft); }
+
+/* boas-vindas */
+.welcome { background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden; }
+.welcome[hidden] { display: none; }
+.welcome-head {
+  display: flex; align-items: center; gap: .85rem; padding: .9rem 1.25rem;
+  background: var(--navy-soft); border-bottom: 1px solid var(--line);
+}
+.welcome-head .flags { --fw: 26px; }
+.welcome h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.55rem; line-height: 1.1; text-transform: uppercase; color: var(--navy); }
+.welcome-body { padding: 1.1rem 1.25rem 1.25rem; display: grid; gap: 1rem; }
+.steps {
+  margin: 0; padding: 0; list-style: none; counter-reset: passo;
+  display: grid; grid-template-columns: repeat(auto-fit, minmax(14rem, 1fr)); gap: .9rem 1.5rem;
+}
+.steps li { counter-increment: passo; display: grid; grid-template-columns: 1.9rem 1fr; gap: .65rem; align-items: start; }
+.steps li::before {
+  content: counter(passo); display: grid; place-items: center; width: 1.9rem; height: 1.9rem; border-radius: 50%;
+  background: var(--navy); color: var(--navy-ink); font-family: var(--mono); font-size: .8rem; font-weight: 600;
+}
+.notice {
+  margin: 0; padding: .7rem .9rem; border-radius: 8px; font-size: .94rem;
+  background: var(--warn-soft); border: 1px solid var(--warn-line);
+}
+.welcome-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+
+/* rótulos de seção */
+.kicker {
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.65rem; line-height: 1.05;
+  text-transform: uppercase; letter-spacing: .01em; color: var(--ink);
+}
+.label {
+  margin: 0; font-family: var(--mono); font-size: .72rem; font-weight: 600;
+  letter-spacing: .14em; text-transform: uppercase; color: var(--ink-soft);
+}
+
+/* abertos por último */
+.recent { display: grid; gap: .6rem; }
+.recent[hidden] { display: none; }
+.recent-list { display: flex; flex-wrap: wrap; gap: .5rem; }
+.recent-list button {
+  display: inline-flex; align-items: center; gap: .55rem; cursor: pointer; max-width: 100%;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 999px;
+  padding: .4rem .9rem .4rem .45rem; text-align: left;
+}
+.recent-list button:hover { border-color: var(--navy); }
+.recent-list .flags { --fw: 18px; gap: 2px; flex: none; }
+.recent-list .flags .gap { flex-basis: 4px; }
+.recent-list .t { font-weight: 600; min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }
+
+/* quadro de matérias */
+.board { display: grid; gap: 1rem; }
+.board-head { display: flex; flex-wrap: wrap; align-items: baseline; justify-content: space-between; gap: .35rem 1.25rem; }
+.board-note { margin: 0; font-size: .88rem; color: var(--ink-soft); }
+.tiles { display: grid; grid-template-columns: repeat(4, minmax(0, 1fr)); gap: 1rem; }
+.tile {
+  display: flex; flex-direction: column; min-width: 0; padding: 0; text-align: left; cursor: pointer; color: inherit;
+  border: 1px solid var(--line); background: var(--surface); border-radius: 14px; overflow: hidden;
+  transition: transform .18s ease, box-shadow .18s ease, border-color .18s ease;
+}
+.tile:hover { transform: translateY(-3px); border-color: var(--navy); box-shadow: 0 16px 30px -18px var(--shadow); }
+.tile:disabled { opacity: .38; cursor: default; transform: none; box-shadow: none; border-color: var(--line); }
+.tile-art {
+  position: relative; display: grid; place-items: center; aspect-ratio: 4 / 3; max-width: 100%; overflow: hidden;
+  background-color: var(--sea);
+  background-image:
+    linear-gradient(var(--sea-grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sea-grid-2) 1px, transparent 1px),
+    radial-gradient(90% 90% at 70% 10%, var(--sea-2), transparent 70%);
+  background-size: 24px 24px, 24px 24px, 100% 100%;
+}
+.tile-art img { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; }
+.tile-art .tile-flags { width: 80%; justify-content: center; flex-wrap: wrap; row-gap: 6px; }
+.tile-art .tile-flags .fl { flex: 0 1 calc((100% - (var(--n, 3) - 1) * 4px) / var(--n, 3)); max-width: 46px; }
+.tile-art .tile-flags .gap { flex-basis: 100%; height: 0; }
+.tile-art .fe { stroke: var(--f-edge-sea); }
+.tile-art.has-img .tile-flags {
+  --fw: 19px; position: absolute; left: 8px; top: 8px; justify-content: flex-start;
+  width: calc(var(--n, 3) * (var(--fw) + 3px) + 9px); max-width: calc(100% - 16px);
+  gap: 3px; row-gap: 3px; padding: 5px 6px; border-radius: 7px;
+  background: color-mix(in srgb, var(--sea) 84%, transparent);
+}
+.tile-art.has-img .tile-flags .fl { flex: 0 0 var(--fw); }
+.tile-body { flex: 1; display: flex; flex-direction: column; gap: .2rem; padding: .8rem .9rem .9rem; }
+.tile-sigla { font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .12em; color: var(--brass); }
+.tile-name {
+  font-family: var(--display); font-weight: 700; font-size: 1.2rem; line-height: 1.05;
+  text-transform: uppercase; letter-spacing: .01em; text-wrap: balance;
+}
+.tile-meta { font-size: .82rem; color: var(--ink-soft); }
+.tile-prog { margin-top: auto; padding-top: .6rem; display: flex; align-items: center; gap: .55rem; }
+.tile-prog .meter { flex: 1; }
+.tile-prog .n { font-family: var(--mono); font-size: .72rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; white-space: nowrap; }
+.meter { height: 6px; border-radius: 3px; background: var(--line); overflow: hidden; }
+.meter > span { display: block; height: 100%; width: 0; background: var(--ok); border-radius: 3px; transition: width .3s ease; }
+
+/* seções das matérias */
+.materias { display: grid; gap: 3.25rem; }
+.materia { display: grid; gap: 1.1rem; scroll-margin-top: 1rem; }
+.materia[hidden] { display: none; }
+.materia-head {
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .6rem 1.1rem; align-items: center;
+  padding-bottom: .9rem; border-bottom: 2px solid var(--ink);
+}
+.materia-head.has-thumb { grid-template-columns: auto minmax(0, 1fr) auto; }
+.mh-thumb {
+  width: 6.75rem; aspect-ratio: 4 / 3; max-width: 100%; border-radius: 10px; overflow: hidden;
+  background: var(--sea); box-shadow: 0 8px 18px -12px var(--shadow);
+}
+.mh-thumb img { display: block; width: 100%; height: 100%; object-fit: cover; }
+.mh-flags { --fw: 21px; gap: 2px; }
+.mh-flags .gap { flex-basis: 6px; }
+.mh-text { min-width: 0; }
+.mh-text h2 {
+  margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.85rem; line-height: 1.05;
+  text-transform: uppercase; letter-spacing: .01em; text-wrap: balance;
+}
+.mh-text h2:focus { outline: none; }
+.mh-sigla {
+  margin: 0 0 .3rem; display: flex; flex-wrap: wrap; align-items: center; gap: .3rem .55rem;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .14em; color: var(--brass);
+}
+.materia .meta { margin: .2rem 0 0; color: var(--ink-soft); font-size: .94rem; }
+.ring { position: relative; width: 3.4rem; height: 3.4rem; flex: none; }
+.ring svg { width: 100%; height: 100%; transform: rotate(-90deg); }
+.ring .ring-bg { fill: none; stroke: var(--line); stroke-width: 4; }
+.ring .ring-fg { fill: none; stroke: var(--ok); stroke-width: 4; stroke-linecap: round; transition: stroke-dasharray .4s ease; }
+.ring-n {
+  position: absolute; inset: 0; display: grid; place-items: center;
+  font-family: var(--mono); font-size: .7rem; font-weight: 600; font-variant-numeric: tabular-nums; color: var(--ink);
+}
+.group { display: grid; gap: .65rem; }
+.group[hidden] { display: none; }
+.group-title {
+  margin: .35rem 0 0; display: flex; align-items: center; gap: .75rem;
+  font-family: var(--mono); font-size: .72rem; font-weight: 600; letter-spacing: .14em; text-transform: uppercase; color: var(--brass);
+}
+.group-title::after { content: ""; flex: 1; border-top: 1px solid var(--line); }
+.apps { list-style: none; margin: 0; padding: 0; display: grid; gap: .8rem; }
+.app {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; overflow: hidden;
+  transition: border-color .15s ease, box-shadow .15s ease;
+}
+.app[hidden] { display: none; }
+.app:has(.app-open:hover) { border-color: var(--navy); box-shadow: 0 14px 28px -20px var(--shadow); }
+.app-open {
+  width: 100%; cursor: pointer; text-align: left; border: 0; background: transparent;
+  display: grid; grid-template-columns: minmax(0, 1fr) auto; gap: .35rem 1.25rem; align-items: center;
+  padding: 1.05rem 1.15rem .95rem;
+}
+.app-head { display: flex; flex-wrap: wrap; align-items: center; gap: .35rem .7rem; min-width: 0; }
+.tipo {
+  font-family: var(--mono); font-size: .66rem; font-weight: 600; letter-spacing: .1em; text-transform: uppercase;
+  padding: .18rem .5rem; border-radius: 999px; background: var(--t-rev-bg); color: var(--t-rev-ink); white-space: nowrap;
+}
+.tipo.t-gui { background: var(--t-gui-bg); color: var(--t-gui-ink); }
+.tipo.t-tre { background: var(--t-tre-bg); color: var(--t-tre-ink); }
+.tipo.t-sim { background: var(--t-sim-bg); color: var(--t-sim-ink); }
+.tipo.t-ano { background: var(--t-ano-bg); color: var(--t-ano-ink); }
+.app-title { font-weight: 700; font-size: 1.12rem; line-height: 1.3; min-width: 0; }
+.app-desc { grid-column: 1; color: var(--ink-soft); font-size: .95rem; }
+.go {
+  grid-column: 2; grid-row: 1 / span 2; display: inline-flex; align-items: center; gap: .3rem;
+  font-weight: 700; font-size: .9rem; color: var(--navy); white-space: nowrap;
+  border: 1px solid var(--line); border-radius: 999px; padding: .4rem .65rem .4rem .9rem;
+  transition: background .15s ease, border-color .15s ease;
+}
+.app-open:hover .go { background: var(--navy); border-color: var(--navy); color: var(--navy-ink); }
+.app-foot {
+  display: grid; gap: .5rem; padding: .75rem 1.15rem .9rem;
+  border-top: 1px dashed var(--line); background: var(--surface-2);
+}
+.app-foot .label { font-size: .66rem; }
+.caps { display: flex; flex-wrap: wrap; gap: .4rem; }
+.cap {
+  display: inline-flex; align-items: center; gap: .35rem; cursor: pointer; text-align: left;
+  font-size: .8rem; line-height: 1.3; padding: .25rem .6rem .25rem .4rem; border-radius: 7px;
+  border: 1px solid var(--line); background: var(--surface); color: var(--ink);
+}
+.cap:hover { border-color: var(--ok); }
+.cap svg { flex: none; }
+.cap .box { stroke: var(--ink-soft); }
+.cap .tick { stroke: transparent; }
+.cap[aria-pressed="true"] { border-color: var(--ok); background: var(--ok-soft); }
+.cap[aria-pressed="true"] .box { stroke: var(--ok); fill: var(--ok); }
+.cap[aria-pressed="true"] .tick { stroke: var(--surface); }
+.seen { font-size: .8rem; color: var(--ink-soft); font-variant-numeric: tabular-nums; }
+.empty { margin: 0; padding: 1.25rem; border: 1px dashed var(--line); border-radius: 12px; color: var(--ink-soft); }
+.empty[hidden] { display: none; }
+
+/* ---------- rodapé: café, erros, aviso ---------- */
+.foot { display: grid; gap: 1.1rem; border-top: 2px solid var(--ink); padding-top: 1.6rem; }
+.foot-cards { display: grid; grid-template-columns: repeat(auto-fit, minmax(16rem, 1fr)); gap: 1rem; }
+.fcard {
+  background: var(--surface); border: 1px solid var(--line); border-radius: 14px; padding: 1.15rem 1.2rem;
+  display: grid; gap: .55rem; align-content: start;
+}
+.fcard h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.4rem; line-height: 1.1; text-transform: uppercase; }
+.fcard p { margin: 0; color: var(--ink-soft); font-size: .94rem; }
+.fcard .btn-primary, .fcard .btn { justify-self: start; margin-top: .3rem; }
+.fcard.cafe {
+  color: var(--sea-ink); border-color: var(--sea); background-color: var(--sea);
+  background-image:
+    linear-gradient(var(--sea-grid-2) 1px, transparent 1px),
+    linear-gradient(90deg, var(--sea-grid-2) 1px, transparent 1px);
+  background-size: 28px 28px;
+}
+.fcard.cafe p { color: var(--sea-soft); }
+.fcard.cafe .btn-primary { background: var(--brass-hi); border-color: var(--brass-hi); color: var(--sea); }
+.fcard.cafe :focus-visible { outline-color: var(--brass-hi); }
+.small { font-size: .82rem !important; }
+.fine { margin: 0; color: var(--ink-soft); font-size: .86rem; }
+.reset-row { display: flex; flex-wrap: wrap; gap: .5rem; align-items: center; font-size: .9rem; color: var(--ink-soft); }
+.reset-row[hidden], .reset-confirm[hidden] { display: none; }
+.reset-confirm { display: inline-flex; flex-wrap: wrap; gap: .5rem; align-items: center; }
+.danger-sm {
+  cursor: pointer; border-radius: 6px; padding: .25rem .7rem; font-weight: 700; font-size: .85rem;
+  border: 1px solid var(--danger-bg); background: var(--danger-bg); color: var(--f-white);
+}
+
+@media (max-width: 56rem) {
+  .tiles { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: .75rem; }
+}
+@media (max-width: 44rem) {
+  .hero-grid { grid-template-columns: minmax(0, 1fr); }
+  .porthole { display: none; }
+  .hoist { width: 32px; gap: 5px; padding-top: 1rem; }
+  .hero .eyebrow, h1 { padding-right: 2.9rem; }
+  .hero-in { padding-block: 1.25rem 4.4rem; }
+  .lede { font-size: 1.02rem; }
+}
+@media (max-width: 34rem) {
+  .tile-body { padding: .65rem .7rem .75rem; }
+  .tile-name { font-size: 1.05rem; }
+  .tile-art .tile-flags { width: 86%; }
+  .mh-thumb { width: 4.6rem; border-radius: 8px; }
+  .mh-text h2 { font-size: 1.45rem; }
+  .materia .meta { font-size: .88rem; }
+  .ring { width: 3rem; height: 3rem; }
+  .app-open { grid-template-columns: minmax(0, 1fr); }
+  .go { grid-column: 1; grid-row: auto; justify-self: start; margin-top: .35rem; }
+}
+
+/* ---------- leitor (app aberto) ---------- */
+.reader {
+  position: fixed; inset: 0; z-index: 20;
+  display: flex; flex-direction: column; background: var(--bg);
+}
+.reader[hidden] { display: none !important; }
+.bar {
+  flex: none; display: flex; align-items: center; gap: .6rem;
+  padding-top: calc(env(safe-area-inset-top, 0px) + .5rem);
+  padding-bottom: .5rem;
+  padding-left: max(12px, env(safe-area-inset-left, 0px));
+  padding-right: max(12px, env(safe-area-inset-right, 0px));
+  background: var(--sea); color: var(--sea-ink);
+  border-bottom: 2px solid var(--brass-hi);
+}
+.bar-btn {
+  flex: none; display: inline-flex; align-items: center; gap: .35rem; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--sea-ink) 35%, transparent); background: transparent; color: var(--sea-ink);
+  border-radius: 6px; padding: .35rem .65rem; font-weight: 600; font-size: .9rem;
+}
+.bar-btn:hover { background: color-mix(in srgb, var(--sea-ink) 12%, transparent); }
+.bar :focus-visible { outline-color: var(--brass-hi); }
+.where { flex: 1; min-width: 0; display: flex; align-items: center; gap: .6rem; }
+.where .flags { --fw: 20px; gap: 2px; flex: none; }
+.where .flags .gap { flex-basis: 5px; }
+.where .fe { stroke: var(--f-edge-sea); }
+.where .t {
+  min-width: 0; overflow: hidden; text-overflow: ellipsis; white-space: nowrap;
+  font-family: var(--display); font-weight: 700; font-size: 1.15rem; letter-spacing: .02em; text-transform: uppercase;
+}
+.switch {
+  flex: none; max-width: 11rem; cursor: pointer;
+  border: 1px solid color-mix(in srgb, var(--sea-ink) 35%, transparent); border-radius: 6px;
+  background: transparent; color: var(--sea-ink); padding: .3rem .4rem; font-size: .85rem;
+}
+.switch option, .switch optgroup { color: var(--ink); background: var(--surface); }
+.stage { position: relative; flex: 1; min-height: 0; }
+.stage iframe {
+  position: absolute; inset: 0; width: 100%; height: 100%; border: 0; background: var(--bg);
+  padding-bottom: env(safe-area-inset-bottom, 0px);
+}
+.stage iframe[hidden] { display: none; }
+.status {
+  position: absolute; inset: 0; display: grid; place-content: center; gap: .75rem; text-align: center;
+  padding: 1.5rem; color: var(--ink-soft); background: var(--bg);
+}
+.status[hidden] { display: none; }
+.status .ttl { font-family: var(--display); font-weight: 700; font-size: 1.4rem; text-transform: uppercase; color: var(--ink); }
+.status button { justify-self: center; }
+@media (max-width: 34rem) {
+  .bar-btn .lbl { display: none; }
+  .switch { max-width: 6.5rem; }
+  .where .flags { display: none; }
+}
+
+/* ---------- avisar erro ---------- */
+dialog.report {
+  width: min(34rem, calc(100vw - 32px)); max-height: calc(100vh - 32px); overflow: auto;
+  border: 1px solid var(--line); border-radius: 14px; padding: 0;
+  background: var(--surface); color: var(--ink);
+}
+dialog.report::backdrop { background: rgba(4, 12, 22, .6); }
+.r-body { padding: 1.25rem; display: grid; gap: .85rem; }
+.r-body h2 { margin: 0; font-family: var(--display); font-weight: 700; font-size: 1.6rem; text-transform: uppercase; color: var(--navy); }
+.r-body p { margin: 0; color: var(--ink-soft); font-size: .93rem; }
+.field { display: grid; gap: .3rem; }
+.field label { font-weight: 600; font-size: .9rem; }
+.field input, .field select, .field textarea {
+  width: 100%; border: 1px solid var(--line); border-radius: 8px; background: var(--bg); padding: .55rem .65rem;
+}
+.field textarea { resize: vertical; min-height: 6rem; }
+.field input:focus, .field select:focus, .field textarea:focus { border-color: var(--navy); outline: none; }
+.r-actions { display: flex; flex-wrap: wrap; gap: .6rem; align-items: center; }
+.r-msg { font-size: .9rem; font-weight: 600; }
+.r-msg.ok { color: var(--ok); }
+.r-msg.err { color: var(--danger); }
+.r-dest { padding: .6rem .75rem; border-radius: 8px; background: var(--navy-soft); font-size: .9rem; }
+.r-preview { width: 100%; min-height: 7rem; font-family: var(--mono); font-size: .8rem; border: 1px solid var(--line); border-radius: 8px; padding: .5rem; background: var(--bg); }
+.r-preview[hidden] { display: none; }
+
+@media (prefers-reduced-motion: reduce) {
+  .hoist .fl { animation: none; }
+  .tile, .app, .go, .meter > span, .wake, .ship, .ring .ring-fg { transition: none; }
+  .tile:hover { transform: none; }
+}
+</style>
+
+<header class="hero">
+  <div class="wrap hero-in">
+    <p class="eyebrow">CIAW · CFO/SMV · 2026</p>
+    <div class="hero-grid">
+      <div class="hero-copy">
+        <h1>Estudos <span>SMV</span></h1>
+        <p class="lede">O material de estudo do CFO/SMV num só lugar, separado por matéria e capítulo.</p>
+        <p class="tally" id="tally">8 matérias · 14 apps</p>
+        <div class="hero-actions">
+          <button class="hbtn" id="help-open" type="button" hidden>
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="12" cy="12" r="9"/><path d="M9.5 9.5a2.5 2.5 0 1 1 3.5 2.3c-.6.3-1 .9-1 1.6v.6M12 17.5v.01"/></svg>
+            Como usar
+          </button>
+          <a class="hbtn brass" id="cafe-top" href="#" target="_blank" rel="noopener">
+            <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 .8 1.3.8 2.3M12 3.5c0 1 .8 1.3.8 2.3"/></svg>
+            Pagar um café
+          </a>
+        </div>
+        <div class="voyage" aria-live="polite">
+          <div class="voyage-row"><b>Seu progresso</b><span id="mine-count">0 de 0 capítulos e temas</span></div>
+          <div class="track" id="track" role="presentation">
+            <span class="wake"></span>
+            <svg class="ship" viewBox="0 0 34 20" aria-hidden="true"><path fill="currentColor" d="M1 13h32l-4.5 6H5.5z"/><path fill="currentColor" d="M9 13V9h13v4zM12.5 9V6h6v3z"/><path d="M15.5 6V1.5M15.5 3h3" stroke="currentColor" stroke-width="1.4" fill="none"/></svg>
+          </div>
+          <p class="voyage-hint" id="voyage-hint"></p>
+        </div>
+      </div>
+      <figure class="porthole" aria-hidden="true">
+        <div class="glass" id="glass"></div>
+        <svg class="rim" viewBox="0 0 100 100">
+          <defs>
+            <linearGradient id="latao" x1="0" y1="0" x2="1" y2="1">
+              <stop offset="0" class="b2"/><stop offset=".42" class="b3"/><stop offset=".58" class="b1"/><stop offset="1" class="b2"/>
+            </linearGradient>
+          </defs>
+          <circle cx="50" cy="50" r="46.5" fill="none" stroke="url(#latao)" stroke-width="7"/>
+          <circle class="rim-in" cx="50" cy="50" r="43"/>
+          <circle class="bolt" cx="67.80" cy="7.04" r="1.5"/><circle class="bolt" cx="92.96" cy="32.20" r="1.5"/>
+          <circle class="bolt" cx="92.96" cy="67.80" r="1.5"/><circle class="bolt" cx="67.80" cy="92.96" r="1.5"/>
+          <circle class="bolt" cx="32.20" cy="92.96" r="1.5"/><circle class="bolt" cx="7.04" cy="67.80" r="1.5"/>
+          <circle class="bolt" cx="7.04" cy="32.20" r="1.5"/><circle class="bolt" cx="32.20" cy="7.04" r="1.5"/>
+        </svg>
+      </figure>
+    </div>
+    <div class="hoist" id="hoist" aria-hidden="true"></div>
+  </div>
+</header>
+
+<main class="wrap" id="hub">
+  <div class="tools">
+    <label class="search" for="q">
+      <svg width="20" height="20" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><circle cx="11" cy="11" r="7"/><path d="m20 20-3.5-3.5"/></svg>
+      <input id="q" type="search" placeholder="Buscar matéria, capítulo ou assunto (ex.: RUMB, SISCOM, Cap. 4)" autocomplete="off">
+    </label>
+  </div>
+
+  <section class="welcome" id="welcome" aria-labelledby="welcome-h">
+    <div class="welcome-head">
+      <span class="flags" id="welcome-flags" aria-hidden="true"></span>
+      <h2 id="welcome-h">Boas-vindas! Como usar</h2>
+    </div>
+    <div class="welcome-body">
+      <ol class="steps">
+        <li><span><b>Escolha a matéria</b> no quadro abaixo ou pela busca e toque no app para abrir.</span></li>
+        <li><span>Dentro do app, o botão <b>Matérias</b>, no topo, traz você de volta. O seletor ao lado troca de app.</span></li>
+        <li><span><b>Marque o que já estudou</b> tocando nos capítulos de cada app. Seu progresso fica salvo neste aparelho, sem cadastro.</span></li>
+        <li><span>Achou um erro? Toque em <b>Avisar erro</b>, no topo do app ou no fim desta página.</span></li>
+      </ol>
+      <p class="notice"><b>Material não oficial.</b> Foi feito por alunos a partir das aulas e das Folhas de Informação (FI) e pode ter erros. Na dúvida, vale o que está na FI.</p>
+      <div class="welcome-actions">
+        <button class="btn-primary" id="welcome-ok" type="button">Começar a estudar</button>
+      </div>
+    </div>
+  </section>
+
+  <section class="recent" id="recent" hidden>
+    <h2 class="label">Abertos por último</h2>
+    <div class="recent-list" id="recent-list"></div>
+  </section>
+
+  <section class="board" aria-labelledby="board-h">
+    <div class="board-head">
+      <h2 class="kicker" id="board-h">Matérias</h2>
+      <p class="board-note">Cada sigla está escrita em bandeiras do Código Internacional de Sinais.</p>
+    </div>
+    <div class="tiles" id="tiles"></div>
+  </section>
+
+  <div class="materias" id="materias"></div>
+  <p class="empty" id="empty" hidden></p>
+
+  <footer class="foot">
+    <div class="foot-cards">
+      <section class="fcard cafe" aria-labelledby="cafe-h">
+        <h2 id="cafe-h">Este material te ajudou?</h2>
+        <p>Ele é gratuito e continua aberto para todos. Se quiser retribuir, pague um café para quem montou, no valor que quiser.</p>
+        <a class="btn-primary" id="cafe-btn" href="#" target="_blank" rel="noopener">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M4 9h12v5a5 5 0 0 1-5 5H9a5 5 0 0 1-5-5V9z"/><path d="M16 10h1.5a2.5 2.5 0 0 1 0 5H16"/><path d="M8 3.5c0 1 .8 1.3.8 2.3M12 3.5c0 1 .8 1.3.8 2.3"/></svg>
+          Pagar um café
+        </a>
+        <p class="small">Abre a página de cobrança do Nubank em outra aba.</p>
+      </section>
+      <section class="fcard" aria-labelledby="erro-h">
+        <h2 id="erro-h">Achou um erro?</h2>
+        <p>Conte onde está e qual seria o certo. A correção ajuda quem vem depois.</p>
+        <p class="small" id="erro-dest"></p>
+        <button class="btn" id="report-hub" type="button">
+          <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+          Avisar erro
+        </button>
+      </section>
+    </div>
+    <p class="fine"><b>Material não oficial.</b> Feito por alunos a partir das aulas e das Folhas de Informação (FI). Pode ter erros: na dúvida, vale o que está na FI.</p>
+    <p class="fine">Quer ajudar a manter o material? O site, os apps e os PDFs dos resumos ficam no <a href="https://github.com/gbsantana/estudos-smv" target="_blank" rel="noopener" style="color:inherit;text-decoration:underline;text-underline-offset:3px">GitHub</a>, onde qualquer aluno pode sugerir correções.</p>
+    <div class="reset-row" id="reset-row">
+      <button class="link-btn" id="reset" type="button">Zerar meu progresso</button>
+      <span class="reset-confirm" id="reset-confirm" hidden>
+        Apagar as marcações e o histórico deste aparelho?
+        <button class="danger-sm" id="reset-yes" type="button">Zerar</button>
+        <button class="link-btn" id="reset-no" type="button">Cancelar</button>
+      </span>
+    </div>
+  </footer>
+</main>
+
+<div class="reader" id="reader" hidden>
+  <div class="bar">
+    <button class="bar-btn" id="back" type="button" aria-label="Voltar para as matérias">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2" aria-hidden="true"><path d="M15 18l-6-6 6-6"/></svg>
+      <span class="lbl">Matérias</span>
+    </button>
+    <div class="where"><span class="flags" id="where-f" aria-hidden="true"></span><span class="t" id="where-t"></span></div>
+    <button class="bar-btn" id="report-bar" type="button" aria-label="Avisar erro neste app">
+      <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" aria-hidden="true"><path d="M5 21V4M5 4h11l-2 4 2 4H5"/></svg>
+      <span class="lbl">Avisar erro</span>
+    </button>
+    <select class="switch" id="switch" aria-label="Trocar de app"></select>
+  </div>
+  <div class="stage" id="stage">
+    <div class="status" id="status" hidden>
+      <div class="ttl" id="status-ttl">Abrindo</div>
+      <div id="status-msg"></div>
+      <button class="btn-primary" id="retry" type="button" hidden>Tentar de novo</button>
+    </div>
+  </div>
+</div>
+
+<dialog class="report" id="report" aria-labelledby="report-h">
+  <div class="r-body">
+    <h2 id="report-h">Avisar erro</h2>
+    <p>Diga em que app e em que ponto está o erro e qual seria o certo. Se souber, cite a fonte.</p>
+    <div class="field">
+      <label for="r-app">App</label>
+      <select id="r-app"></select>
+    </div>
+    <div class="field">
+      <label for="r-onde">Onde está o erro</label>
+      <input id="r-onde" type="text" placeholder="Ex.: Simulado, questão 12" autocomplete="off">
+    </div>
+    <div class="field">
+      <label for="r-texto">O que está errado e qual é o certo</label>
+      <textarea id="r-texto" rows="4" placeholder="Ex.: O gabarito marca a letra B, mas a FI diz que é a C."></textarea>
+    </div>
+    <div class="field">
+      <label for="r-fonte">Fonte (opcional)</label>
+      <input id="r-fonte" type="text" placeholder="Ex.: FI-PMN, item 5.2.1" autocomplete="off">
+    </div>
+    <p class="r-dest" id="r-dest"></p>
+    <div class="r-actions">
+      <a class="btn-primary" id="r-send" href="#" target="_blank" rel="noopener" hidden>Enviar</a>
+      <button class="btn" id="r-copy" type="button">Copiar aviso</button>
+      <button class="link-btn" id="r-close" type="button">Fechar</button>
+    </div>
+    <p class="r-msg" id="r-msg" role="status"></p>
+    <textarea class="r-preview" id="r-preview" readonly hidden aria-label="Texto do aviso"></textarea>
+  </div>
+</dialog>
+
+<script>
+(function () {
+  "use strict";
+
+  /* ================= configuração ================= */
+  var CAFE_URL = "https://nubank.com.br/cobrar/1lez8p/6b109c63-c7d3-450c-aac5-4fb3982de1f5";
+  /* Para onde vão os avisos de erro. null: o aluno copia o aviso pronto.
+     { tipo: "whatsapp", numero: "5521999999999" } ou { tipo: "email", endereco: "nome@exemplo.com" } */
+  var CONTATO = { tipo: "email", endereco: "contatogbsantana@gmail.com" };
+  /* Ilustração da vigia, no topo. null: a vigia mostra a rosa dos ventos. */
+  var HERO_IMG = "img/hero.webp";
+
+  /* ================= matérias e apps ================= */
+  /* img (opcional): ilustração do cartão da matéria. Sem ela, o cartão mostra a sigla em bandeiras. */
+  var MATERIAS = [
+    { id: "adn", img: "img/adn.webp", sigla: "ADN", nome: "Administração Naval", meta: "Guia de Estudo do CIAW 2026 · 4 capítulos",
+      grupos: [{ apps: ["adn"] }] },
+    { id: "com", img: "img/com.webp", sigla: "COM", nome: "Comunicações Navais", meta: "Do SISCOM à RECIM · itens 1.1 a 1.7",
+      grupos: [{ apps: ["comunicacoes"] }] },
+    { id: "nodam", img: "img/nodam.webp", sigla: "NODAM", nome: "Documentação Administrativa", meta: "Apostila de noções básicas da MB · LGPD, LAI e SIC",
+      grupos: [{ apps: ["nodam"] }] },
+    { id: "fmn", img: "img/fmn.webp", sigla: "FMN · PMN", nome: "Formação e Procedimento Militar Naval", meta: "FI-PMN (FMN unificado) · Capítulos 1 a 7",
+      grupos: [
+        { titulo: "Prova 1 · Capítulos 1 a 4", apps: ["org-mb", "org-mb-treino", "conduta", "conduta-treino", "simulados-fmn"] },
+        { titulo: "Prova 2 · Capítulos 5 a 7", apps: ["pmn-prova2", "pmn-caderno"] }
+      ] },
+    { id: "htn", img: "img/htn.webp", sigla: "HTN", nome: "História e Tradições Navais", meta: "FI-HTN · 9 capítulos",
+      grupos: [{ apps: ["htn"] }] },
+    { id: "nsi", img: "img/nsi.webp", sigla: "NSI", nome: "Intendência", meta: "Noções de Sistemas de Intendência · UE 01 a UE 10",
+      grupos: [{ apps: ["intendencia"] }] },
+    { id: "opnav", img: "img/opnav.webp", sigla: "OPNAV", nome: "Operações Navais", meta: "Folha de Informações e exercício de verificação",
+      grupos: [{ apps: ["opnav"] }] },
+    { id: "rhl", img: "img/rhl.webp", sigla: "RHL", nome: "Relações Humanas e Liderança", meta: "FI nº 01/2024 · 12 módulos",
+      grupos: [{ apps: ["rhl"] }] }
+  ];
+
+  var APPS = {
+    "adn": { titulo: "Treino de ADN", tipo: "Revisão",
+      desc: "Questões, simulado da prova, prova anterior, flashcards, resumo, números e pegadinhas.",
+      caps: ["Cap. 1 · Organização e Administração da Divisão", "Cap. 2 · Administração de Pessoal", "Cap. 3 · Carreira das Praças", "Cap. 4 · Avaliação da Aptidão para a Carreira"] },
+    "comunicacoes": { titulo: "Revisão de Comunicações Navais", tipo: "Revisão",
+      desc: "O que o instrutor passou para a prova, resumo, cartões e simulado.",
+      caps: ["1.1 SISCOM", "1.2 Requisitos", "1.3 Pessoal", "1.4 Mensagem", "1.5 Bandeiras", "1.6 BONO", "1.7 RECIM"] },
+    "nodam": { titulo: "Revisão da NODAM", tipo: "Revisão",
+      desc: "Resumo, cartões e simulado da apostila, começando pelos pontos onde é fácil errar.",
+      caps: ["Grupos e classificação", "LGPD", "LAI e sigilo", "Cabeçalho", "Datas e números", "Texto e verbos", "Assinatura", "Cópias", "SIC"] },
+    "org-mb": { titulo: "Organização da Marinha do Brasil", tipo: "Guia",
+      desc: "Guia completo dos 150 slides da aula, com autoteste de 22 questões.",
+      caps: ["Cap. 1 · Organização da MB"] },
+    "org-mb-treino": { titulo: "Treino Organização da MB", tipo: "Treino",
+      desc: "54 flashcards de siglas e simulado de 34 questões.",
+      caps: ["Cap. 1 · Organização da MB"] },
+    "conduta": { titulo: "Conduta Militar na MB", tipo: "Guia",
+      desc: "Hierarquia, disciplina, postos e graduações, insígnias, valores e deveres do militar.",
+      caps: ["Cap. 2 · Conduta Militar"] },
+    "conduta-treino": { titulo: "Treino Conduta Militar", tipo: "Treino",
+      desc: "55 flashcards e simulado de 37 questões.",
+      caps: ["Cap. 2 · Conduta Militar"] },
+    "simulados-fmn": { titulo: "Simulados FMN 2026", tipo: "Simulados",
+      desc: "Os 9 simulados dos capítulos 1 a 4 e a prova de estudo de 100 questões, com gabarito conferido na FI.",
+      caps: ["Cap. 1", "Caps. 2 e 3", "Cap. 4", "Prova geral · 100 questões"] },
+    "pmn-prova2": { titulo: "Prova 2 · Procedimento Militar Naval", tipo: "Revisão",
+      desc: "Prova, resumo, flashcards, simulado e discursivas.",
+      caps: ["Cap. 5 · Organização das OM e da Armada", "Cap. 6 · O Oficial de Serviço", "Cap. 7 · Uniformes (RUMB)"] },
+    "pmn-caderno": { titulo: "Caderno de Revisão PMN", tipo: "Anotações",
+      desc: "Anotações do colega conferidas com a FI, objetivas, discursivas e prova-modelo.",
+      caps: ["Cap. 5 · Organização das OM e da Armada", "Cap. 6 · O Oficial de Serviço", "Cap. 7 · Uniformes (RUMB)"] },
+    "htn": { titulo: "Caderno de Bordo HTN", tipo: "Revisão",
+      desc: "Resumo, bizus, 211 flashcards e simulado de 54 questões com gabarito comentado.",
+      caps: ["1 · O navio e suas tradições", "2 · O mar na antiguidade", "3 · Idade Média", "4 · Grandes Navegações", "5 · Brasil colonial", "6 · Independência e Império", "7 · Tecnologia e programas navais", "8 · As guerras mundiais", "9 · Do pós-guerra ao novo século"] },
+    "intendencia": { titulo: "Caderno de Intendência", tipo: "Revisão",
+      desc: "Resumo por unidade, simulado, prova anterior e os bizus do Boi.",
+      caps: ["UE 01 · Serviço de Intendência", "UE 02 · Plano Diretor", "UE 03 · Execução Financeira", "UE 04 · Abastecimento", "UE 05 · Gestoria Patrimonial", "UE 06 · Municiamento", "UE 07 · Pagamento de Pessoal", "UE 08 · OMPS", "UE 09 · Controle Interno", "UE 10 · Licitações e Contratos"] },
+    "opnav": { titulo: "Revisão de Operações Navais", tipo: "Revisão",
+      desc: "Resumo pelas questões da prova, simulado no mesmo formato e treino rápido de classificação.",
+      caps: ["Poder Naval", "Tarefas e formas de emprego", "Esquadra", "Aeronaves e DAE", "FFE", "Partes do navio", "Guarnecimentos", "Tipos de navio", "Navegação", "Ações e operações"] },
+    "rhl": { titulo: "Relações Humanas e Liderança", tipo: "Revisão",
+      desc: "Os 12 módulos da FI, resumo da turma, pegadinhas, autores e frases, 72 estudos de caso, flashcards e simulado.",
+      caps: ["01 · Fundamento", "02 · Origem e desvios", "03 · Sustentação", "04 · Desenvolvimento pessoal", "05 · A prática", "06 · Estilos", "07 · Delegação", "08 · Tipo de incentivo", "09 · Influenciação", "10 · Contexto militar-naval", "11 · Ética e caráter", "12 · Fechamento", "Estudos de caso"] }
+  };
+
+  var MATERIA_DO_APP = {};
+  MATERIAS.forEach(function (m) {
+    m.grupos.forEach(function (g) { g.apps.forEach(function (id) { MATERIA_DO_APP[id] = m; }); });
+  });
+  function appsDaMateria(m) {
+    var out = [];
+    m.grupos.forEach(function (g) { out = out.concat(g.apps); });
+    return out;
+  }
+
+  /* ================= utilidades ================= */
+  function $(id) { return document.getElementById(id); }
+  function el(tag, cls, text) {
+    var n = document.createElement(tag);
+    if (cls) n.className = cls;
+    if (text != null) n.textContent = text;
+    return n;
+  }
+  function norm(s) {
+    return String(s).toLowerCase().normalize("NFD").replace(/[̀-ͯ]/g, "").replace(/\s+/g, " ").trim();
+  }
+  var store = {
+    get: function (k, d) { try { var v = localStorage.getItem(k); return v ? JSON.parse(v) : d; } catch (e) { return d; } },
+    set: function (k, v) { try { localStorage.setItem(k, JSON.stringify(v)); } catch (e) {} },
+    del: function (k) { try { localStorage.removeItem(k); } catch (e) {} }
+  };
+  var RKEY = "estudos-smv:recentes";
+  var PKEY = "estudos-smv:progresso-v1";
+  var WKEY = "estudos-smv:boas-vindas-v1";
+  var SVG_NS = "http://www.w3.org/2000/svg";
+  function reduceMotion() {
+    return !!(window.matchMedia && window.matchMedia("(prefers-reduced-motion: reduce)").matches);
+  }
+
+  /* ================= bandeiras do Código Internacional de Sinais =================
+     Mesmo desenho do app de Comunicações, feito a partir da tabela do slide 134. */
+  function R(x, y, w, h, c) { return '<rect class="f' + c + '" x="' + x + '" y="' + y + '" width="' + w + '" height="' + h + '"/>'; }
+  function PG(p, c) { return '<polygon class="f' + c + '" points="' + p + '"/>'; }
+  function CI(x, y, r, c) { return '<circle class="f' + c + '" cx="' + x + '" cy="' + y + '" r="' + r + '"/>'; }
+  function SALT(c, w) { return '<path class="s' + c + '-line" stroke-width="' + w + '" d="M0,0L60,40M60,0L0,40"/>'; }
+  function SV(cols) { var w = 60 / cols.length, s = ""; cols.forEach(function (c, i) { s += R((i * w).toFixed(2), 0, (w + 0.05).toFixed(2), 40, c); }); return s; }
+  function SH(cols) { var h = 40 / cols.length, s = ""; cols.forEach(function (c, i) { s += R(0, (i * h).toFixed(2), 60, (h + 0.05).toFixed(2), c); }); return s; }
+  function checker() { var s = R(0, 0, 60, 40, "w"); for (var r = 0; r < 4; r++) { for (var c = 0; c < 4; c++) { if ((r + c) % 2 === 0) { s += R(c * 15, r * 10, 15, 10, "b"); } } } return s; }
+  function yankee() { var s = R(0, 0, 60, 40, "y"); for (var x = -40; x <= 60; x += 10) { s += '<line class="sr-line" stroke-width="3.6" x1="' + x + '" y1="40" x2="' + (x + 40) + '" y2="0"/>'; } return s; }
+  var SHAPES = { rect: "0,0 60,0 60,40 0,40", swallow: "0,0 60,0 46,20 60,40 0,40" };
+  var ART = {
+    A: ["swallow", R(0, 0, 30, 40, "w") + PG("30,0 60,0 46,20 60,40 30,40", "b")],
+    B: ["swallow", R(0, 0, 60, 40, "r")],
+    C: ["rect", SH(["b", "w", "r", "w", "b"])],
+    D: ["rect", R(0, 0, 60, 40, "y") + R(0, 8, 60, 24, "b")],
+    E: ["rect", SH(["b", "r"])],
+    F: ["rect", R(0, 0, 60, 40, "w") + PG("0,20 30,0 60,20 30,40", "r")],
+    G: ["rect", SV(["y", "b", "y", "b", "y", "b"])],
+    H: ["rect", SV(["w", "r"])],
+    I: ["rect", R(0, 0, 60, 40, "y") + CI(30, 20, 10, "k")],
+    J: ["rect", SH(["b", "w", "b"])],
+    K: ["rect", SV(["y", "b"])],
+    L: ["rect", R(0, 0, 30, 20, "y") + R(30, 0, 30, 20, "k") + R(0, 20, 30, 20, "k") + R(30, 20, 30, 20, "y")],
+    M: ["rect", R(0, 0, 60, 40, "b") + SALT("w", 7)],
+    N: ["rect", checker()],
+    O: ["rect", PG("0,0 0,40 60,40", "y") + PG("0,0 60,0 60,40", "r")],
+    P: ["rect", R(0, 0, 60, 40, "b") + R(17, 11, 26, 18, "w")],
+    Q: ["rect", R(0, 0, 60, 40, "y")],
+    R: ["rect", R(0, 0, 60, 40, "r") + R(25, 0, 10, 40, "y") + R(0, 15, 60, 10, "y")],
+    S: ["rect", R(0, 0, 60, 40, "w") + R(17, 11, 26, 18, "b")],
+    T: ["rect", SV(["r", "w", "b"])],
+    U: ["rect", R(0, 0, 30, 20, "r") + R(30, 0, 30, 20, "w") + R(0, 20, 30, 20, "w") + R(30, 20, 30, 20, "r")],
+    V: ["rect", R(0, 0, 60, 40, "w") + SALT("r", 6)],
+    W: ["rect", R(0, 0, 60, 40, "b") + R(10, 7, 40, 26, "w") + R(20, 14, 20, 12, "r")],
+    X: ["rect", R(0, 0, 60, 40, "w") + R(25, 0, 10, 40, "b") + R(0, 15, 60, 10, "b")],
+    Y: ["rect", yankee()],
+    Z: ["rect", PG("0,0 60,0 30,20", "y") + PG("0,0 30,20 0,40", "k") + PG("0,40 30,20 60,40", "r") + PG("60,0 60,40 30,20", "b")]
+  };
+  var NOMES = { A: "Alfa", B: "Bravo", C: "Charlie", D: "Delta", E: "Echo", F: "Foxtrot", G: "Golf", H: "Hotel", I: "India",
+    J: "Juliet", K: "Kilo", L: "Lima", M: "Mike", N: "November", O: "Oscar", P: "Papa", Q: "Quebec", R: "Romeo",
+    S: "Sierra", T: "Tango", U: "Uniform", V: "Victor", W: "Whiskey", X: "Xray", Y: "Yankee", Z: "Zulu" };
+  var fid = 0;
+  function flagSVG(code) {
+    var a = ART[code], id = "hf" + (++fid), pts = SHAPES[a[0]];
+    return '<svg class="fl" viewBox="-1 -1 62 42" focusable="false"><title>' + code + " · " + NOMES[code] + '</title>' +
+      '<defs><clipPath id="' + id + '"><polygon points="' + pts + '"/></clipPath></defs>' +
+      '<g clip-path="url(#' + id + ')">' + a[1] + '</g><polygon class="fe" points="' + pts + '"/></svg>';
+  }
+  /* a sigla inteira em bandeiras; o "·" de FMN · PMN vira um respiro */
+  function flagsHTML(sigla) {
+    var out = "";
+    sigla.split("").forEach(function (ch) {
+      if (ART[ch]) out += flagSVG(ch);
+      else if (ch === "·") out += '<i class="gap"></i>';
+    });
+    return out;
+  }
+  function flagsEl(sigla, cls) {
+    var s = el("span", "flags" + (cls ? " " + cls : ""));
+    s.setAttribute("aria-hidden", "true");
+    s.innerHTML = flagsHTML(sigla);
+    return s;
+  }
+
+  /* rosa dos ventos da vigia (quando não há ilustração) */
+  function roseSVG() {
+    function pt(r, deg) { var a = deg * Math.PI / 180; return (r * Math.sin(a)).toFixed(2) + "," + (-r * Math.cos(a)).toFixed(2); }
+    var s = '<svg class="rose" viewBox="-100 -100 200 200" aria-hidden="true">';
+    s += '<circle class="rl" r="94"/><circle class="rl thin" r="86"/><circle class="rl thin" r="38"/>';
+    for (var i = 0; i < 72; i++) {
+      var r1 = i % 6 === 0 ? 78 : (i % 2 ? 90 : 87);
+      s += '<line class="rl thin" x1="' + pt(r1, i * 5).replace(",", '" y1="') + '" x2="' + pt(94, i * 5).replace(",", '" y2="') + '"/>';
+    }
+    [45, 135, 225, 315, 0, 90, 180, 270].forEach(function (d, k) {
+      var tip = k < 4 ? 56 : 82, side = k < 4 ? 9 : 13;
+      s += '<polygon class="rs-a" points="0,0 ' + pt(tip, d) + " " + pt(side, d - 45) + '"/>';
+      s += '<polygon class="rs-b" points="0,0 ' + pt(tip, d) + " " + pt(side, d + 45) + '"/>';
+    });
+    s += '<circle class="rs-hub" r="5"/></svg>';
+    return s;
+  }
+
+  /* ================= progresso do aluno (neste aparelho) ================= */
+  var prog = (function () {
+    var p = store.get(PKEY, null);
+    if (!p || typeof p !== "object") p = {};
+    if (!p.marks || typeof p.marks !== "object") p.marks = {};
+    if (!p.opens || typeof p.opens !== "object") p.opens = {};
+    return p;
+  })();
+  function saveProg() { store.set(PKEY, prog); }
+  function capKey(id, cap) { return id + "|" + cap; }
+  function isMarked(id, cap) { return !!prog.marks[capKey(id, cap)]; }
+  function countApp(id) {
+    var a = APPS[id], n = 0;
+    a.caps.forEach(function (c) { if (isMarked(id, c)) n++; });
+    return { done: n, total: a.caps.length };
+  }
+  function countApps(ids) {
+    var d = 0, t = 0;
+    ids.forEach(function (id) { var c = countApp(id); d += c.done; t += c.total; });
+    return { done: d, total: t };
+  }
+  function pct(c) { return c.total ? Math.round(100 * c.done / c.total) : 0; }
+  function whenText(ts) {
+    var d = new Date(ts), now = new Date();
+    var day = function (x) { return new Date(x.getFullYear(), x.getMonth(), x.getDate()).getTime(); };
+    var diff = Math.round((day(now) - day(d)) / 86400000);
+    if (diff === 0) return "hoje";
+    if (diff === 1) return "ontem";
+    return "em " + d.toLocaleDateString("pt-BR", { day: "2-digit", month: "2-digit" });
+  }
+
+  /* ================= topo ================= */
+  $("hoist").innerHTML = flagsHTML("SMV");
+  $("welcome-flags").innerHTML = flagsHTML("SMV");
+  (function () {
+    var g = $("glass");
+    g.innerHTML = roseSVG();
+    if (!HERO_IMG) return;
+    var im = document.createElement("img");
+    im.alt = "";
+    im.decoding = "async";
+    im.addEventListener("error", function () { im.remove(); });
+    im.src = HERO_IMG;
+    g.appendChild(im);
+  })();
+
+  /* ================= quadro de matérias e seções ================= */
+  var appRows = {};      // id -> <li>
+  var seenEls = {};      // id -> <span>
+  var capBtns = [];      // botões de capítulo
+  var sections = {};     // materia id -> <section>
+  var heads = {};        // materia id -> <h2>
+  var mProg = {};        // materia id -> anel de progresso
+  var tileEls = {};      // materia id -> {btn, bar, n}
+  var groupsEls = [];    // {el, apps}
+  var TIPO_CLS = { "Revisão": "t-rev", "Guia": "t-gui", "Treino": "t-tre", "Simulados": "t-sim", "Anotações": "t-ano" };
+
+  function checkIcon() {
+    var svg = document.createElementNS(SVG_NS, "svg");
+    svg.setAttribute("width", "14"); svg.setAttribute("height", "14"); svg.setAttribute("viewBox", "0 0 16 16");
+    svg.setAttribute("aria-hidden", "true");
+    var box = document.createElementNS(SVG_NS, "rect");
+    box.setAttribute("x", "1.5"); box.setAttribute("y", "1.5"); box.setAttribute("width", "13"); box.setAttribute("height", "13");
+    box.setAttribute("rx", "3"); box.setAttribute("fill", "none"); box.setAttribute("stroke-width", "1.5"); box.setAttribute("class", "box");
+    var tick = document.createElementNS(SVG_NS, "path");
+    tick.setAttribute("d", "M4.5 8.2l2.3 2.3 4.7-4.9"); tick.setAttribute("fill", "none"); tick.setAttribute("stroke-width", "2");
+    tick.setAttribute("stroke-linecap", "round"); tick.setAttribute("stroke-linejoin", "round"); tick.setAttribute("class", "tick");
+    svg.appendChild(box); svg.appendChild(tick);
+    return svg;
+  }
+  function ringEl() {
+    var wrap = el("div", "ring");
+    wrap.setAttribute("role", "img");
+    wrap.innerHTML = '<svg viewBox="0 0 44 44" aria-hidden="true"><circle class="ring-bg" cx="22" cy="22" r="19"/>' +
+      '<circle class="ring-fg" cx="22" cy="22" r="19" pathLength="100" stroke-dasharray="0 100"/></svg>';
+    var n = el("span", "ring-n");
+    n.setAttribute("aria-hidden", "true");
+    wrap.appendChild(n);
+    return { el: wrap, fg: wrap.querySelector(".ring-fg"), n: n };
+  }
+  function goToMateria(id) {
+    var sec = sections[id];
+    sec.scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+    try { heads[id].focus({ preventScroll: true }); } catch (e) {}
+  }
+
+  function renderHub() {
+    var box = $("materias"), tiles = $("tiles");
+    var nApps = 0, nCaps = 0;
+    MATERIAS.forEach(function (m) {
+      var ids = appsDaMateria(m);
+
+      /* cartão no quadro */
+      var t = el("button", "tile");
+      t.type = "button";
+      t.setAttribute("data-m", m.id);
+      var art = el("span", "tile-art");
+      if (m.img) {
+        art.classList.add("has-img");
+        var im = document.createElement("img");
+        im.alt = "";
+        im.loading = "lazy";
+        im.decoding = "async";
+        im.addEventListener("error", function () { im.remove(); art.classList.remove("has-img"); });
+        im.src = m.img;
+        art.appendChild(im);
+      }
+      var tf = flagsEl(m.sigla, "tile-flags");
+      tf.style.setProperty("--n", Math.max.apply(null, m.sigla.split("·").map(function (p) { return p.trim().length; })));
+      art.appendChild(tf);
+      t.appendChild(art);
+      var tb = el("span", "tile-body");
+      tb.appendChild(el("span", "tile-sigla", m.sigla));
+      tb.appendChild(el("span", "tile-name", m.nome));
+      tb.appendChild(el("span", "tile-meta", ids.length === 1 ? "1 app" : ids.length + " apps"));
+      var tp = el("span", "tile-prog");
+      var tm = el("span", "meter");
+      var tbar = el("span");
+      tm.appendChild(tbar);
+      var tn = el("span", "n");
+      tp.appendChild(tm);
+      tp.appendChild(tn);
+      tb.appendChild(tp);
+      t.appendChild(tb);
+      t.addEventListener("click", function () { goToMateria(m.id); });
+      tiles.appendChild(t);
+      tileEls[m.id] = { btn: t, bar: tbar, n: tn };
+
+      /* seção da matéria */
+      var sec = el("section", "materia");
+      sec.id = "m-" + m.id;
+      sec.setAttribute("aria-labelledby", "h-" + m.id);
+      var head = el("div", "materia-head");
+      if (m.img) {
+        head.classList.add("has-thumb");
+        var th = el("span", "mh-thumb");
+        var ti = document.createElement("img");
+        ti.alt = "";
+        ti.loading = "lazy";
+        ti.decoding = "async";
+        ti.addEventListener("error", function () { th.remove(); head.classList.remove("has-thumb"); });
+        ti.src = m.img;
+        th.appendChild(ti);
+        head.appendChild(th);
+      }
+      var hd = el("div", "mh-text");
+      var sg = el("p", "mh-sigla");
+      sg.appendChild(flagsEl(m.sigla, "mh-flags"));
+      sg.appendChild(el("span", null, m.sigla));
+      hd.appendChild(sg);
+      var h2 = el("h2", null, m.nome);
+      h2.id = "h-" + m.id;
+      h2.tabIndex = -1;
+      hd.appendChild(h2);
+      hd.appendChild(el("p", "meta", m.meta));
+      head.appendChild(hd);
+      var ring = ringEl();
+      head.appendChild(ring.el);
+      mProg[m.id] = ring;
+      heads[m.id] = h2;
+      sec.appendChild(head);
+
+      m.grupos.forEach(function (g) {
+        var grp = el("div", "group");
+        if (g.titulo) grp.appendChild(el("h3", "group-title", g.titulo));
+        var ul = el("ul", "apps");
+        g.apps.forEach(function (id) {
+          var a = APPS[id];
+          nApps++;
+          nCaps += a.caps.length;
+          var li = el("li", "app");
+
+          var b = el("button", "app-open");
+          b.type = "button";
+          b.setAttribute("data-app", id);
+          var ah = el("span", "app-head");
+          ah.appendChild(el("span", "tipo " + (TIPO_CLS[a.tipo] || "t-rev"), a.tipo));
+          ah.appendChild(el("span", "app-title", a.titulo));
+          b.appendChild(ah);
+          b.appendChild(el("span", "app-desc", a.desc));
+          var go = el("span", "go");
+          go.setAttribute("aria-hidden", "true");
+          go.innerHTML = 'Abrir <svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2.2"><path d="M9 6l6 6-6 6"/></svg>';
+          b.appendChild(go);
+          b.addEventListener("click", function () { go_(id); });
+          li.appendChild(b);
+
+          var foot = el("div", "app-foot");
+          foot.appendChild(el("span", "label", "Já estudei"));
+          var caps = el("div", "caps");
+          caps.setAttribute("role", "group");
+          caps.setAttribute("aria-label", "Marque o que já estudou em " + a.titulo);
+          a.caps.forEach(function (c) {
+            var cb = el("button", "cap");
+            cb.type = "button";
+            cb.appendChild(checkIcon());
+            cb.appendChild(document.createTextNode(c));
+            cb.setAttribute("aria-pressed", isMarked(id, c) ? "true" : "false");
+            cb.addEventListener("click", function () {
+              var k = capKey(id, c);
+              if (prog.marks[k]) delete prog.marks[k]; else prog.marks[k] = Date.now();
+              saveProg();
+              cb.setAttribute("aria-pressed", prog.marks[k] ? "true" : "false");
+              renderProgress();
+            });
+            cb._app = id; cb._cap = c;
+            capBtns.push(cb);
+            caps.appendChild(cb);
+          });
+          foot.appendChild(caps);
+          var seen = el("span", "seen");
+          foot.appendChild(seen);
+          seenEls[id] = seen;
+          li.appendChild(foot);
+
+          ul.appendChild(li);
+          appRows[id] = li;
+          li._hay = norm([a.titulo, a.tipo, a.desc, a.caps.join(" "), m.sigla, m.nome, m.meta, g.titulo || ""].join(" "));
+        });
+        grp.appendChild(ul);
+        sec.appendChild(grp);
+        groupsEls.push({ el: grp, apps: g.apps });
+      });
+      box.appendChild(sec);
+      sections[m.id] = sec;
+    });
+    $("tally").textContent = MATERIAS.length + " matérias · " + nApps + " apps · " + nCaps + " capítulos e temas";
+
+    /* listas de apps: trocar de app no leitor e escolher o app no aviso de erro */
+    var sw = $("switch"), ra = $("r-app");
+    var geral = document.createElement("option");
+    geral.value = ""; geral.textContent = "Geral (a página de matérias)";
+    ra.appendChild(geral);
+    MATERIAS.forEach(function (m) {
+      [sw, ra].forEach(function (sel) {
+        var og = document.createElement("optgroup");
+        og.label = m.sigla + " · " + m.nome;
+        appsDaMateria(m).forEach(function (id) {
+          var o = document.createElement("option");
+          o.value = id;
+          o.textContent = APPS[id].titulo;
+          og.appendChild(o);
+        });
+        sel.appendChild(og);
+      });
+    });
+    sw.addEventListener("change", function () { go_(sw.value); });
+  }
+
+  function renderProgress() {
+    var all = countApps(Object.keys(APPS));
+    $("mine-count").textContent = all.done + " de " + all.total + " capítulos e temas";
+    $("track").style.setProperty("--p", all.total ? (all.done / all.total).toFixed(4) : "0");
+    $("voyage-hint").textContent = all.done === 0
+      ? "Marque o que já estudou nos cartões de cada app e o navio avança."
+      : all.done === all.total ? "Tudo marcado. Bons ventos na prova!" : "";
+    $("voyage-hint").hidden = !$("voyage-hint").textContent;
+    MATERIAS.forEach(function (m) {
+      var c = countApps(appsDaMateria(m)), p = pct(c);
+      var r = mProg[m.id];
+      r.fg.setAttribute("stroke-dasharray", p + " 100");
+      r.fg.style.opacity = p ? "1" : "0";
+      r.n.textContent = c.done + "/" + c.total;
+      r.el.setAttribute("aria-label", c.done + " de " + c.total + " marcados");
+      tileEls[m.id].bar.style.width = p + "%";
+      tileEls[m.id].n.textContent = c.done + " de " + c.total;
+    });
+    Object.keys(seenEls).forEach(function (id) {
+      var o = prog.opens[id];
+      seenEls[id].textContent = o && o.n
+        ? "Aberto " + (o.n === 1 ? "1 vez" : o.n + " vezes") + " · última " + whenText(o.last)
+        : "Ainda não aberto";
+    });
+  }
+
+  /* ================= busca ================= */
+  function filter() {
+    var q = norm($("q").value);
+    var any = false;
+    Object.keys(appRows).forEach(function (id) {
+      appRows[id].hidden = !(!q || appRows[id]._hay.indexOf(q) > -1);
+    });
+    groupsEls.forEach(function (g) {
+      g.el.hidden = !g.apps.some(function (id) { return !appRows[id].hidden; });
+    });
+    MATERIAS.forEach(function (m) {
+      var vis = appsDaMateria(m).some(function (id) { return !appRows[id].hidden; });
+      sections[m.id].hidden = !vis;
+      tileEls[m.id].btn.disabled = !vis;
+      if (vis) any = true;
+    });
+    var empty = $("empty");
+    empty.hidden = any;
+    if (!any) empty.textContent = "Nenhum app encontrado para “" + $("q").value.trim() + "”. Tente o nome da matéria, uma sigla ou o número do capítulo.";
+  }
+
+  /* ================= abertos por último ================= */
+  function renderRecent() {
+    var ids = store.get(RKEY, []);
+    if (!Array.isArray(ids)) ids = [];
+    ids = ids.filter(function (id) { return APPS[id]; }).slice(0, 3);
+    var list = $("recent-list");
+    list.textContent = "";
+    ids.forEach(function (id) {
+      var b = el("button");
+      b.type = "button";
+      b.appendChild(flagsEl(MATERIA_DO_APP[id].sigla));
+      b.appendChild(el("span", "t", APPS[id].titulo));
+      b.setAttribute("aria-label", APPS[id].titulo + " (" + MATERIA_DO_APP[id].sigla + ")");
+      b.addEventListener("click", function () { go_(id); });
+      list.appendChild(b);
+    });
+    $("recent").hidden = ids.length === 0;
+  }
+  function remember(id) {
+    var ids = store.get(RKEY, []);
+    if (!Array.isArray(ids)) ids = [];
+    ids = ids.filter(function (x) { return x !== id && APPS[x]; });
+    ids.unshift(id);
+    store.set(RKEY, ids.slice(0, 3));
+    var o = prog.opens[id] || { n: 0, last: 0 };
+    prog.opens[id] = { n: (o.n || 0) + 1, last: Date.now() };
+    saveProg();
+  }
+
+  /* ================= boas-vindas ================= */
+  function showWelcome(show) {
+    $("welcome").hidden = !show;
+    $("help-open").hidden = show;
+  }
+  $("welcome-ok").addEventListener("click", function () {
+    store.set(WKEY, 1);
+    showWelcome(false);
+    $("q").focus();
+  });
+  $("help-open").addEventListener("click", function () {
+    showWelcome(true);
+    $("welcome").scrollIntoView({ block: "start", behavior: reduceMotion() ? "auto" : "smooth" });
+    $("welcome-ok").focus({ preventScroll: true });
+  });
+
+  /* ================= café ================= */
+  $("cafe-top").href = CAFE_URL;
+  $("cafe-btn").href = CAFE_URL;
+  (function () {
+    var p = $("erro-dest");
+    if (CONTATO && CONTATO.tipo === "email") {
+      p.appendChild(document.createTextNode("Os avisos vão para "));
+      p.appendChild(el("b", null, CONTATO.endereco));
+      p.appendChild(document.createTextNode("."));
+    } else p.hidden = true;
+  })();
+
+  /* ================= zerar progresso ================= */
+  $("reset").addEventListener("click", function () {
+    $("reset").hidden = true;
+    $("reset-confirm").hidden = false;
+    $("reset-no").focus();
+  });
+  $("reset-no").addEventListener("click", function () {
+    $("reset-confirm").hidden = true;
+    $("reset").hidden = false;
+  });
+  $("reset-yes").addEventListener("click", function () {
+    prog = { marks: {}, opens: {} };
+    saveProg();
+    store.del(RKEY);
+    capBtns.forEach(function (b) { b.setAttribute("aria-pressed", "false"); });
+    renderProgress();
+    renderRecent();
+    $("reset-confirm").hidden = true;
+    $("reset").hidden = false;
+  });
+
+  /* ================= avisar erro ================= */
+  var dlg = $("report");
+  function reportText() {
+    var id = $("r-app").value;
+    var nome = id ? APPS[id].titulo + " (" + MATERIA_DO_APP[id].sigla + ")" : "Geral";
+    var linhas = [
+      "Aviso de erro · Estudos SMV",
+      "App: " + nome
+    ];
+    var onde = $("r-onde").value.trim(), texto = $("r-texto").value.trim(), fonte = $("r-fonte").value.trim();
+    if (onde) linhas.push("Onde: " + onde);
+    linhas.push("O que está errado: " + texto);
+    if (fonte) linhas.push("Fonte: " + fonte);
+    return linhas.join("\n");
+  }
+  function setMsg(text, kind) {
+    var m = $("r-msg");
+    m.textContent = text || "";
+    m.className = "r-msg" + (kind ? " " + kind : "");
+  }
+  function refreshSend() {
+    var a = $("r-send");
+    if (!CONTATO) { a.hidden = true; return; }
+    a.hidden = false;
+    if (CONTATO.tipo === "whatsapp") {
+      a.textContent = "Enviar pelo WhatsApp";
+      a.href = "https://wa.me/" + String(CONTATO.numero).replace(/\D/g, "") + "?text=" + encodeURIComponent(reportText());
+    } else {
+      a.textContent = "Enviar por e-mail";
+      a.href = "mailto:" + CONTATO.endereco + "?subject=" + encodeURIComponent("Aviso de erro · Estudos SMV") + "&body=" + encodeURIComponent(reportText());
+    }
+  }
+  function destText() {
+    var d = $("r-dest");
+    d.textContent = "";
+    if (!CONTATO) {
+      d.textContent = "Copie o aviso e mande para quem compartilhou este app com você.";
+    } else if (CONTATO.tipo === "whatsapp") {
+      d.textContent = "Abre o WhatsApp com o aviso pronto. Se não abrir, copie o aviso e mande para +" + String(CONTATO.numero).replace(/\D/g, "") + ".";
+    } else {
+      d.appendChild(document.createTextNode("O botão abre o seu e-mail com o aviso pronto. Se não abrir, copie o aviso e mande para "));
+      d.appendChild(el("b", null, CONTATO.endereco));
+      d.appendChild(document.createTextNode(" "));
+      var cp = el("button", "link-btn", "Copiar e-mail");
+      cp.type = "button";
+      cp.addEventListener("click", function () { copyText(CONTATO.endereco, "E-mail copiado."); });
+      d.appendChild(cp);
+    }
+  }
+  function copyText(text, okMsg) {
+    var pv = $("r-preview");
+    function manual() {
+      pv.value = text;
+      pv.hidden = false;
+      pv.focus();
+      pv.select();
+      setMsg("Não deu para copiar sozinho. O texto está selecionado abaixo: copie com o teclado ou segurando o dedo.", "err");
+    }
+    try {
+      if (navigator.clipboard && navigator.clipboard.writeText) {
+        navigator.clipboard.writeText(text).then(function () { pv.hidden = true; setMsg(okMsg, "ok"); }, manual);
+      } else manual();
+    } catch (e) { manual(); }
+  }
+  function openReport(appId) {
+    $("r-app").value = appId && APPS[appId] ? appId : "";
+    $("r-preview").hidden = true;
+    setMsg("");
+    destText();
+    refreshSend();
+    if (typeof dlg.showModal === "function") { try { dlg.showModal(); } catch (e) { dlg.setAttribute("open", ""); } }
+    else dlg.setAttribute("open", "");
+    ($("r-onde").value ? $("r-texto") : $("r-onde")).focus();
+  }
+  function closeReport() {
+    if (typeof dlg.close === "function") { try { dlg.close(); } catch (e) { dlg.removeAttribute("open"); } }
+    else dlg.removeAttribute("open");
+  }
+  function needText() {
+    if ($("r-texto").value.trim()) return false;
+    setMsg("Escreva o que está errado antes de enviar.", "err");
+    $("r-texto").focus();
+    return true;
+  }
+  ["r-app", "r-onde", "r-texto", "r-fonte"].forEach(function (id) {
+    $(id).addEventListener("input", function () { refreshSend(); if ($("r-msg").classList.contains("err")) setMsg(""); });
+    $(id).addEventListener("change", refreshSend);
+  });
+  $("r-send").addEventListener("click", function (ev) {
+    if (needText()) { ev.preventDefault(); return; }
+    refreshSend();
+    setMsg("Obrigado! Confira a mensagem e envie.", "ok");
+  });
+  $("r-copy").addEventListener("click", function () {
+    if (needText()) return;
+    copyText(reportText(), !CONTATO ? "Aviso copiado. Agora cole numa mensagem para quem compartilhou o app."
+      : CONTATO.tipo === "email" ? "Aviso copiado. Agora cole num e-mail para " + CONTATO.endereco + "."
+      : "Aviso copiado. Agora é só colar e mandar.");
+  });
+  $("r-close").addEventListener("click", closeReport);
+  $("report-hub").addEventListener("click", function () { openReport(""); });
+  $("report-bar").addEventListener("click", function () { openReport(current); });
+
+  /* ================= leitor ================= */
+  /* Cada app roda num quadro próprio, criado a partir do arquivo original.
+     O trecho abaixo entra no topo de cada app: liga o app aos recursos da página
+     (correção pelo Claude, progresso salvo na conta) e faz os links internos (#)
+     funcionarem dentro do quadro. */
+  var SHIM = "<script>(function(){var P;try{P=window.parent;if(!P||P===window||!P.__hub)return;}catch(e){return;}" +
+    "try{if(P.claude&&typeof P.claude.use===\"function\"){var b={use:function(n){return P.claude.use(n);}};" +
+    "try{Object.defineProperty(window,\"claude\",{value:b,configurable:true,writable:true});}catch(e){window.claude=b;}}}catch(e){}" +
+    "window.addEventListener(\"click\",function(ev){if(ev.defaultPrevented||ev.button!==0||ev.metaKey||ev.ctrlKey||ev.shiftKey||ev.altKey)return;" +
+    "var a=ev.target&&ev.target.closest?ev.target.closest(\"a[href]\"):null;if(!a)return;" +
+    "var hub=a.getAttribute(\"data-hub-app\");if(hub){ev.preventDefault();P.__hub.open(hub);return;}" +
+    "var h=a.getAttribute(\"href\")||\"\";if(h.charAt(0)!==\"#\")return;ev.preventDefault();if(h.length<2)return;" +
+    "try{location.hash=h;}catch(e){var t=document.getElementById(decodeURIComponent(h.slice(1)));if(t)t.scrollIntoView();}});" +
+    "})();<\/script>";
+
+  function inject(html) {
+    var m = /<head[^>]*>/i.exec(html);
+    if (!m) return SHIM + html;
+    var at = m.index + m[0].length;
+    html = html.slice(0, at) + SHIM + html.slice(at);
+    var end = html.toLowerCase().lastIndexOf("</body>");
+    return end < 0 ? html + cafeFoot() : html.slice(0, end) + cafeFoot() + html.slice(end);
+  }
+
+  /* rodapé discreto com o café, no fim de cada app aberto */
+  function cafeFoot() {
+    return '<div class="hub-cafe" style="display:block;clear:both;width:auto;max-width:none;margin:2.5rem 0 0;' +
+      'padding:1.25rem 16px calc(4.5rem + env(safe-area-inset-bottom,0px));border:0;background:none;' +
+      'text-align:center;font:14px/1.4 system-ui,sans-serif;color:inherit;opacity:.65">' +
+      'Este material te ajudou? <a href="' + CAFE_URL + '" target="_blank" rel="noopener" ' +
+      'style="color:inherit;text-decoration:underline;text-underline-offset:3px">Pagar um café</a></div>';
+  }
+
+  var texts = {};        // id -> html
+  var frames = {};       // id -> iframe
+  var order = [];        // ids, mais recente primeiro
+  var MAX_FRAMES = 4;
+  var current = null;
+  var openToken = 0;
+
+  function fetchApp(id) {
+    if (texts[id]) return Promise.resolve(texts[id]);
+    return fetch("apps/" + id + ".html").then(function (r) {
+      if (!r.ok) throw new Error("HTTP " + r.status);
+      return r.text();
+    }).then(function (t) { texts[id] = t; return t; });
+  }
+
+  function syncTheme(fr) {
+    try {
+      var root = fr.contentDocument && fr.contentDocument.documentElement;
+      if (!root) return;
+      var t = document.documentElement.getAttribute("data-theme");
+      if (t === "light" || t === "dark") {
+        root.setAttribute("data-theme", t);
+        root.setAttribute("data-hub-theme", "1");
+      } else if (root.getAttribute("data-hub-theme")) {
+        root.removeAttribute("data-theme");
+        root.removeAttribute("data-hub-theme");
+      }
+    } catch (e) {}
+  }
+  new MutationObserver(function () {
+    Object.keys(frames).forEach(function (id) { syncTheme(frames[id]); });
+  }).observe(document.documentElement, { attributes: true, attributeFilter: ["data-theme"] });
+
+  function showStatus(kind, id) {
+    var st = $("status");
+    if (!kind) { st.hidden = true; return; }
+    st.hidden = false;
+    var a = APPS[id];
+    if (kind === "loading") {
+      $("status-ttl").textContent = "Abrindo";
+      $("status-msg").textContent = a.titulo;
+      $("retry").hidden = true;
+    } else {
+      $("status-ttl").textContent = "Não abriu";
+      $("status-msg").textContent = "Não deu para carregar “" + a.titulo + "”. Confira a conexão e tente de novo.";
+      $("retry").hidden = false;
+    }
+  }
+
+  function touch(id) {
+    order = order.filter(function (x) { return x !== id; });
+    order.unshift(id);
+    while (order.length > MAX_FRAMES) {
+      var old = order.pop();
+      if (frames[old]) { frames[old].remove(); delete frames[old]; }
+    }
+  }
+
+  function openApp(id) {
+    var a = APPS[id], m = MATERIA_DO_APP[id];
+    var already = current === id && !$("reader").hidden;
+    current = id;
+    document.documentElement.classList.add("reading");
+    $("reader").hidden = false;
+    $("where-f").innerHTML = flagsHTML(m.sigla);
+    $("where-t").textContent = a.titulo;
+    $("switch").value = id;
+    document.title = a.titulo + " · Estudos SMV";
+    Object.keys(frames).forEach(function (k) { frames[k].hidden = k !== id; });
+    if (!already) remember(id);
+    touch(id);
+
+    if (frames[id]) {
+      showStatus(frames[id]._ready ? null : "loading", id);
+      focusFrame(frames[id]);
+      return;
+    }
+    var token = ++openToken;
+    showStatus("loading", id);
+    fetchApp(id).then(function (html) {
+      if (frames[id]) return;
+      var fr = document.createElement("iframe");
+      fr.title = a.titulo;
+      fr.setAttribute("allow", "clipboard-write");
+      fr.hidden = current !== id;
+      fr.addEventListener("load", function () {
+        fr._ready = true;
+        syncTheme(fr);
+        if (current === id) { showStatus(null); if (token === openToken) focusFrame(fr); }
+      });
+      frames[id] = fr;
+      fr.srcdoc = inject(html);
+      $("stage").appendChild(fr);
+    }).catch(function () {
+      if (current === id) showStatus("error", id);
+    });
+  }
+
+  function focusFrame(fr) {
+    try { if (fr.contentWindow) fr.contentWindow.focus(); } catch (e) {}
+  }
+
+  function closeApp() {
+    current = null;
+    $("reader").hidden = true;
+    document.documentElement.classList.remove("reading");
+    document.title = "Estudos SMV";
+    renderRecent();
+    renderProgress();
+  }
+
+  /* ================= rotas (#id do app) ================= */
+  function go_(id) {
+    if (location.hash.slice(1) === id) { route(); return; }
+    location.hash = id;
+  }
+  function route() {
+    var id = decodeURIComponent(location.hash.slice(1));
+    if (APPS[id]) openApp(id); else closeApp();
+  }
+  window.__hub = { open: function (id) { if (APPS[id]) go_(id); } };
+
+  $("back").addEventListener("click", function () {
+    if (location.hash) location.hash = ""; else closeApp();
+  });
+  $("retry").addEventListener("click", function () { if (current) { delete texts[current]; openApp(current); } });
+  $("q").addEventListener("input", filter);
+  window.addEventListener("hashchange", route);
+
+  renderHub();
+  showWelcome(!store.get(WKEY, 0));
+  renderProgress();
+  renderRecent();
+  route();
+})();
+</script>
+</body></html>

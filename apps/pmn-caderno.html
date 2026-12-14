@@ -1,0 +1,1375 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Caderno de Revisão PMN</title>
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Oswald:wght@400;500;600&family=Source+Sans+3:ital,wght@0,400;0,600;0,700;1,400&family=IBM+Plex+Mono:wght@400;500&display=swap">
+<style>
+:root{
+  --ground:#E9ECEF;
+  --surface:#FFFFFF;
+  --surface-2:#F3F5F7;
+  --ink:#10222F;
+  --ink-2:#48606F;
+  --ink-3:#6F828E;
+  --line:#D2D9DE;
+  --line-strong:#B4C0C8;
+  --brass:#A8791A;
+  --brass-soft:#F2E4C4;
+  --signal:#A33127;
+  --signal-soft:#F7E2DF;
+  --sea:#1C6B57;
+  --sea-soft:#DCEDE7;
+  --navy:#0E2A3D;
+  --out:#5D6B75;
+  --out-soft:#E6EAED;
+  --shadow:0 1px 2px rgba(16,34,47,.08), 0 6px 18px rgba(16,34,47,.06);
+  --r:10px;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    color-scheme:dark;
+    --ground:#0A141C; --surface:#11212D; --surface-2:#162B39;
+    --ink:#DEE7EC; --ink-2:#9FB3BF; --ink-3:#7F95A3;
+    --line:#223A4A; --line-strong:#345064;
+    --brass:#D9A441; --brass-soft:#3A2F16;
+    --signal:#E3766A; --signal-soft:#3A201D;
+    --sea:#5FC0A3; --sea-soft:#13322A;
+    --navy:#C6D6E0; --out:#A7B6C0; --out-soft:#1E3240;
+    --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.28);
+  }
+}
+:root[data-theme="dark"]{
+  color-scheme:dark;
+  --ground:#0A141C; --surface:#11212D; --surface-2:#162B39;
+  --ink:#DEE7EC; --ink-2:#9FB3BF; --ink-3:#7F95A3;
+  --line:#223A4A; --line-strong:#345064;
+  --brass:#D9A441; --brass-soft:#3A2F16;
+  --signal:#E3766A; --signal-soft:#3A201D;
+  --sea:#5FC0A3; --sea-soft:#13322A;
+  --navy:#C6D6E0; --out:#A7B6C0; --out-soft:#1E3240;
+  --shadow:0 1px 2px rgba(0,0,0,.4), 0 6px 18px rgba(0,0,0,.28);
+}
+*{box-sizing:border-box}
+body{
+  margin:0;background:var(--ground);color:var(--ink);
+  font-family:"Source Sans 3",-apple-system,BlinkMacSystemFont,"Segoe UI",sans-serif;
+  font-size:16px;line-height:1.55;-webkit-font-smoothing:antialiased;
+}
+h1,h2,h3,h4{font-family:Oswald,"Arial Narrow",sans-serif;font-weight:500;margin:0;text-wrap:balance;letter-spacing:.01em}
+b,strong{font-weight:700}
+button{font:inherit}
+:focus-visible{outline:2px solid var(--brass);outline-offset:2px}
+
+/* ---------- header ---------- */
+header.top{position:sticky;top:env(safe-area-inset-top, 0px);z-index:40;background:var(--surface);border-bottom:1px solid var(--line)}
+.top-inner{max-width:760px;margin:0 auto;padding:0 16px}
+.doc-rule{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);display:flex;justify-content:space-between;gap:12px;padding:6px 0 5px;border-bottom:1px solid var(--line)}
+.titlebar{display:flex;align-items:flex-end;justify-content:space-between;gap:12px;padding:8px 0 10px}
+.titlebar h1{font-size:19px;line-height:1.15;font-weight:600}
+.titlebar .sub{font-size:12.5px;color:var(--ink-2);margin-top:2px}
+.iconbtn{background:none;border:1px solid var(--line-strong);color:var(--ink-2);border-radius:8px;width:34px;height:34px;flex:0 0 auto;cursor:pointer;font-size:15px;line-height:1}
+.iconbtn:hover{border-color:var(--brass);color:var(--brass)}
+.chips{display:flex;gap:6px;overflow-x:auto;padding:0 0 10px;scrollbar-width:none}
+.chips::-webkit-scrollbar{display:none}
+.chip{flex:0 0 auto;border:1px solid var(--line-strong);background:transparent;color:var(--ink-2);font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.05em;text-transform:uppercase;padding:5px 11px;border-radius:999px;cursor:pointer;white-space:nowrap}
+.chip[aria-pressed="true"]{background:var(--navy);color:var(--ground);border-color:var(--navy)}
+
+main{max-width:760px;margin:0 auto;padding:0 16px;padding-block:18px 100px}
+section[hidden]{display:none!important}
+
+/* ---------- blocos comuns ---------- */
+.blk{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;box-shadow:var(--shadow)}
+.blk + .blk{margin-top:12px}
+.blk h3{font-size:15px;text-transform:uppercase;letter-spacing:.07em;color:var(--ink-2);font-weight:500}
+.blk > * + *{margin-top:9px}
+.blk p{margin:0}
+.kicker{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--brass)}
+.muted{color:var(--ink-2);font-size:14.5px}
+
+.exam{display:grid;grid-template-columns:1fr 1fr;gap:8px}
+.exam .cellx{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:9px 12px}
+.exam .v{font-family:Oswald,sans-serif;font-size:26px;line-height:1.05;color:var(--brass);font-variant-numeric:tabular-nums}
+.exam .k{font-size:13px;color:var(--ink-2);margin-top:2px;line-height:1.3}
+
+.tally{display:flex;flex-wrap:wrap;gap:8px}
+.tally span{display:inline-flex;align-items:center;gap:6px;font-size:13.5px;color:var(--ink-2)}
+.tally b{font-family:Oswald,sans-serif;font-weight:500;font-size:17px;font-variant-numeric:tabular-nums}
+
+/* veredito */
+.pill{display:inline-block;font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.1em;text-transform:uppercase;padding:2px 8px;border-radius:999px;border:1px solid;white-space:nowrap;line-height:1.5}
+.v-ok{color:var(--sea);border-color:var(--sea);background:var(--sea-soft)}
+.v-add{color:var(--brass);border-color:var(--brass);background:var(--brass-soft)}
+.v-fix{color:var(--signal);border-color:var(--signal);background:var(--signal-soft)}
+.v-out{color:var(--out);border-color:var(--out);background:var(--out-soft);border-style:dashed}
+
+/* ---------- cartões de anotação ---------- */
+.nt{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin-top:12px}
+.nt-h{display:flex;gap:12px;align-items:flex-start}
+.nt-n{font-family:Oswald,sans-serif;font-size:24px;line-height:1;color:var(--brass);min-width:30px;font-variant-numeric:tabular-nums}
+.nt-t{font-family:Oswald,sans-serif;font-size:18px;line-height:1.2;font-weight:500}
+.nt-f{font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.08em;text-transform:uppercase;color:var(--ink-3);margin-top:4px}
+.orig{margin-top:11px;background:var(--surface-2);border:1px dashed var(--line-strong);border-radius:8px;padding:8px 11px}
+.orig .lbl{display:block;font-family:"IBM Plex Mono",monospace;font-size:9.5px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-bottom:2px}
+.orig p{margin:0;font-size:14.5px;color:var(--ink-2);font-style:italic}
+.its{list-style:none;margin:11px 0 0;padding:0;display:flex;flex-direction:column;gap:10px}
+.its li{display:block}
+.its .row{display:flex;gap:8px;align-items:center;flex-wrap:wrap}
+.its .k{font-weight:700;font-size:15.5px;line-height:1.3}
+.its .d{margin-top:4px;font-size:15px;line-height:1.5}
+.deep{margin-top:11px;border-left:3px solid var(--brass);background:var(--surface-2);padding:8px 12px;border-radius:0 6px 6px 0;font-size:14.5px}
+.deep p{margin:0}
+.deep p + p{margin-top:6px}
+
+/* ---------- objetivas ---------- */
+.deck-bar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-bottom:12px}
+.deck-count{font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2);font-variant-numeric:tabular-nums}
+.bar{height:5px;background:var(--line);border-radius:999px;overflow:hidden;flex:1 1 auto;margin:0 4px}
+.bar i{display:block;height:100%;background:var(--brass);width:0;transition:width .25s ease}
+.qcard{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:16px}
+.qmeta{display:flex;justify-content:space-between;gap:10px;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--ink-3);margin-bottom:9px}
+.qtext{font-size:16.5px;font-weight:600;line-height:1.4}
+.opts{display:flex;flex-direction:column;gap:7px;margin-top:13px}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;background:var(--surface-2);border:1px solid var(--line);border-radius:9px;padding:10px 12px;font-size:15px;color:var(--ink);cursor:pointer;line-height:1.4}
+.opt:hover:not(:disabled){border-color:var(--line-strong)}
+.opt .k{font-family:"IBM Plex Mono",monospace;font-weight:500;color:var(--ink-3);flex:0 0 auto}
+.opt.sel{border-color:var(--navy);box-shadow:inset 0 0 0 1px var(--navy)}
+.opt.sel .k{color:var(--navy)}
+.opt.right{background:var(--sea-soft);border-color:var(--sea);box-shadow:none}
+.opt.right .k{color:var(--sea)}
+.opt.wrong{background:var(--signal-soft);border-color:var(--signal);box-shadow:none}
+.opt.wrong .k{color:var(--signal)}
+.opt:disabled{cursor:default}
+.why{margin-top:12px;padding:10px 12px;border-left:3px solid var(--brass);background:var(--surface-2);border-radius:0 6px 6px 0;font-size:14.5px}
+.why .src{display:block;font-family:"IBM Plex Mono",monospace;font-size:10.5px;letter-spacing:.1em;text-transform:uppercase;color:var(--brass);margin-bottom:3px}
+.rowbtns{display:flex;gap:8px;margin-top:12px;flex-wrap:wrap}
+.btn{flex:1 1 0;min-width:130px;border:1px solid var(--line-strong);background:var(--surface);color:var(--ink);border-radius:9px;padding:11px 10px;font-size:14.5px;font-weight:600;cursor:pointer}
+.btn:hover{border-color:var(--ink-3)}
+.btn.primary{background:var(--navy);color:var(--ground);border-color:var(--navy)}
+.btn.no{color:var(--signal);border-color:var(--signal)}
+.btn:disabled{opacity:.45;cursor:default}
+.score{text-align:center;background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:24px 18px;box-shadow:var(--shadow)}
+.score .big{font-family:Oswald,sans-serif;font-size:50px;line-height:1;color:var(--brass);font-variant-numeric:tabular-nums}
+.score .lbl{font-family:"IBM Plex Mono",monospace;font-size:11px;letter-spacing:.14em;text-transform:uppercase;color:var(--ink-3);margin-top:6px}
+.score p{color:var(--ink-2);font-size:15px;margin:14px auto 0;max-width:40ch}
+.empty{text-align:center;color:var(--ink-2);padding:40px 10px;font-size:15px}
+
+/* ---------- discursivas ---------- */
+.disc{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);padding:14px 16px;margin-top:12px;box-shadow:var(--shadow)}
+.disc .qq{font-weight:600;font-size:16px;display:flex;gap:10px;line-height:1.4}
+.disc .qq .n{font-family:"IBM Plex Mono",monospace;color:var(--brass);font-size:13px;flex:0 0 auto;padding-top:2px}
+.disc textarea{display:block;width:100%;margin-top:10px;min-height:84px;resize:vertical;border:1px solid var(--line-strong);border-radius:8px;padding:9px 11px;background:var(--surface-2);color:var(--ink);font:inherit;font-size:15px;line-height:1.45}
+.disc textarea::placeholder{color:var(--ink-3)}
+.reveal{margin-top:10px;font-size:13px;color:var(--brass);background:none;border:none;padding:0;cursor:pointer;font-family:"IBM Plex Mono",monospace;letter-spacing:.08em;text-transform:uppercase}
+.ans{margin-top:10px;padding-top:10px;border-top:1px dashed var(--line-strong);font-size:15px}
+.ans > * + *{margin-top:9px}
+.ans p{margin:0}
+.keys{list-style:none;margin:0;padding:0;display:flex;flex-direction:column;gap:6px}
+.keys .kl{font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.12em;text-transform:uppercase;color:var(--sea);margin-bottom:2px}
+.keys label{display:flex;gap:9px;align-items:flex-start;font-size:14.5px;cursor:pointer;line-height:1.4}
+.keys input{margin-top:3px;accent-color:var(--sea);width:16px;height:16px;flex:0 0 auto}
+.keys li.plain{padding-left:22px;position:relative;font-size:14.5px;line-height:1.4}
+.keys li.plain::before{content:"";position:absolute;left:6px;top:8px;width:6px;height:6px;border-radius:50%;background:var(--sea)}
+
+/* ---------- prova-modelo ---------- */
+.pm-q{background:var(--surface);border:1px solid var(--line);border-radius:var(--r);box-shadow:var(--shadow);padding:14px 16px;margin-top:12px}
+.pm-q .qmeta{margin-bottom:6px}
+.pm-part{margin-top:22px;display:flex;align-items:baseline;justify-content:space-between;gap:10px;border-top:2px solid var(--navy);padding-top:10px}
+.pm-part h2{font-size:20px;font-weight:600}
+.pm-part .pts{font-family:"IBM Plex Mono",monospace;font-size:11.5px;color:var(--ink-2)}
+.grade{display:grid;grid-template-columns:repeat(3,1fr);gap:8px;margin-top:12px}
+.grade .cellx{background:var(--surface-2);border:1px solid var(--line);border-radius:8px;padding:9px 10px;text-align:center}
+.grade .v{font-family:Oswald,sans-serif;font-size:24px;color:var(--brass);line-height:1.1;font-variant-numeric:tabular-nums}
+.grade .k{font-size:12px;color:var(--ink-2)}
+.grade .cellx.total{background:var(--navy);border-color:var(--navy)}
+.grade .cellx.total .v,.grade .cellx.total .k{color:var(--ground)}
+.dscore{margin-top:8px;font-family:"IBM Plex Mono",monospace;font-size:12px;color:var(--ink-2)}
+
+/* ---------- tabbar ---------- */
+nav.tabs{position:fixed;left:0;right:0;bottom:0;z-index:50;background:var(--surface);border-top:1px solid var(--line);padding-bottom:env(safe-area-inset-bottom, 0px);display:flex}
+nav.tabs button{flex:1 1 0;min-width:0;background:none;border:none;padding:9px 1px 10px;cursor:pointer;color:var(--ink-3);font-family:"IBM Plex Mono",monospace;font-size:10px;letter-spacing:.04em;text-transform:uppercase;border-top:2px solid transparent;margin-top:-1px;white-space:nowrap;overflow:hidden;text-overflow:ellipsis}
+nav.tabs button .g{display:block;font-size:17px;line-height:1.35;font-family:Oswald,sans-serif;letter-spacing:0}
+nav.tabs button[aria-selected="true"]{color:var(--brass);border-top-color:var(--brass)}
+@media (max-width:420px){.exam .v{font-size:22px}.grade .v{font-size:21px}}
+@media (prefers-reduced-motion: reduce){*{transition:none!important;animation:none!important}}
+</style>
+
+<header class="top">
+  <div class="top-inner">
+    <div class="doc-rule"><span>Material de estudo · FI-PMN</span><span>Prova 2 · CIAW/CFO</span></div>
+    <div class="titlebar">
+      <div>
+        <h1 id="ttl">Anotações corrigidas</h1>
+        <div class="sub" id="sub">O que o colega anotou, conferido com a FI</div>
+      </div>
+      <button class="iconbtn" id="theme" title="Alternar tema" aria-label="Alternar tema">◐</button>
+    </div>
+    <div class="chips" id="chips"></div>
+  </div>
+</header>
+
+<main>
+  <section id="tab-notas"></section>
+  <section id="tab-obj" hidden></section>
+  <section id="tab-disc" hidden></section>
+  <section id="tab-prova" hidden></section>
+</main>
+
+<nav class="tabs" id="tabs" role="tablist"></nav>
+
+<script>
+/* ============ DADOS ============ */
+var NOTAS = [
+{n:1, grp:"bordo", t:"A bordo", fonte:"FI · OGSA — Pessoal de bordo",
+ orig:"Oficialidade: conjunto de oficiais · Guarnição: conjunto de praças · Tripulação: oficialidade + guarnição · Gente de Bordo: tripulação + comandante",
+ itens:[
+  {v:"fix", k:"Oficialidade", d:"São os Oficiais que servem na OM, <b>exceto o Comandante</b>. Os <b>Guardas-Marinha</b> também fazem parte dela, com as restrições de Praças Especiais."},
+  {v:"ok", k:"Guarnição", d:"As Praças que servem na OM."},
+  {v:"ok", k:"Tripulação", d:"Oficialidade + Guarnição."},
+  {v:"ok", k:"Gente de Bordo", d:"Comandante + Tripulação."}
+ ],
+ deep:"<p>A pegadinha está na Oficialidade: o <b>Comandante não entra na Tripulação</b>, só na Gente de Bordo. E o GM, apesar de ser Praça Especial, conta na <b>Oficialidade</b>, não na Guarnição.</p>"},
+
+{n:2, grp:"bordo", t:"Apresentação e representação", fonte:"FI · OGSA — Representação · Deveres dos Comandantes · Apresentação de Oficiais",
+ orig:"comandante ou Oficial: julga ou pune · representação respeitosa: falada ou escrita · ato de superior: ilegal ou ofensivo",
+ itens:[
+  {v:"fix", k:"“Comandante ou Oficial: julga ou pune”", d:"Quem <b>decide</b> sobre as partes ou apresentações que lhe forem endereçadas é o <b>Comandante</b>, que encaminha à autoridade superior as que se referirem a seus próprios atos. <b>Impor penas disciplinares é atribuição exclusiva do Comandante</b>; o Oficial só pune quando está <b>no exercício de Comando</b>."},
+  {v:"ok", k:"Representação respeitosa, falada ou escrita", d:"Isso: <b>verbalmente ou por escrito</b>, sempre em termos respeitosos."},
+  {v:"ok", k:"Ato de superior ilegal ou ofensivo", d:"É o motivo que permite a representação."},
+  {v:"add", k:"O caminho da representação", d:"1) Ao próprio superior. 2) Se ele não atender, ao <b>Comandante da OM em que serve o superior</b>, pedida a devida permissão, <b>que não lhe poderá ser negada</b>. 3) Se o ato for do próprio Comandante, à <b>autoridade imediatamente superior</b>. <b>Representações coletivas são proibidas.</b> O Comandante encaminha em até <b>8 dias</b>; se houver insulto, ofensa ou injúria, <b>não encaminha e pune o autor</b>."},
+  {v:"add", k:"A apresentação propriamente dita", d:"Na OM nova, o Oficial se apresenta em <b>24 horas</b>, contadas do desligamento ou da chegada ao local. Dirige-se antes ao <b>Oficial de Serviço e ao Imediato</b> e depois é conduzido ao <b>Comandante</b>; apresenta-se também aos Órgãos de Distribuição de Pessoal e, se a OM for subordinada a uma Força, ao Comandante da Força."}
+ ],
+ deep:"<p>Não misture os dois: <b>apresentação</b> é a chegada à OM (prazo de 24 h); <b>representação</b> é a reclamação contra ato de superior.</p>"},
+
+{n:3, grp:"servico", t:"Serviços", fonte:"FI · O Oficial de Serviço",
+ orig:"serviço de Estado: superior a 6 horas e menor de 24h → Oficial · Serviço de quarto: igual ou inferior a 6 horas · contramestre de serviço: representa o oficial de serviço · Oficial Superior de Pernoite: na ausência do comandante e do imediato → oficial superior da OM → concorre ao serviço de OSP",
+ itens:[
+  {v:"fix", k:"Serviço de Estado", d:"Período <b>superior a seis horas</b>, <b>não podendo ultrapassar vinte e quatro horas</b>. “Menor de 24 h” está errado: 24 h exatas ainda é Serviço de Estado."},
+  {v:"add", k:"Serviço por Quartos", d:"O “igual ou inferior a seis horas” está certo. Faltou: cada período se chama <b>quarto</b>, a duração é fixada pelo <b>COMIMSUP</b> e não pode ser inferior a <b>2 h em navio em viagem</b> nem a <b>4 h nas demais circunstâncias</b>."},
+  {v:"add", k:"Contramestre de Serviço", d:"Não é sempre. Pela FI, ele representa o Oficial de Serviço no posto <b>durante as refeições</b>, quando em Serviço de Estado. Antes de o Oficial se recolher após o silêncio, recebe dele as <b>instruções para o serviço noturno</b> (o resumo da turma diz que ele também o representa nesse período). Nas Divisões com só dois Oficiais, <b>responde pelo serviço do silêncio à alvorada</b>."},
+  {v:"add", k:"Oficial Superior de Pernoite (OSP)", d:"Os <b>Oficiais Superiores</b> concorrem a esse serviço, com a responsabilidade de, <b>fora do expediente</b> e na ausência do Comandante e do Imediato, <b>supervisionar o serviço e as demais atividades da OM</b>. Pode baixar à terra <b>depois</b> do Comandante e do Imediato, avisando o Chefe da Divisão de Serviço de onde pode ser encontrado."}
+ ],
+ deep:"<p><b>Serviço de Oficiais</b> é toda atribuição dada pelo Comandante da OM a determinado Oficial, por período limitado de tempo. O <b>Oficial de Serviço</b> vela pela segurança, pela manutenção da disciplina e pelo cumprimento da rotina da OM.</p><p>No Serviço de Estado ele tem <b>repouso relativo</b> (Sala de Estado ou Praça d’Armas) entre a volta a exercícios e o silêncio, e <b>repouso completo</b> do silêncio à alvorada, mas continua responsável e acorda se for chamado.</p>"},
+
+{n:4, grp:"forcas", t:"Navios (e a questão 17)", fonte:"FI · OGSA — Classificação de navios",
+ orig:"Navio Capitânia: alojar comandante da força e Estado-Maior · Capitão de Bandeira: título do comandante do navio capitânia · Navio solto: navio da armada que não pertence a uma Força Naval · Navio Escoteiro: navio da Armada que cumpre isoladamente uma missão",
+ itens:[
+  {v:"ok", k:"Navio Capitânia", d:"Aloja <b>ou está indicado para alojar</b> o Comandante da Força e seu Estado-Maior."},
+  {v:"ok", k:"Capitão de Bandeira", d:"Título do <b>Comandante do navio</b> Capitânia. Não é título do Comandante da Força."},
+  {v:"ok", k:"Navio Solto", d:"Não pertence a uma Força Naval."},
+  {v:"ok", k:"Navio Escoteiro", d:"Designado para cumprir <b>isoladamente</b> uma missão."}
+ ],
+ deep:"<p>Os navios são classificados em <b>quatro categorias</b> (1ª, 2ª, 3ª e 4ª classe) segundo tipo, porte, armamento e, eventualmente, a missão. No Capitânia, o Oficial de Quarto faz os sinais que o <b>Comandante da Força</b> ordenar.</p>"},
+
+{n:5, grp:"om", t:"OM de terra", fonte:"FI · OGSA — Organização",
+ orig:"Ato de Criação · Regulamento · Regimento Interno · TMFT (sem definições)",
+ itens:[
+  {v:"add", k:"Ato de Criação", d:"Especifica o <b>propósito</b>, a <b>subordinação</b>, a <b>sede</b>, o <b>posto do Comandante</b> e a constituição de um núcleo de implantação, quando necessário."},
+  {v:"add", k:"Regulamento", d:"Ato administrativo que <b>complementa o Ato de Criação</b>; permite conhecer, <b>em âmbito geral</b>, a missão, a organização, a estrutura e outros dados de interesse."},
+  {v:"add", k:"Regimento Interno", d:"Ato administrativo que <b>complementa o Regulamento</b>; disciplina, <b>em âmbito interno</b>, todas as atividades rotineiras da OM."},
+  {v:"fix", k:"TMFT", d:"Não é um dos três documentos fundamentais. A <b>Tabela Mestra da Força de Trabalho</b> é onde se fixam os <b>cargos dos Oficiais</b>; substitui a antiga Tabela de Lotação, que estabelece o efetivo de cada OM por postos, graduações e especialidades. Vale para qualquer OM."}
+ ],
+ deep:"<p>Guarde a cadeia <b>Ato de Criação → Regulamento → Regimento Interno</b>: cada um complementa o anterior.</p>"},
+
+{n:6, grp:"om", t:"OM operativa", fonte:"FI · OGSA — Organização · resumo da turma",
+ orig:"Ato de incorporação · Organização Administrativa · Organização de combate · TMFT",
+ itens:[
+  {v:"ok", k:"Ato de Incorporação", d:"Especifica propósito, subordinação, sede, posto do Comandante e núcleo de implantação. Esse item vem do resumo da turma; a FI descreve a OA e a OC."},
+  {v:"add", k:"Organização Administrativa (OA)", d:"Rege as atividades administrativas e é elaborada <b>com base na Organização de Combate</b>, para que trabalhem juntos nas fainas os que trabalharão juntos em combate. Trata de: tarefas e atribuições por setor, pessoal por setor, incumbências das Praças, material, distribuição do pessoal pelos serviços e postos, fainas comuns e de emergência, e rotinas."},
+  {v:"add", k:"Organização de Combate (OC)", d:"Rege a <b>preparação para o combate</b> e a <b>conduta durante ele</b>: localizações e atribuições de todo o pessoal em combate e em emergências."},
+  {v:"fix", k:"TMFT", d:"Mesma correção da OM de terra: não é documento de estruturação; é onde se fixam os cargos."}
+ ],
+ deep:""},
+
+{n:7, grp:"rumb", t:"Andainas (questão 9)", fonte:"FI · RUMB — Conceitos básicos",
+ orig:"Conjunto de peças de uniformes previstas no RUMB que os militares e as OM devem usar",
+ itens:[
+  {v:"fix", k:"Definição", d:"Conjunto de peças de uniformes, previstas no RUMB, que os militares <b>ou</b> as OM <b>deverão dispor, em condições de uso</b>, para o exercício de suas funções e atividades. O verbo é <b>dispor</b> (ter disponível), não “usar”."},
+  {v:"add", k:"O que mais cai", d:"Quem recebe uniformes às custas da Marinha repõe <b>por conta própria</b> as peças perdidas por acidente de serviço, extravio ou desgaste fora do normal. As <b>inspeções de uniformes</b> de Cabos, Marinheiros e Soldados verificam se a andaina está <b>em bom estado e devidamente marcada</b>. A <b>Etapa de Fardamento</b> é o crédito anual em dinheiro, calculado a partir das peças da andaina."}
+ ],
+ deep:""},
+
+{n:8, grp:"servico", t:"Tempo de serviço (questão 12)", fonte:"FI · Organização dos serviços",
+ orig:"Folha anterior (Serviços)",
+ itens:[
+  {v:"add", k:"Serviço no porto e em OM de terra", d:"Cada Divisão de Serviço fica <b>24 horas</b>, começando às <b>12 h</b>; nas <b>rotinas de domingo</b>, às <b>08 h</b>."},
+  {v:"add", k:"Número de Divisões de Serviço", d:"No porto e em terra, <b>de 4 a 8</b>, por ato do <b>COMIMSUP</b>. Em viagem, <b>de 3 a 6</b>, fixado pelo <b>Comandante</b>; em cada comissão o serviço começa pela Primeira Divisão."},
+  {v:"add", k:"Outros tempos", d:"CT com <b>mais de 6 anos de posto</b> pode ser dispensado da escala (passa à escala de OSP). GM ou Mestre de quarto em travessias <b>maiores de 12 h</b>. Navio que fundear, amarrar ou atracar por <b>menos de 24 h</b> pode manter o regime de viagem, a critério do Comandante."}
+ ],
+ deep:""},
+
+{n:9, grp:"forcas", t:"Armada, Força, Esquadra, Força Naval e Força-Tarefa (questão 13)", fonte:"FI · OGSA — Conceituação das Forças",
+ orig:"Armada: totalidade de navios, meios aéreos e de fuzileiros · Força: parcela da Armada, sob comando único, fins operativos ou adm · Esquadra: conjunto de forças e navios soltos sob comando único · Força Naval: navios, fins adm (divisões e esquadrões) · Força-Tarefa: missão · Armada → Força → Esquadra → Força Naval",
+ itens:[
+  {v:"add", k:"Armada", d:"Faltou o final: navios, meios aéreos e de fuzileiros <b>destinados ao serviço naval, pertencentes ao Estado e incorporados à Marinha do Brasil</b>."},
+  {v:"ok", k:"Força", d:"Parcela da Armada, sob Comando único, para fins operativos <b>ou</b> administrativos."},
+  {v:"add", k:"Esquadra", d:"Conjunto de Forças e navios soltos, sob Comando único, <b>para fins administrativos</b>. O Comando em Chefe de Esquadra compete ao <b>Vice-Almirante</b>."},
+  {v:"add", k:"Força Naval", d:"Constituída por navios, para fins administrativos. Pode ser denominada de, ou subdividida em, <b>Flotilhas, Divisões, Esquadrões ou Grupamentos</b>."},
+  {v:"add", k:"Força-Tarefa", d:"Constituída para a <b>condução de operações navais em cumprimento a determinada missão</b>. Recebe o nome dado pela autoridade que ordenar sua constituição e se subdivide em <b>Grupos-Tarefa, Unidades-Tarefa e Elementos-Tarefa</b>."},
+  {v:"fix", k:"Armada → Força → Esquadra → Força Naval", d:"A ordem está trocada. A <b>Esquadra reúne Forças</b> (e navios soltos), então fica <b>acima</b> das Forças que a compõem, não abaixo. E a <b>Força Naval é um tipo de Força</b>, a constituída por navios. Se for montar uma cadeia: <b>Armada → Esquadra → Forças que a compõem (ex.: Força Naval) → Flotilhas, Divisões, Esquadrões ou Grupamentos</b>."}
+ ],
+ deep:"<p>Existem ainda a <b>Força Aeronaval</b> (unidades aéreas, ou navios e unidades aéreas; subdivide-se em Grupos) e a <b>Força de Fuzileiros Navais</b> (subdivide-se em Divisões e Tropas). Todas são para fins administrativos. Só a Força-Tarefa é montada para uma missão.</p>"},
+
+{n:10, grp:"servico", t:"Responsabilidades do Oficial de Serviço (questão 14)", fonte:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ orig:"Permanecer no posto · Tem autoridade de permitir que se ausentem temporariamente · Provará a amostra de rancho",
+ itens:[
+  {v:"ok", k:"Permanecer no posto", d:"No posto determinado pela organização da OM. Para se afastar temporariamente, precisa ser substituído por Oficial capacitado, <b>com conhecimento do Comandante ou do Imediato</b> (salvo força maior)."},
+  {v:"ok", k:"Permitir ausências temporárias", d:"De Oficiais e Praças de serviço, <b>por motivo justificado</b>. Pode delegar essa autoridade ao <b>Oficial Ajudante</b>."},
+  {v:"ok", k:"Provar a amostra do rancho", d:"<b>Antes de mandar distribuí-lo.</b> Também inspeciona as cobertas de rancho antes das refeições, e as cobertas e a cozinha antes do silêncio."},
+  {v:"add", k:"O núcleo que mais cai", d:"Ele é o <b>representante do Comandante</b>. Responde pelo <b>exato cumprimento da rotina de bordo</b>, pela execução da <b>Organização Administrativa ou Regimento Interno</b>, pelo asseio e aspecto marinheiro da OM e pela <b>correção dos uniformes do pessoal, especialmente dos licenciados</b>. Se houver risco à segurança, <b>manda participar ao Comandante a necessidade de sua presença</b>."}
+ ],
+ deep:""},
+
+{n:11, grp:"servico", t:"O que o Oficial de Serviço pode ou não fazer (questão 15)", fonte:"FI · O Oficial de Serviço",
+ orig:"Expressamente proibido sentar-se",
+ itens:[
+  {v:"add", k:"Proibido sentar-se", d:"Certo, e a frase continua: é proibido sentar-se, <b>bem como ocupar-se em leituras, conversas ou outros assuntos não ligados ao serviço</b>."},
+  {v:"add", k:"Outras proibições", d:"Não ordena faina ou formatura na presença do Comandante ou do Imediato <b>sem pedir licença</b>. Não deixa o serviço <b>sem ser rendido</b>. Não permite armamento portátil sem sua autorização nem paiol de munição aberto sem sua ordem ou ciência. Não deixa embarcação largar sem sua licença. Não permite luzes extraordinárias."},
+  {v:"add", k:"O que ele pode", d:"Tomar providências imediatas em imprevistos, e responde por elas; se o Imediato intervier, a responsabilidade passa a ele. Autorizar o pessoal a ficar abrigado em mau tempo. Inspecionar o que embarca e desembarca. Dirigir as fainas fora do expediente."}
+ ],
+ deep:""},
+
+{n:12, grp:"servico", t:"Escala de serviço com poucos Oficiais (questão 16)", fonte:"FI · Organização dos serviços",
+ orig:"Nos pequenos navios cujo número de Oficiais, excluídos o comandante e o imediato, for inferior a 4, o serviço será regulado por instruções especiais do COMIMSUP. Se for menor que 2 o imediato assume.",
+ itens:[
+  {v:"ok", k:"Menos de 4 Oficiais, sem contar Comandante e Imediato", d:"Serviço regulado por <b>instruções especiais do COMIMSUP</b>. Vale para pequenos navios <b>ou OM</b>."},
+  {v:"fix", k:"“Se for menor que 2 o Imediato assume”", d:"Errado em dois pontos. É quando o número de Oficiais fica <b>ocasionalmente reduzido a dois</b> (não “menor que 2”), e o Imediato <b>entra na Escala de Serviço</b> (não “assume”), desde que seja <b>Oficial Intermediário ou Subalterno</b>. Fica na escala até ser removida a anormalidade."},
+  {v:"add", k:"Divisão com dois Oficiais ou menos", d:"Faz-se o <b>serviço de Estado</b>. Com dois Oficiais, eles se revezam entre a alvorada e o silêncio; do silêncio à alvorada responde o <b>Contramestre de Serviço</b>."},
+  {v:"add", k:"Em viagem", d:"Se o navio, <b>incluindo o Imediato</b>, só tiver dois Oficiais, podem entrar na escala de Oficial de Quarto os <b>Guardas-Marinha</b> e, na falta deles, o <b>Mestre</b>, em travessias <b>maiores de 12 h</b>, desde que qualificados."}
+ ],
+ deep:""},
+
+{n:13, grp:"om", t:"OGSA", fonte:"FI · Cap. 2 — OGSA",
+ orig:"Disposições fundamentais relativas à organização das forças navais e demais Estabelecimentos da Marinha, bem como aquelas relacionadas com o pessoal, seus deveres e serviços",
+ itens:[
+  {v:"add", k:"Propósito", d:"Faltou o verbo que abre a frase: a OGSA tem como propósito <b>consolidar</b> as disposições fundamentais relativas à organização das Forças Navais e demais Estabelecimentos da Marinha, bem como aquelas relacionadas com o pessoal, seus deveres e serviços."},
+  {v:"add", k:"O que mais a FI diz", d:"É documento normativo <b>essencial</b> para as atividades diárias a bordo; seu <b>pleno conhecimento é obrigatório</b> para todos que servem à Marinha; preserva os valores das tradições navais. Tem <b>nove títulos</b>: Forças e navios; Organização; Normas sobre pessoal; Deveres do pessoal; Deveres dos Comandantes; Deveres dos Oficiais em outros cargos; Serviços de Oficiais; Serviços de Praças; Assuntos diversos."}
+ ],
+ deep:"<p>Não confunda com o <b>Estatuto dos Militares</b>, que regula a situação, obrigações, deveres, direitos e prerrogativas dos membros das Forças Armadas.</p>"},
+
+{n:14, grp:"servico", t:"Quem concorre a cada escala (e a questão 18)", fonte:"FI · Organização dos serviços · Oficial Superior de Pernoite",
+ orig:"OSP (Oficial Superior) → OSE (Oficial Intermediário ou Subalterno) · Imediato entra em serviço: número de Oficiais reduzido a dois · (18) OSP: na ausência do comandante e do imediato supervisiona o serviço e as demais atividades",
+ itens:[
+  {v:"fix", k:"“OSE”", d:"A FI não usa a sigla OSE. O certo: <b>concorrem às Escalas de Serviço os Oficiais Intermediários e Subalternos</b> (o Comandante e o Imediato normalmente não concorrem), e os <b>Oficiais Superiores</b> concorrem ao serviço de <b>OSP</b>. O serviço dos Intermediários e Subalternos é o de <b>Oficial de Serviço</b>; em viagem, na estação de controle da manobra, ele se chama <b>Oficial de Quarto</b>."},
+  {v:"add", k:"Imediato entra na escala", d:"O “reduzido a dois” está certo. Faltou a condição: ele precisa ser <b>Oficial Intermediário ou Subalterno</b>, e só fica na escala até ser removida a anormalidade."},
+  {v:"ok", k:"(18) OSP", d:"Isso, e sempre <b>fora do expediente</b>. Veja também o cartão de Serviços."}
+ ],
+ deep:""},
+
+{n:15, grp:"servico", t:"Livro de Quarto", fonte:"FI · Livro de Quarto · Organização Básica das OM",
+ orig:"O OSE registra e assina logo após a passagem de serviço",
+ itens:[
+  {v:"fix", k:"Quem registra", d:"É o <b>Oficial de Serviço</b> (não “OSE”). Ele registra, obedecendo às instruções, <b>as condições e ocorrências do seu serviço</b>."},
+  {v:"ok", k:"Quando assina", d:"<b>Logo após a passagem do serviço.</b>"},
+  {v:"add", k:"Aprofundando", d:"O livro fornece os elementos da <b>passagem de serviço entre Oficiais</b> e mantém um <b>registro cronológico</b> dos fatos de cada serviço. Em acidente com <b>lesões ou morte</b>, o Oficial de Serviço manda lavrar <b>imediatamente o Termo</b>. Não confunda com o <b>Livro de Portaló</b> (controle do pessoal municiado) nem com o <b>Livro de Ordens para a noite</b>, do Comandante."}
+ ],
+ deep:""},
+
+{n:16, grp:"rumb", t:"RUMB (e a questão 21)", fonte:"FI · RUMB",
+ orig:"RUMB: regula uso e posse das vestimentas · Caracterizar: distinguir postos e graduações · Corpo e quadro: finalidade · CEUM: órgão que assessora o CM sobre uniformes · (21) finalidade: caracterizar e distinguir postos e graduações / corpos e quadros",
+ itens:[
+  {v:"fix", k:"Propósito do RUMB", d:"Incompleto: o RUMB tem por propósito <b>estabelecer os uniformes da MB e regular a sua especificação, uso e posse</b>. Faltaram “estabelecer” e “especificação”, e o termo é <b>uniformes</b>, não vestimentas."},
+  {v:"add", k:"Finalidade dos uniformes (21)", d:"<b>Caracterizar os militares da MB</b>, permitindo, <b>à primeira vista</b>, distinguir os seus <b>postos ou graduações</b>, bem como os <b>Corpos e Quadros</b> a que pertencem. A pronta identificação visa <b>facilitar o exercício da autoridade</b> atribuída por lei a cada militar."},
+  {v:"ok", k:"CEUM", d:"Comissão para Estudos dos Uniformes da Marinha: <b>órgão colegiado</b> que assessora o Comandante da Marinha e <b>mantém o RUMB atualizado</b>. A grafia é “assessora”."},
+  {v:"add", k:"Volumes", d:"Três. <b>I</b>: Normas Gerais e Básicas, aprovado pelo <b>Comandante da Marinha</b>. <b>II</b>: Normas Complementares e uniformes especiais. <b>III</b>: Especificações das peças. II e III são aprovados pelo <b>Secretário-Geral da Marinha</b>."}
+ ],
+ deep:""},
+
+{n:17, grp:"rumb", t:"Autoridades para o uniforme do dia", fonte:"FI · RUMB · OGSA — Deveres dos Comandantes",
+ orig:"Comandante dos Distritos Navais · Comandante mais antigo presente · Comandante mais antigo presente embarcado",
+ itens:[
+  {v:"out", k:"A lista de autoridades", d:"A FI não traz essa lista. Ela diz apenas que os uniformes são usados <b>conforme estabelecido pelas autoridades de cada área ou OM</b> e de acordo com o uso previsto no RUMB. Se o instrutor passou a lista em aula, estude como está anotado."},
+  {v:"add", k:"Os termos estão na FI", d:"<b>COMAP</b> (Comandante Mais Antigo Presente): o Oficial de maior antiguidade, de qualquer Corpo ou Quadro, entre os que exercem Comando ou Direção de OM em um determinado local. <b>COMAPEM</b> (… Embarcado): o Comandante mais antigo entre Forças ou navios que se encontrem acidentalmente <b>no mesmo porto ou ancoradouro</b>."}
+ ],
+ deep:""},
+
+{n:18, grp:"rumb", t:"Numeração dos uniformes", fonte:"FI · RUMB · Cerimonial — Datas festivas",
+ orig:"6.4 cinza / 5.5 branco / 5.3 branco formatura / 4.3 gala",
+ itens:[
+  {v:"out", k:"Números dos uniformes", d:"A FI não numera os uniformes, então não dá para conferir por ela. Se veio da aula, decore como anotado e confira no RUMB. O que a FI cita: celular visível só nos uniformes <b>cinza, bege e camuflado</b> (para Oficiais de Serviço e Oficiais de saúde); no dia <b>11 de junho</b>, o uniforme do dia é do grupo <b>alexandrino</b>."}
+ ],
+ deep:""},
+
+{n:19, grp:"cortesia", t:"Sinais de respeito entre militares (questão 19)", fonte:"FI · Cerimonial — Normas de cortesia e respeito",
+ orig:"(sem anotação)",
+ itens:[
+  {v:"add", k:"Continência individual", d:"É <b>prova de respeito e cortesia</b> que o militar é <b>obrigado</b> a prestar ao superior, e o superior <b>não pode dispensá-la</b>, salvo quando um ou outro estiver: em faina ou serviço que não possa ser interrompido; em postos de combate; praticando esportes; sentado à mesa de rancho; remando ou dirigindo viatura."},
+  {v:"add", k:"Quem não faz continência", d:"O militar de sentinela armado de fuzil (ou arma que impeça o movimento da mão direita); fazendo parte de tropa armada; em postos de continência ou de Parada; impossibilitado de mover a mão direita; ou integrando formatura comandada. Nesse último caso, faz continência em honra à Bandeira, ao Hino Nacional quando não é cantado, ou quando quem comanda determinar."},
+  {v:"add", k:"Retribuir e cumprimentar", d:"Todo militar, da ativa ou inativo, <b>deve retribuir</b> a continência: uniformizado, com continência individual; em trajes civis, com continência, movimento de cabeça, cumprimento verbal ou descobrindo-se. O <b>aperto de mão</b> é concessão do superior: o mais moderno não estende a mão primeiro, mas não pode recusar. A <b>continência vem antes</b> do aperto de mão. Se o superior fizer uma saudação verbal, responde-se com saudação análoga."},
+  {v:"add", k:"Mais antigo e mais moderno", d:"Em embarcação miúda ou viatura, o mais antigo <b>embarca por último e desembarca primeiro</b> (“Com licença” → “Está quem manda”; “Salta quem pode”). Em corredores e escadas, o mais antigo vai à frente, salvo em visitas. Nos navios, a posição de sentido pode virar posição “firme”. Ao se dirigir ao superior, por fala ou por escrito, usa-se sempre <b>expressões respeitosas</b>."}
+ ],
+ deep:"<p>Essas regras estão no capítulo de <b>Cerimonial</b> da FI, que segue o <b>RCont</b> (Regulamento de Continências, Honras, Sinais de Respeito e Cerimonial Militar das Forças Armadas).</p>"},
+
+{n:20, grp:"servico", t:"Passagem de serviço do Oficial de Quarto (questão 20)", fonte:"FI · O Oficial de Quarto · Assunção e rendição",
+ orig:"(como é?)",
+ itens:[
+  {v:"add", k:"Onde e diante de quem", d:"Na <b>estação de controle da manobra, perante o Comandante</b>. Se o Comandante não estiver presente, quem passa o serviço <b>apresenta-se a ele</b>, participando sua rendição."},
+  {v:"add", k:"Quando não pode passar", d:"O Oficial de Quarto <b>não passa o serviço antes de terminar manobra ou evolução</b> iniciada sob sua direção."},
+  {v:"add", k:"Do que se inteira ao entrar de quarto", d:"Além do exigido em qualquer serviço: <b>situação tática</b>, <b>posição do navio</b>, <b>rumo a seguir</b>, <b>regime de máquinas</b> e <b>posição relativa dos demais navios</b>, principalmente do Capitânia e do Guia se estiver em formatura. Entre o pôr e o nascer do sol, também o <b>Livro de Ordens para a noite</b> do Comandante."},
+  {v:"add", k:"Regra de qualquer passagem", d:"Quem <b>passa</b> o serviço responde por erro ou omissão. O Oficial de Serviço passa o serviço <b>na presença do Comandante</b> e depois os Oficiais se apresentam ao <b>Imediato</b>. Ninguém deixa o serviço sem ser regularmente rendido."}
+ ],
+ deep:""},
+
+{n:21, grp:"servico", t:"Serviço de praças em viagem e o “Oficial de Portaló”", fonte:"FI · Serviço de Praças · Organização dos serviços · Honras de portaló",
+ orig:"Suboficiais e sargentos: distribuídos por quartos de serviço, em número igual ao de divisões de oficiais · Cabos e marinheiros: três quartos · Oficial: em viagem chama-se oficial de quarto e quando o navio fundeia passa a ser oficial de portaló",
+ itens:[
+  {v:"ok", k:"Suboficiais e Sargentos", d:"Em viagem, por <b>Quartos de Serviço</b> em número igual ao das Divisões de Oficiais. No porto, por <b>Divisões de Serviço</b>, sempre que possível em número igual ao das Divisões de Oficiais."},
+  {v:"ok", k:"Cabos e Marinheiros", d:"<b>Três Quartos de Serviço</b>, no porto e em viagem."},
+  {v:"ok", k:"Oficial de Quarto", d:"Em regime de viagem, na estação de controle da manobra, o Oficial de Serviço chama-se <b>Oficial de Quarto</b>."},
+  {v:"out", k:"“Oficial de Portaló”", d:"Esse nome não aparece na FI. O que ela diz: o regime de viagem termina na hora determinada <b>ou no fim do quarto em que o navio fundear, amarrar ou atracar</b>, e volta o serviço de porto com o <b>Oficial de Serviço</b>. Se o navio ficar parado <b>menos de 24 h</b>, o regime de viagem pode continuar, a critério do Comandante. No porto, é o Oficial de Serviço quem recebe e despede autoridades no portaló entre o silêncio e o hasteamento da Bandeira."}
+ ],
+ deep:""},
+
+{n:22, grp:"om", t:"Órgãos colegiados", fonte:"FI · RUMB · Folha de Avaliação de Oficiais",
+ orig:"CAL = Conselho de Almirantes · CPO = Comissão de Promoções de Oficiais · CEUM = Comissão para Estudos dos Uniformes da Marinha",
+ itens:[
+  {v:"ok", k:"CEUM", d:"Na FI: <b>órgão colegiado</b> que assessora o Comandante da Marinha e mantém o RUMB atualizado."},
+  {v:"ok", k:"CPO", d:"Aparece na FI no capítulo da Folha de Avaliação de Oficiais: usa o <b>Mapa de Avaliação de Oficiais</b> nos processos seletivos que realiza."},
+  {v:"out", k:"CAL", d:"A FI não menciona. Se veio da aula, fica como anotado."}
+ ],
+ deep:""},
+
+{n:23, grp:"rumb", t:"Insígnias e distintivos", fonte:"FI · RUMB — Insígnias · capítulo complementar do RUMB",
+ orig:"Comando: estrela dourada (quando é comandante) e prata (quando já foi) · Direção: leme dourado (quando é diretor) e prata (quando já foi) · Comando e Direção: (quando é comandante e diretor) e prata (quando já foi)",
+ itens:[
+  {v:"fix", k:"Nome certo", d:"Estrela e leme são <b>distintivos</b>, não insígnias. Pela FI, <b>insígnias</b> indicam posto, corpo e quadro (Oficiais) ou graduação e especialidade (Praças), e são compostas por <b>galões e divisas</b> mais <b>distintivos</b>. Os <b>distintivos</b> indicam corpos, quadros e especialidades; <b>situações funcionais especiais</b> (é aqui que entram comando e direção); alguns cursos; e destaques militares."},
+  {v:"out", k:"Estrela, leme, dourado e prateado", d:"A FI não descreve esses símbolos, então não dá para conferir por ela. A linha de “Comando e Direção” ficou sem o símbolo; confira com o instrutor antes de decorar."},
+  {v:"add", k:"O que a FI cobra de insígnias", d:"Nas dos <b>Oficiais</b>: <b>galões</b> (posto) mais <b>distintivos</b> (Corpo e Quadro). Ficam nos ombros, punhos, golas, braços, japona, gorro e passadores. <b>Aprendizes-Marinheiros, Marinheiros-Recrutas e Soldados-Recrutas não usam insígnias.</b>"}
+ ],
+ deep:""}
+];
+/* Nas objetivas, a alternativa correta vem primeiro (r:0) só aqui no código:
+   a ordem é sorteada a cada tentativa. */
+var OBJ = [
+/* ---- Bordo e apresentação ---- */
+{grp:"bordo",tema:"Oficialidade",src:"FI · OGSA — Pessoal de bordo",
+ q:"Segundo a OGSA, a Oficialidade de uma OM é constituída:",
+ o:["pelos Oficiais que nela servem, exceto o Comandante","por todos os Oficiais que nela servem, inclusive o Comandante","pelos Oficiais e pelas Praças Especiais, inclusive o Comandante","pelo Comandante, pelo Imediato e pelos Chefes de Departamento"],r:0,
+ why:"Oficialidade são os Oficiais que servem na OM, <b>exceto o Comandante</b>. O Comandante só aparece na <b>Gente de Bordo</b> (Comandante + Tripulação)."},
+{grp:"bordo",tema:"Guardas-Marinha",src:"FI · OGSA — Pessoal de bordo",
+ q:"Os Guardas-Marinha que servem em uma OM:",
+ o:["fazem parte da Oficialidade, com as restrições inerentes à sua situação de Praças Especiais","fazem parte da Guarnição, por serem Praças","não fazem parte da Tripulação","fazem parte da Gente de Bordo, mas não da Tripulação"],r:0,
+ why:"São Praças Especiais, mas a OGSA os coloca na <b>Oficialidade</b>, com restrições. Logo, também estão na Tripulação e na Gente de Bordo."},
+{grp:"bordo",tema:"Gente de Bordo",src:"FI · OGSA — Pessoal de bordo",
+ q:"A Gente de Bordo de uma OM é constituída:",
+ o:["pelo Comandante e sua Tripulação","pela Oficialidade e pela Guarnição","pelas Praças que servem na OM","pelo Comandante, pelo Imediato e pelo Oficial de Serviço"],r:0,
+ why:"Gente de Bordo = <b>Comandante + Tripulação</b>. Oficialidade + Guarnição é a Tripulação; só as Praças são a Guarnição."},
+{grp:"bordo",tema:"Representação",src:"FI · OGSA — Representação",
+ q:"O subordinado que considerar ilegal ou ofensivo um ato de superior:",
+ o:["pode dirigir-lhe representação respeitosa, verbal ou por escrito","deve representar diretamente ao Comandante da Força","pode reunir-se com outros subordinados para uma representação coletiva","só pode representar por escrito, com cópia ao COMIMSUP"],r:0,
+ why:"A representação vai primeiro <b>ao próprio superior</b>, verbalmente ou por escrito, em termos respeitosos. Representações <b>coletivas são proibidas</b>."},
+{grp:"bordo",tema:"Representação",src:"FI · OGSA — Representação",
+ q:"Não sendo atendida a representação feita ao superior, o subordinado poderá representar ao Comandante da OM em que servir o superior:",
+ o:["pedida a devida permissão, que não lhe poderá ser negada","sem necessidade de pedir permissão","somente com autorização escrita do próprio superior","apenas depois de decorridos oito dias"],r:0,
+ why:"Texto da OGSA: “pedida a devida permissão, que não lhe poderá ser negada”. Se o ato for do próprio Comandante, a representação vai à <b>autoridade imediatamente superior</b>."},
+{grp:"bordo",tema:"Representação",src:"FI · OGSA — Representação",
+ q:"Se a representação, parte ou requerimento contiver insulto, ofensa ou injúria, o Comandante:",
+ o:["não o encaminhará e punirá seu autor","o encaminhará em até oito dias, com sua informação","o devolverá ao autor para correção","o encaminhará ao COMIMSUP para decisão"],r:0,
+ why:"Com insulto, ofensa ou injúria, o documento <b>não é encaminhado</b>, o autor é <b>punido</b> e o papel só serve ao processo que for instaurado. O prazo de <b>oito dias</b> vale para as representações regulares."},
+{grp:"bordo",tema:"Comandante",src:"FI · OGSA — Deveres dos Comandantes",
+ q:"É atribuição exclusiva do Comandante:",
+ o:["impor penas disciplinares, nos termos da legislação em vigor","dar licenças para baixar à terra","distribuir os camarotes e alojamentos","distribuir os Oficiais pelas Divisões de Serviço"],r:0,
+ why:"As outras três podem ser <b>delegadas</b> ao Imediato ou ao Encarregado do Pessoal. Impor penas disciplinares é exclusiva do Comandante (os Oficiais só punem no exercício de Comando)."},
+{grp:"bordo",tema:"Representação",src:"FI · OGSA — Representação",
+ q:"Representações, partes ou requerimentos dirigidos a autoridades superiores devem ser encaminhados pelo Comandante, com sua informação, antes de decorrido o prazo de:",
+ o:["oito dias","vinte e quatro horas","quinze dias","um mês"],r:0,
+ why:"<b>Oito dias</b> desde o recebimento. Vinte e quatro horas é o prazo de apresentação do Oficial; um mês, o do Relatório de Assunção de Comando."},
+{grp:"bordo",tema:"Apresentação",src:"FI · OGSA — Apresentação de Oficiais",
+ q:"Ao se apresentar na OM para a qual foi designado, o Oficial dirige-se:",
+ o:["ao Oficial de Serviço e ao Imediato, para depois ser conduzido ao Comandante","diretamente ao Comandante, sem intermediários","ao Chefe de Departamento, que o apresenta ao Imediato","ao COMIMSUP, antes de se apresentar na OM"],r:0,
+ why:"Ele se apresenta ao Comandante, mas dirigindo-se <b>sempre antes ao Oficial de Serviço e ao Imediato</b>. Prazo: <b>24 horas</b> do desligamento ou da chegada ao local."},
+
+/* ---- Serviço ---- */
+{grp:"servico",tema:"Serviço de Estado",src:"FI · O Oficial de Serviço",
+ q:"Serviço de Estado é o executado por período:",
+ o:["superior a seis horas, não podendo ultrapassar vinte e quatro horas","igual ou inferior a seis horas","de no mínimo quatro e no máximo doze horas","superior a vinte e quatro horas"],r:0,
+ why:"Estado: <b>mais de 6 h, até 24 h</b>. Até 6 h é Serviço por Quartos."},
+{grp:"servico",tema:"Serviço por Quartos",src:"FI · O Oficial de Serviço",
+ q:"Um serviço de exatamente seis horas classifica-se como:",
+ o:["Serviço por Quartos","Serviço de Estado","Serviço de Pernoite","Serviço de Oficial Superior"],r:0,
+ why:"Serviço por Quartos é o de duração <b>igual ou inferior</b> a seis horas. O de Estado começa acima de seis."},
+{grp:"servico",tema:"Quarto",src:"FI · O Oficial de Serviço",
+ q:"A duração de cada quarto é fixada pelo ___ e não pode ser inferior a ___ para navios em viagem.",
+ o:["COMIMSUP · duas horas","Comandante · quatro horas","Imediato · duas horas","COMIMSUP · seis horas"],r:0,
+ why:"Fixada pelo <b>COMIMSUP</b>; mínimo de <b>2 h</b> em viagem e <b>4 h</b> nas demais circunstâncias."},
+{grp:"servico",tema:"Contramestre",src:"FI · O Oficial de Serviço",
+ q:"Em Serviço de Estado, durante as refeições, o Oficial de Serviço far-se-á representar em seu posto pelo:",
+ o:["Contramestre de Serviço","Oficial Ajudante mais antigo","Mestre do navio","Cabo Auxiliar"],r:0,
+ why:"É o <b>Contramestre de Serviço</b>. O Mestre acompanha o pernoite do Comandante; o Cabo Auxiliar responde pelas rotinas perante o Oficial de Serviço."},
+{grp:"servico",tema:"Contramestre",src:"FI · Organização dos serviços",
+ q:"Nas Divisões de Serviço com apenas dois Oficiais, no período do silêncio à alvorada, responde pelo serviço:",
+ o:["o Contramestre de Serviço","o Oficial mais moderno da Divisão","o Imediato","o Oficial Superior de Pernoite"],r:0,
+ why:"Os dois Oficiais se revezam em serviços de Estado entre a alvorada e o silêncio; <b>do silêncio à alvorada</b>, responde o <b>Contramestre de Serviço</b>."},
+{grp:"servico",tema:"OSP",src:"FI · Oficial Superior de Pernoite",
+ q:"O Oficial Superior de Pernoite tem a responsabilidade de:",
+ o:["fora do expediente e na ausência do Comandante e do Imediato, supervisionar o serviço e as demais atividades da OM","substituir o Oficial de Serviço durante as refeições","comandar a OM durante o expediente, na ausência do Comandante","dirigir as honras de portaló entre o silêncio e o hasteamento da Bandeira"],r:0,
+ why:"O OSP atua <b>fora do expediente</b> e <b>na ausência do Comandante e do Imediato</b>. Quem recebe autoridades entre o silêncio e o hasteamento é o <b>Oficial de Serviço</b>."},
+{grp:"servico",tema:"OSP",src:"FI · Oficial Superior de Pernoite",
+ q:"A critério do Comandante, o Oficial Superior de Pernoite poderá baixar à terra:",
+ o:["após o Comandante e o Imediato, mantendo o Chefe da Divisão de Serviço informado de onde poderá ser encontrado","antes do Imediato, desde que avise o Oficial de Serviço","em nenhuma hipótese durante o seu serviço","somente com autorização do COMIMSUP"],r:0,
+ why:"Pode baixar à terra <b>depois</b> do Comandante e do Imediato, deixando o <b>Chefe da Divisão de Serviço</b> informado."},
+{grp:"servico",tema:"Escalas",src:"FI · Organização dos serviços",
+ q:"Concorrem às Escalas de Serviço nos navios no porto e nas OM de terra:",
+ o:["os Oficiais Intermediários e Subalternos da unidade","todos os Oficiais, inclusive o Comandante e o Imediato","somente os Oficiais Superiores","somente os Oficiais do Corpo da Armada"],r:0,
+ why:"<b>Intermediários e Subalternos</b>. Os Superiores concorrem ao serviço de OSP. A restrição ao Corpo da Armada vale para a escala de <b>Oficial de Quarto</b>, em viagem."},
+{grp:"servico",tema:"Escalas",src:"FI · Organização dos serviços",
+ q:"Nos pequenos navios ou OM cujo número de Oficiais, excluídos o Comandante e o Imediato, for inferior a quatro, o serviço será regulado:",
+ o:["por instruções especiais do COMIMSUP","pelo Imediato, que assume o serviço","pelo Regimento Interno, em regime de quartos de duas horas","pelo Comandante, com participação obrigatória dos Guardas-Marinha"],r:0,
+ why:"Texto da FI: <b>instruções especiais do COMIMSUP</b>."},
+{grp:"servico",tema:"Imediato na escala",src:"FI · Organização dos serviços",
+ q:"O Imediato, sendo Oficial Intermediário ou Subalterno, entrará na Escala de Serviço quando o número de Oficiais ficar ocasionalmente reduzido a:",
+ o:["dois","um","três","quatro"],r:0,
+ why:"<b>Reduzido a dois</b>, e ele fica na escala até ser removida a anormalidade. Ele <b>entra na escala</b>; não “assume” o serviço."},
+{grp:"servico",tema:"Serviço de Estado",src:"FI · Organização dos serviços",
+ q:"Quando o número de Oficiais por Divisão de Serviço for igual ou inferior a dois:",
+ o:["far-se-á o serviço de Estado","far-se-á o serviço por quartos de duas horas","o Imediato assume o serviço","o serviço passa ao Oficial Superior de Pernoite"],r:0,
+ why:"Divisão com <b>dois ou menos</b> Oficiais faz <b>serviço de Estado</b>."},
+{grp:"servico",tema:"Horário",src:"FI · Organização dos serviços",
+ q:"Nos navios no porto e nas OM de terra, cada Divisão de Serviço cumpre serviço de vinte e quatro horas, iniciado:",
+ o:["às doze horas, e às oito horas nas rotinas de domingo","às oito horas, e às doze horas nas rotinas de domingo","à meia-noite, em qualquer rotina","no horário fixado pelo Chefe da Divisão de Serviço"],r:0,
+ why:"<b>12 h</b> nos dias normais e <b>08 h</b> nas rotinas de domingo."},
+{grp:"servico",tema:"Responsabilidade",src:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ q:"Todas as alternativas são atribuições do Oficial de Serviço, EXCETO:",
+ o:["impor penas disciplinares ao pessoal de serviço","provar a amostra do rancho antes de mandar distribuí-lo","permitir, por motivo justificado, que Oficiais e Praças de serviço se ausentem temporariamente dos postos","permanecer no posto determinado pela organização da OM"],r:0,
+ why:"Impor penas disciplinares é <b>exclusivo do Comandante</b>. As outras três são deveres ou faculdades do Oficial de Serviço."},
+{grp:"servico",tema:"Conduta",src:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ q:"O Oficial de Serviço, na presença do Comandante ou do Imediato:",
+ o:["não ordenará qualquer faina ou formatura sem lhes pedir licença","ordena fainas e formaturas livremente, por ser o representante do Comandante","passa o serviço automaticamente ao Imediato","apenas registra as fainas no Livro de Quarto"],r:0,
+ why:"Mesmo sendo o representante do Comandante, na presença dele ou do Imediato <b>pede licença</b>. O mesmo vale diante de Almirante ou Comandante de Força, se o seu Comandante não estiver presente."},
+{grp:"servico",tema:"Conduta",src:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ q:"Em ocasião de mau tempo, o Oficial de Serviço:",
+ o:["poderá autorizar que o pessoal de serviço permaneça em local abrigado, de onde possa atender com presteza ao que for ordenado","deve suspender o serviço de sentinelas","deve pedir ao Comandante autorização para recolher o pessoal","deve dobrar o número de pessoal nos postos"],r:0,
+ why:"É uma faculdade dele: <b>local abrigado</b>, desde que o pessoal possa atender com presteza."},
+{grp:"servico",tema:"Responsabilidade",src:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ q:"Em um caso imprevisto que exige providências imediatas, o Imediato intervém e dá ordens. A responsabilidade pelo que for determinado caberá:",
+ o:["ao Imediato","ao Oficial de Serviço","ao Comandante","ao Contramestre de Serviço"],r:0,
+ why:"O Oficial de Serviço cumpre as ordens do Imediato, “<b>a quem caberá a responsabilidade do que determinar</b>”."},
+{grp:"servico",tema:"Proibição",src:"FI · O Oficial de Serviço — Responsabilidades e conduta",
+ q:"Ao Oficial de Serviço é expressamente proibido:",
+ o:["sentar-se, bem como ocupar-se em leituras, conversas ou outros assuntos não ligados ao serviço","afastar-se temporariamente do posto, mesmo substituído por Oficial capacitado","delegar ao Oficial Ajudante a autorização de ausências temporárias","dirigir fainas fora do horário de expediente"],r:0,
+ why:"A proibição literal é sentar-se e ocupar-se de leituras, conversas ou assuntos alheios. Afastar-se é permitido se <b>substituído por Oficial capacitado</b>, com conhecimento do Comandante ou do Imediato; delegar ao Ajudante e dirigir fainas fora do expediente também são previstos."},
+{grp:"servico",tema:"Livro de Quarto",src:"FI · Livro de Quarto",
+ q:"O Livro de Quarto é assinado:",
+ o:["pelo Oficial de Serviço, logo após a passagem do serviço","pelo Imediato, ao fim de cada dia","pelo Comandante, após cada quarto","pelo Contramestre de Serviço, ao término da noite"],r:0,
+ why:"O <b>Oficial de Serviço</b> registra as condições e ocorrências do seu serviço e assina <b>logo após a passagem</b>."},
+{grp:"servico",tema:"Oficial de Quarto",src:"FI · O Oficial de Quarto",
+ q:"A passagem do serviço do Oficial de Quarto é feita:",
+ o:["na estação de controle da manobra, perante o Comandante","no portaló, perante o Oficial de Serviço","na Praça d’Armas, perante o Imediato","na Sala de Estado, perante o Chefe da Divisão de Serviço"],r:0,
+ why:"<b>Estação de controle da manobra, perante o Comandante</b>. Se ele não estiver presente, quem passa o serviço se apresenta a ele, participando a rendição."},
+{grp:"servico",tema:"Oficial de Quarto",src:"FI · O Oficial de Quarto",
+ q:"Ao entrar de quarto, além do exigido para qualquer serviço, o Oficial deve inteirar-se:",
+ o:["da situação tática, da posição do navio, do rumo, do regime de máquinas e da posição relativa dos demais navios","apenas das ordens do Imediato","do cardápio do rancho e da situação dos licenciados","da escala de Oficial Superior de Pernoite"],r:0,
+ why:"Situação tática, posição, rumo, regime de máquinas e posição relativa dos demais navios, principalmente do <b>Capitânia</b> e do <b>Guia</b>. À noite, também o <b>Livro de Ordens para a noite</b>."},
+{grp:"servico",tema:"Oficial de Quarto",src:"FI · O Oficial de Quarto",
+ q:"O Oficial de Quarto NÃO passará o serviço:",
+ o:["antes de terminar qualquer manobra ou evolução iniciada sob sua direção","sem antes registrar a posição no Livro de Portaló","enquanto houver navios à vista","antes de o Imediato inspecionar o aparelho de governo"],r:0,
+ why:"Regra literal: não passa o serviço <b>antes de terminar manobra ou evolução</b> que tenha começado sob sua direção."},
+{grp:"servico",tema:"Serviço de Praças",src:"FI · Serviço de Praças",
+ q:"Em viagem, os Suboficiais e Sargentos são distribuídos por:",
+ o:["Quartos de Serviço, em número igual ao das Divisões de Oficiais","três Quartos de Serviço, como os Cabos e Marinheiros","Divisões de Serviço, sempre em número de quatro","escalas fixadas diretamente pelo COMIMSUP"],r:0,
+ why:"Em viagem: <b>Quartos de Serviço</b> em número igual ao das Divisões de Oficiais. Os Cabos e Marinheiros é que ficam em <b>três Quartos</b>."},
+{grp:"servico",tema:"Regime de viagem",src:"FI · Organização dos serviços",
+ q:"O regime e o serviço de viagem cessam:",
+ o:["na hora que for determinada ou no fim do quarto em que o navio fundear, amarrar ou atracar","sempre à meia-noite do dia da chegada","no momento em que o navio avistar o porto","somente 24 horas após o navio atracar"],r:0,
+ why:"Na hora determinada ou no fim do quarto em que o navio fundear, amarrar ou atracar. Se ficar parado <b>menos de 24 h</b>, o regime pode continuar, a critério do Comandante."},
+
+/* ---- Navios e Forças ---- */
+{grp:"forcas",tema:"Navio Solto",src:"FI · OGSA — Classificação de navios",
+ q:"Todo navio da Armada não pertencente a uma Força Naval denomina-se:",
+ o:["Navio Solto","Navio Escoteiro","Navio Capitânia","Navio de 4ª classe"],r:0,
+ why:"<b>Solto</b> = fora de uma Força Naval. <b>Escoteiro</b> = cumpre isoladamente uma missão."},
+{grp:"forcas",tema:"Navio Escoteiro",src:"FI · OGSA — Classificação de navios",
+ q:"O navio da Armada designado para cumprir, isoladamente, uma missão denomina-se:",
+ o:["Navio Escoteiro","Navio Solto","Navio Capitânia","Navio Guia"],r:0,
+ why:"<b>Escoteiro</b>. Não confunda com Navio Solto, que é o que não pertence a uma Força Naval."},
+{grp:"forcas",tema:"Capitão de Bandeira",src:"FI · OGSA — Classificação de navios",
+ q:"O título de Capitão de Bandeira é dado:",
+ o:["ao Comandante do Navio Capitânia","ao Comandante da Força embarcado no Capitânia","ao Chefe do Estado-Maior da Força","ao Comandante do Navio Escoteiro"],r:0,
+ why:"O Capitânia aloja o Comandante da Força e seu Estado-Maior; o <b>Comandante do navio</b> é que recebe o título de Capitão de Bandeira."},
+{grp:"forcas",tema:"Classificação",src:"FI · OGSA — Classificação de navios",
+ q:"Segundo tipo, porte, armamento e, eventualmente, a missão, os navios são classificados em:",
+ o:["quatro categorias: 1ª, 2ª, 3ª e 4ª classe","três categorias: leve, média e pesada","duas categorias: operativos e administrativos","cinco categorias, de 1ª a 5ª classe"],r:0,
+ why:"<b>Quatro</b> categorias: 1ª, 2ª, 3ª e 4ª classe. As aeronaves se classificam por tipo e emprego."},
+{grp:"forcas",tema:"Esquadra",src:"FI · OGSA — Conceituação das Forças",
+ q:"Assinale a relação correta entre os conceitos da OGSA:",
+ o:["a Esquadra é um conjunto de Forças e navios soltos, reunidos sob Comando único","a Força Naval é o conjunto de Esquadras sob Comando único","a Esquadra é uma subdivisão da Força Naval","a Força-Tarefa é constituída para fins administrativos"],r:0,
+ why:"A Esquadra <b>reúne Forças</b>, então fica acima delas. A Força Naval se subdivide em Flotilhas, Divisões, Esquadrões ou Grupamentos. A Força-Tarefa é constituída para uma <b>missão</b>."},
+{grp:"forcas",tema:"Força Naval",src:"FI · OGSA — Conceituação das Forças",
+ q:"As Forças Navais poderão ser denominadas de, ou subdivididas em:",
+ o:["Flotilhas, Divisões, Esquadrões ou Grupamentos","Grupos-Tarefa, Unidades-Tarefa e Elementos-Tarefa","Grupos e esquadrões de aeronaves","Divisões e Tropas"],r:0,
+ why:"Grupos/Unidades/Elementos-Tarefa são da <b>Força-Tarefa</b>; Grupos e esquadrões de aeronaves, da <b>Força Aeronaval</b>; Divisões e Tropas, da <b>Força de Fuzileiros Navais</b>."},
+{grp:"forcas",tema:"Força-Tarefa",src:"FI · OGSA — Conceituação das Forças",
+ q:"Sobre a Força-Tarefa, é correto afirmar:",
+ o:["é constituída para a condução de operações navais em cumprimento a determinada missão e tem a denominação dada pela autoridade que ordenar sua constituição","é constituída por navios, para fins administrativos","subdivide-se em Flotilhas e Esquadrões","é o conjunto de Forças e navios soltos sob Comando único"],r:0,
+ why:"É a única definida pela <b>missão</b>. Subdivide-se em Grupos-Tarefa, Unidades-Tarefa e Elementos-Tarefa."},
+{grp:"forcas",tema:"Armada",src:"FI · OGSA — Conceituação das Forças",
+ q:"Armada é a totalidade de navios, meios aéreos e de fuzileiros:",
+ o:["destinados ao serviço naval, pertencentes ao Estado e incorporados à Marinha do Brasil","reunidos sob Comando único para fins administrativos","constituídos para operações em cumprimento de determinada missão","que não pertencem a uma Força Naval"],r:0,
+ why:"Definição completa da Armada. Comando único com fins administrativos descreve a <b>Esquadra</b>; missão, a <b>Força-Tarefa</b>; fora de Força Naval, o <b>navio solto</b>."},
+
+/* ---- OM e OGSA ---- */
+{grp:"om",tema:"Ato de Criação",src:"FI · OGSA — Organização",
+ q:"Em uma OM de terra, o documento que especifica o propósito, a subordinação, a sede, o posto do Comandante e a constituição de um núcleo de implantação é o:",
+ o:["Ato de Criação","Regulamento","Regimento Interno","Tabela Mestra da Força de Trabalho"],r:0,
+ why:"É o <b>Ato de Criação</b>. O Regulamento o complementa (âmbito geral) e o Regimento Interno complementa o Regulamento (âmbito interno)."},
+{grp:"om",tema:"Regulamento",src:"FI · OGSA — Organização",
+ q:"O ato administrativo que complementa o Ato de Criação, permitindo que, em âmbito geral, sejam conhecidas a missão, a organização e a estrutura da OM, é o:",
+ o:["Regulamento","Regimento Interno","Ato de Incorporação","Organização Administrativa"],r:0,
+ why:"<b>Regulamento</b> = âmbito geral. O Regimento Interno disciplina, em âmbito interno, as atividades rotineiras."},
+{grp:"om",tema:"Organização Administrativa",src:"FI · OGSA — Organização",
+ q:"A Organização Administrativa dos navios é elaborada com base:",
+ o:["nas respectivas Organizações de Combate","no Regimento Interno da OM","na Tabela Mestra da Força de Trabalho","no Ato de Incorporação"],r:0,
+ why:"A OA se baseia na <b>Organização de Combate</b>, para que trabalhem juntos nas fainas os que trabalharão juntos em combate."},
+{grp:"om",tema:"TMFT",src:"FI · OGSA — Normas sobre pessoal",
+ q:"Os cargos dos Oficiais das Forças, navios, unidades aéreas e de fuzileiros navais são fixados:",
+ o:["nas Tabelas Mestras da Força de Trabalho (TMFT)","no Ato de Criação","no Regimento Interno","na Organização de Combate"],r:0,
+ why:"Nas <b>TMFT</b>, que substituem as Tabelas de Lotação. A TMFT não é um dos três documentos fundamentais da OM de terra."},
+{grp:"om",tema:"OGSA",src:"FI · Cap. 2 — OGSA",
+ q:"A OGSA tem como propósito:",
+ o:["consolidar as disposições fundamentais relativas à organização das Forças Navais e demais Estabelecimentos da Marinha, bem como aquelas relacionadas com o pessoal, seus deveres e serviços","regular a situação, as obrigações, os deveres, os direitos e as prerrogativas dos membros das Forças Armadas","especificar e classificar as contravenções disciplinares","estabelecer os uniformes da MB e regular sua especificação, uso e posse"],r:0,
+ why:"As outras alternativas descrevem o <b>Estatuto dos Militares</b> (situação, obrigações, deveres, direitos e prerrogativas), o <b>RDM</b> (contravenções disciplinares) e o <b>RUMB</b> (uniformes)."},
+{grp:"om",tema:"OGSA",src:"FI · Cap. 2 — OGSA",
+ q:"Sobre a OGSA, é correto afirmar:",
+ o:["seu pleno conhecimento é obrigatório para todos aqueles que servem à Marinha","aplica-se apenas aos Oficiais embarcados","trata exclusivamente de cerimonial e honras","é substituída anualmente pelo Regimento Interno de cada OM"],r:0,
+ why:"A FI diz que o pleno conhecimento da OGSA é <b>obrigatório</b> para todos que servem à Marinha e que ela é essencial para as atividades diárias a bordo."},
+{grp:"om",tema:"CEUM",src:"FI · RUMB",
+ q:"A CEUM é:",
+ o:["o órgão colegiado que assessora o Comandante da Marinha e mantém o RUMB atualizado","a Diretoria que calcula a Etapa de Fardamento","a comissão que organiza os Quadros de Acesso para promoção","o setor de cada OM responsável pelas Mostras de Pessoal"],r:0,
+ why:"Comissão para Estudos dos Uniformes da Marinha. A Etapa de Fardamento é calculada pela <b>Diretoria de Abastecimento da Marinha</b>."},
+
+/* ---- Uniformes ---- */
+{grp:"rumb",tema:"Andaina",src:"FI · RUMB — Conceitos básicos",
+ q:"Sobre a andaina de uniformes, é correto afirmar:",
+ o:["é o conjunto de peças previstas no RUMB que os militares ou as OM deverão dispor, em condições de uso, para o exercício de suas funções","é o valor em dinheiro concedido anualmente para aquisição de uniformes","é a amostra de cada peça aprovada, usada na especificação técnica","é o conjunto de uniformes usados apenas em cerimônias"],r:0,
+ why:"Andaina = peças que se deve <b>dispor em condições de uso</b>. Dinheiro anual é a <b>Etapa de Fardamento</b>; amostra é a <b>Peça-Padrão</b>."},
+{grp:"rumb",tema:"RUMB",src:"FI · RUMB",
+ q:"O RUMB tem por propósito:",
+ o:["estabelecer os uniformes da MB e regular a sua especificação, uso e posse","regular apenas o uso e a posse das vestimentas militares","caracterizar os militares e distinguir postos e graduações","fixar o valor da Etapa de Fardamento"],r:0,
+ why:"Propósito completo: <b>estabelecer</b> e regular <b>especificação, uso e posse</b>. Caracterizar e distinguir é a <b>finalidade dos uniformes</b>, não o propósito do regulamento."},
+{grp:"rumb",tema:"Finalidade",src:"FI · RUMB — Finalidade",
+ q:"A pronta identificação proporcionada pelos uniformes visa:",
+ o:["facilitar o exercício da autoridade atribuída por lei a cada militar","padronizar a compra de peças nos Postos de Distribuição","diferenciar militares da ativa e da reserva","permitir o controle da andaina pela OM"],r:0,
+ why:"Os uniformes caracterizam os militares e distinguem, à primeira vista, postos, graduações, Corpos e Quadros; essa pronta identificação visa <b>facilitar o exercício da autoridade</b>."},
+{grp:"rumb",tema:"Volumes",src:"FI · RUMB",
+ q:"O Volume I do RUMB, que trata das Normas Gerais e Básicas sobre os uniformes, é aprovado pelo:",
+ o:["Comandante da Marinha","Secretário-Geral da Marinha","Diretor de Abastecimento da Marinha","presidente da CEUM"],r:0,
+ why:"Volume I: <b>Comandante da Marinha</b>. Volumes II e III: <b>Secretário-Geral da Marinha</b>."},
+{grp:"rumb",tema:"Distintivos",src:"FI · capítulo complementar do RUMB",
+ q:"Segundo a FI, os distintivos são símbolos indicativos, entre outros:",
+ o:["de situações funcionais especiais, de alguns cursos e de destaques militares, além de corpos, quadros e especialidades","somente dos postos dos Oficiais","somente das graduações das Praças","do tempo de serviço do militar"],r:0,
+ why:"Postos e graduações se distinguem por <b>galões e divisas</b>. Os distintivos indicam corpos, quadros, especialidades, <b>situações funcionais especiais</b>, alguns cursos e destaques militares."},
+{grp:"rumb",tema:"Insígnias",src:"FI · RUMB — Insígnias",
+ q:"Não usam insígnias na Marinha do Brasil:",
+ o:["Aprendizes-Marinheiros, Marinheiros-Recrutas e Soldados-Recrutas","Guardas-Marinha","Cabos e Soldados","Suboficiais"],r:0,
+ why:"Só esses três grupos não usam insígnias."},
+
+/* ---- Cortesia ---- */
+{grp:"cortesia",tema:"Continência",src:"FI · Cerimonial — Normas de cortesia e respeito",
+ q:"A continência individual:",
+ o:["é prova de respeito e cortesia que o militar é obrigado a prestar ao superior, e este não pode dispensá-la, salvo nas situações previstas","pode ser dispensada pelo superior a qualquer momento","é executada normalmente pelo militar de sentinela armado de fuzil","só é devida quando os dois militares estão uniformizados"],r:0,
+ why:"É obrigatória e <b>não pode ser dispensada</b> pelo superior, salvo em faina que não pode parar, postos de combate, esportes, à mesa de rancho, remando ou dirigindo viatura."},
+{grp:"cortesia",tema:"Cumprimento",src:"FI · Cerimonial — Normas de cortesia e respeito",
+ q:"Sobre o cumprimento entre militares, é correto afirmar:",
+ o:["a continência individual vem antes do aperto de mão, e a iniciativa de estender a mão cabe ao superior","o aperto de mão substitui a continência entre militares fardados","o mais moderno deve estender a mão primeiro","o superior não pode estender a mão ao mais moderno"],r:0,
+ why:"O aperto de mão é concessão do superior: o mais moderno não toma a iniciativa, mas não pode recusar. A <b>continência vem antes</b>."},
+{grp:"cortesia",tema:"Retribuir",src:"FI · Cerimonial — Normas de cortesia e respeito",
+ q:"Em trajes civis, o militar pode responder à continência que lhe for prestada:",
+ o:["com a continência individual, um movimento de cabeça, um cumprimento verbal ou descobrindo-se, caso esteja de chapéu","apenas com a continência individual","não precisa responder","somente com aperto de mão"],r:0,
+ why:"Todo militar deve <b>retribuir</b> a continência. Uniformizado, obrigatoriamente com a continência individual; em trajes civis, de qualquer uma dessas formas."},
+{grp:"cortesia",tema:"Continência",src:"FI · Cerimonial — Normas de cortesia e respeito",
+ q:"A continência individual NÃO é executada pelo militar que estiver:",
+ o:["fazendo parte de tropa armada","em trânsito, uniformizado","a bordo, no convés","cruzando com um superior em um corredor"],r:0,
+ why:"Também não fazem continência: sentinela armado de fuzil, quem está em postos de continência ou de Parada, quem não pode mover a mão direita e quem integra formatura comandada (com exceções)."},
+{grp:"cortesia",tema:"Mais antigo",src:"FI · Cerimonial — Normas de cortesia e respeito",
+ q:"Em embarcação miúda ou viatura, o mais antigo:",
+ o:["embarca por último e desembarca em primeiro lugar","embarca em primeiro lugar e desembarca por último","embarca e desembarca em primeiro lugar","embarca e desembarca por último"],r:0,
+ why:"Embarca <b>por último</b> e desembarca <b>primeiro</b>. Para largar, pede “Com licença” e ouve “Está quem manda”; “Salta quem pode” manda os mais modernos desembarcarem à frente."}
+];
+var DISC = [
+{id:"d1",grp:"bordo",
+ q:"Defina Oficialidade, Guarnição, Tripulação e Gente de Bordo.",
+ a:"<p><b>Oficialidade</b>: os Oficiais que servem na OM, exceto o Comandante; os Guardas-Marinha também fazem parte, com as restrições de Praças Especiais. <b>Guarnição</b>: as Praças que servem na OM. <b>Tripulação</b>: a Oficialidade e a Guarnição. <b>Gente de Bordo</b>: o Comandante e sua Tripulação.</p>",
+ keys:["Oficialidade exclui o Comandante","Guardas-Marinha na Oficialidade, com restrições","Guarnição = Praças","Tripulação = Oficialidade + Guarnição","Gente de Bordo = Comandante + Tripulação"]},
+{id:"d2",grp:"bordo",
+ q:"Descreva o procedimento do subordinado que julga ilegal ou ofensivo um ato de superior.",
+ a:"<p>Tem o direito de dirigir ao superior, verbalmente ou por escrito, <b>representação respeitosa</b>. Se o superior não a atender, ou não a resolver de modo que lhe pareça justo, pode representar ao <b>Comandante da OM em que serve o superior</b>, pedida a devida permissão, que não lhe poderá ser negada. Se o ato for do próprio Comandante, representa à <b>autoridade imediatamente superior</b>. Representações coletivas são proibidas.</p>",
+ keys:["Representação respeitosa, verbal ou por escrito, ao próprio superior","Se não atendida: Comandante da OM em que serve o superior","Permissão que não pode ser negada","Ato do Comandante: autoridade imediatamente superior","Representação coletiva é proibida"]},
+{id:"d3",grp:"servico",
+ q:"Defina Serviço de Estado e Serviço por Quartos.",
+ a:"<p><b>Serviço de Estado</b>: executado por período superior a seis horas, não podendo ultrapassar vinte e quatro horas. <b>Serviço por Quartos</b>: executado por períodos iguais ou inferiores a seis horas; cada período se chama quarto, com duração fixada pelo COMIMSUP, não inferior a duas horas para navios em viagem e a quatro horas nas demais circunstâncias.</p>",
+ keys:["Estado: mais de 6 h","Estado: no máximo 24 h","Quartos: igual ou inferior a 6 h","Duração do quarto fixada pelo COMIMSUP","Mínimo de 2 h em viagem e 4 h nas demais circunstâncias"]},
+{id:"d4",grp:"servico",
+ q:"Qual a responsabilidade do Oficial Superior de Pernoite e quem concorre a esse serviço?",
+ a:"<p>Concorrem os <b>Oficiais Superiores</b> da OM. O OSP tem a responsabilidade de, <b>fora do expediente e na ausência do Comandante e do Imediato</b>, <b>supervisionar o serviço e as demais atividades da OM</b>. A critério do Comandante, pode baixar à terra depois do Comandante e do Imediato, mantendo o Chefe da Divisão de Serviço informado de onde pode ser encontrado.</p>",
+ keys:["Oficiais Superiores concorrem","Fora do expediente","Na ausência do Comandante e do Imediato","Supervisiona o serviço e as demais atividades da OM"]},
+{id:"d5",grp:"forcas",
+ q:"Diferencie Navio Solto, Navio Escoteiro e Navio Capitânia.",
+ a:"<p><b>Navio Solto</b>: todo navio da Armada que não pertence a uma Força Naval. <b>Navio Escoteiro</b>: todo navio da Armada designado para cumprir, isoladamente, uma missão. <b>Navio Capitânia</b>: o que aloja ou está indicado para alojar o Comandante da Força e seu Estado-Maior; seu Comandante tem o título de Capitão de Bandeira.</p>",
+ keys:["Solto: não pertence a uma Força Naval","Escoteiro: cumpre missão isoladamente","Capitânia: aloja o Comandante da Força e seu Estado-Maior","Comandante do Capitânia = Capitão de Bandeira"]},
+{id:"d6",grp:"om",
+ q:"Cite e defina os três documentos fundamentais de uma OM de terra.",
+ a:"<p><b>Ato de Criação</b>: especifica o propósito, a subordinação, a sede, o posto do Comandante e a constituição de um núcleo de implantação, quando necessário. <b>Regulamento</b>: complementa o Ato de Criação, permitindo conhecer, em âmbito geral, a missão, a organização e a estrutura. <b>Regimento Interno</b>: complementa o Regulamento, disciplinando, em âmbito interno, todas as atividades rotineiras da OM.</p>",
+ keys:["Ato de Criação: propósito, subordinação, sede, posto do Comandante","Regulamento complementa o Ato de Criação (âmbito geral)","Regimento Interno complementa o Regulamento (âmbito interno)","Atividades rotineiras no Regimento Interno"]},
+{id:"d7",grp:"om",
+ q:"Cite os documentos que estruturam uma OM operativa e explique em que se baseia a Organização Administrativa.",
+ a:"<p><b>Ato de Incorporação</b>, <b>Organização Administrativa (OA)</b> e <b>Organização de Combate (OC)</b>. A OC rege a preparação para o combate e a conduta durante ele. A OA rege as atividades administrativas e é elaborada <b>com base na OC</b>, para que trabalhem juntos nas diferentes fainas e tarefas os que trabalharão juntos em combate.</p>",
+ keys:["Ato de Incorporação","Organização Administrativa","Organização de Combate","OA elaborada com base na OC","Quem trabalha junto em combate trabalha junto nas fainas"]},
+{id:"d8",grp:"rumb",
+ q:"Defina andaina de uniformes.",
+ a:"<p>É o conjunto de peças de uniformes, previstas no RUMB, que os <b>militares ou as OM</b> deverão <b>dispor, em condições de uso</b>, para o exercício de suas funções e atividades.</p>",
+ keys:["Conjunto de peças de uniformes","Previstas no RUMB","Militares ou OM","Dispor em condições de uso","Para o exercício de funções e atividades"]},
+{id:"d9",grp:"forcas",
+ q:"Defina Armada, Força, Esquadra, Força Naval e Força-Tarefa.",
+ a:"<p><b>Armada</b>: totalidade de navios, meios aéreos e de fuzileiros destinados ao serviço naval, pertencentes ao Estado e incorporados à MB. <b>Força</b>: parcela da Armada, sob Comando único, para fins operativos ou administrativos. <b>Esquadra</b>: conjunto de Forças e navios soltos, sob Comando único, para fins administrativos. <b>Força Naval</b>: Força constituída por navios, para fins administrativos (Flotilhas, Divisões, Esquadrões ou Grupamentos). <b>Força-Tarefa</b>: Força constituída para a condução de operações navais em cumprimento a determinada missão (Grupos, Unidades e Elementos-Tarefa).</p>",
+ keys:["Armada: totalidade dos meios, incorporados à MB","Força: parcela da Armada sob Comando único","Esquadra: conjunto de Forças e navios soltos","Força Naval: navios, fins administrativos","Força-Tarefa: operações para cumprir determinada missão"]},
+{id:"d10",grp:"servico",
+ q:"Cite três responsabilidades do Oficial de Serviço.",
+ a:"<p>Qualquer três entre: velar pela segurança, pela disciplina e pelo cumprimento da rotina da OM; responder pelo exato cumprimento da rotina de bordo e das disposições da OA ou Regimento Interno; pelo asseio e aspecto marinheiro da OM; pela correção dos uniformes do pessoal, especialmente dos licenciados; permanecer no posto; provar a amostra do rancho antes de mandar distribuí-lo; mandar participar ao Comandante a necessidade de sua presença quando houver risco à segurança; controlar armamento portátil e paióis de munição.</p>",
+ keys:["Primeira responsabilidade correta, com os termos da FI","Segunda responsabilidade correta","Terceira responsabilidade correta"]},
+{id:"d11",grp:"servico",
+ q:"Como deve proceder o Oficial de Serviço que precisa afastar-se temporariamente do posto? E o que lhe é expressamente proibido?",
+ a:"<p>Salvo caso de força maior, deve ser <b>substituído por outro Oficial capacitado</b> para assumir aquela responsabilidade, <b>com o conhecimento do Comandante ou do Imediato</b>. É expressamente proibido <b>sentar-se</b>, bem como ocupar-se em <b>leituras, conversas ou outros assuntos</b> não ligados ao serviço.</p>",
+ keys:["Substituído por Oficial capacitado","Com conhecimento do Comandante ou do Imediato","Proibido sentar-se","Proibido ler, conversar ou tratar de assuntos alheios ao serviço"]},
+{id:"d12",grp:"servico",
+ q:"Em que situação o Imediato entra na Escala de Serviço? E como fica o serviço nos pequenos navios ou OM com menos de quatro Oficiais, excluídos o Comandante e o Imediato?",
+ a:"<p>Quando o número de Oficiais ficar <b>ocasionalmente reduzido a dois</b>, o Imediato, <b>sendo Oficial Intermediário ou Subalterno</b>, entrará na Escala de Serviço até ser removida a anormalidade. Nos pequenos navios ou OM com menos de quatro Oficiais, excluídos o Comandante e o Imediato, o serviço é regulado por <b>instruções especiais do COMIMSUP</b>.</p>",
+ keys:["Número de Oficiais reduzido a dois","Imediato Intermediário ou Subalterno","Até ser removida a anormalidade","Menos de quatro Oficiais: instruções especiais do COMIMSUP"]},
+{id:"d13",grp:"om",
+ q:"Qual o propósito da OGSA?",
+ a:"<p>Consolidar as disposições fundamentais relativas à <b>organização das Forças Navais e demais Estabelecimentos da Marinha</b>, bem como aquelas relacionadas com o <b>pessoal, seus deveres e serviços</b>.</p>",
+ keys:["Consolidar disposições fundamentais","Organização das Forças Navais e demais Estabelecimentos da Marinha","Pessoal, seus deveres e serviços"]},
+{id:"d14",grp:"servico",
+ q:"O que é o Livro de Quarto e quando deve ser assinado?",
+ a:"<p>É o livro em que o <b>Oficial de Serviço</b> registra, obedecendo às instruções, <b>as condições e ocorrências do seu serviço</b>. Deve ser assinado <b>logo após a passagem do serviço</b>. Ele fornece os elementos para a passagem de serviço entre Oficiais e mantém um registro cronológico dos fatos de cada serviço.</p>",
+ keys:["Registrado pelo Oficial de Serviço","Condições e ocorrências do serviço","Assinado logo após a passagem do serviço"]},
+{id:"d15",grp:"rumb",
+ q:"Qual o propósito do RUMB e qual a finalidade dos uniformes?",
+ a:"<p>O RUMB tem por propósito <b>estabelecer os uniformes da MB e regular a sua especificação, uso e posse</b>. A finalidade dos uniformes é <b>caracterizar os militares da MB</b>, permitindo, à primeira vista, distinguir os seus <b>postos ou graduações</b>, bem como os <b>Corpos e Quadros</b> a que pertencem; a pronta identificação visa <b>facilitar o exercício da autoridade</b>.</p>",
+ keys:["Estabelecer os uniformes","Regular especificação, uso e posse","Caracterizar e distinguir postos ou graduações","Corpos e Quadros","Facilitar o exercício da autoridade"]},
+{id:"d16",grp:"servico",
+ q:"Descreva a passagem de serviço do Oficial de Quarto.",
+ a:"<p>É feita na <b>estação de controle da manobra, perante o Comandante</b>; se o Comandante não estiver presente, quem passa o serviço apresenta-se a ele, participando sua rendição. O Oficial de Quarto <b>não passa o serviço antes de terminar manobra ou evolução</b> iniciada sob sua direção. Quem entra de quarto inteira-se da situação tática, da posição do navio, do rumo, do regime de máquinas e da posição relativa dos demais navios; à noite, também do Livro de Ordens para a noite.</p>",
+ keys:["Estação de controle da manobra","Perante o Comandante (ou apresentar-se a ele depois)","Não passa antes de terminar manobra ou evolução","Do que se inteira: situação tática, posição, rumo, máquinas"]},
+{id:"d17",grp:"cortesia",
+ q:"Cite duas situações em que a continência individual pode deixar de ser prestada ao superior e duas em que ela não é executada.",
+ a:"<p><b>Pode deixar de ser prestada</b> quando um ou outro estiver: em faina ou serviço que não possa ser interrompido; em postos de combate; praticando esportes; sentado à mesa de rancho; remando ou dirigindo viatura. <b>Não é executada</b> pelo militar que estiver: de sentinela armado de fuzil; fazendo parte de tropa armada; em postos de continência ou de Parada; impossibilitado de mover a mão direita; integrando formatura comandada (salvo em honra à Bandeira, ao Hino não cantado ou quando determinado).</p>",
+ keys:["Primeira situação de dispensa correta","Segunda situação de dispensa correta","Primeiro caso em que não é executada","Segundo caso em que não é executada"]},
+{id:"d18",grp:"servico",
+ q:"Como se distribuem os Suboficiais e Sargentos e os Cabos e Marinheiros no serviço, no porto e em viagem?",
+ a:"<p><b>Suboficiais e Sargentos</b>: no porto, por Divisões de Serviço, sempre que possível em número igual ao das Divisões de Oficiais; em viagem, por Quartos de Serviço, em número igual ao das Divisões de Oficiais. <b>Cabos e Marinheiros</b>: por <b>três Quartos de Serviço</b>, tanto no porto quanto em viagem.</p>",
+ keys:["SO e Sgt no porto: Divisões de Serviço","SO e Sgt em viagem: Quartos de Serviço","Número igual ao das Divisões de Oficiais","Cabos e Marinheiros: três Quartos, no porto e em viagem"]}
+];
+
+/* ============ CONFIG ============ */
+var GRUPOS = [
+  {v:"all", l:"Tudo"},
+  {v:"bordo", l:"Bordo"},
+  {v:"servico", l:"Serviço"},
+  {v:"forcas", l:"Navios e Forças"},
+  {v:"om", l:"OM e OGSA"},
+  {v:"rumb", l:"Uniformes"},
+  {v:"cortesia", l:"Cortesia"}
+];
+var TABS = [
+  {id:"notas", g:"✎", lbl:"Anotações", ttl:"Anotações corrigidas", sub:"O que o colega anotou, conferido com a FI"},
+  {id:"obj",   g:"✓", lbl:"Objetivas", ttl:"Objetivas", sub:"Uma por vez, com gabarito comentado"},
+  {id:"disc",  g:"¶", lbl:"Discursivas", ttl:"Discursivas", sub:"Resposta-modelo e o que não pode faltar"},
+  {id:"prova", g:"10", lbl:"Prova-modelo", ttl:"Prova-modelo", sub:"Objetivas 8,0 + discursivas 2,0"}
+];
+var VERD = {ok:"Certo", add:"Completar", fix:"Corrigir", out:"Fora da FI"};
+var N_OBJ = 20, N_DISC = 2, PESO_OBJ = 0.4, PESO_DISC = 1.0;
+
+/* ============ ESTADO ============ */
+var state = {tab:"notas", grp:"all", quiz:null, revealed:{}};
+var store = {txt:{}, best:{}, prova:null};
+function lsGet(){ try{ var r = localStorage.getItem("pmn-revisao"); return r ? JSON.parse(r) : null; }catch(e){ return null; } }
+function save(){ try{ localStorage.setItem("pmn-revisao", JSON.stringify(store)); }catch(e){} }
+var saved = lsGet();
+if(saved){ store.txt = saved.txt || {}; store.best = saved.best || {}; store.prova = saved.prova || null; }
+
+/* ============ HELPERS ============ */
+function el(tag, cls, html){ var n = document.createElement(tag); if(cls) n.className = cls; if(html != null) n.innerHTML = html; return n; }
+function inGrp(x){ return state.grp === "all" || x.grp === state.grp; }
+function shuffle(a){ for(var i = a.length - 1; i > 0; i--){ var j = Math.floor(Math.random() * (i + 1)); var t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+function pad(n){ return (n < 10 ? "0" : "") + n; }
+function fmt(x){ return (Math.round(x * 10) / 10).toFixed(1).replace(".", ","); }
+function mixOpts(q){
+  var idx = shuffle(q.o.map(function(_, i){ return i; }));
+  return Object.assign({}, q, {o: idx.map(function(i){ return q.o[i]; }), r: idx.indexOf(q.r)});
+}
+function grpName(v){ for(var i = 0; i < GRUPOS.length; i++){ if(GRUPOS[i].v === v) return GRUPOS[i].l; } return ""; }
+
+/* ============ NAV ============ */
+function buildTabs(){
+  var nav = document.getElementById("tabs");
+  nav.innerHTML = "";
+  TABS.forEach(function(t){
+    var b = el("button", null, '<span class="g">' + t.g + '</span>' + t.lbl);
+    b.setAttribute("role", "tab");
+    b.setAttribute("aria-selected", state.tab === t.id ? "true" : "false");
+    b.onclick = function(){ state.tab = t.id; render(); window.scrollTo(0, 0); };
+    nav.appendChild(b);
+  });
+}
+function buildChips(){
+  var box = document.getElementById("chips");
+  box.innerHTML = "";
+  box.hidden = (state.tab === "prova");
+  GRUPOS.forEach(function(g){
+    var b = el("button", "chip", g.l);
+    b.setAttribute("aria-pressed", state.grp === g.v ? "true" : "false");
+    b.onclick = function(){ state.grp = g.v; state.quiz = null; render(); };
+    box.appendChild(b);
+  });
+}
+
+/* ============ ANOTAÇÕES ============ */
+function renderNotas(){
+  var s = document.getElementById("tab-notas");
+  s.innerHTML = "";
+  var tot = {ok:0, add:0, fix:0, out:0};
+  NOTAS.forEach(function(n){ n.itens.forEach(function(i){ tot[i.v]++; }); });
+
+  var head = el("div", "blk");
+  head.innerHTML =
+    '<div class="kicker">Formato da prova</div>' +
+    '<div class="exam"><div class="cellx"><div class="v">8,0</div><div class="k">objetivas (múltipla escolha)</div></div>' +
+    '<div class="cellx"><div class="v">2,0</div><div class="k">discursivas</div></div></div>' +
+    '<p class="muted">Cada assunto anotado pelo colega foi conferido com a FI-PMN, que é o que vale na prova. Cada item recebe um veredito, e embaixo vem o que a FI diz de fato.</p>' +
+    '<div class="tally">' +
+      '<span><span class="pill v-ok">Certo</span><b>' + tot.ok + '</b></span>' +
+      '<span><span class="pill v-add">Completar</span><b>' + tot.add + '</b></span>' +
+      '<span><span class="pill v-fix">Corrigir</span><b>' + tot.fix + '</b></span>' +
+      '<span><span class="pill v-out">Fora da FI</span><b>' + tot.out + '</b></span>' +
+    '</div>';
+  s.appendChild(head);
+
+  var list = NOTAS.filter(inGrp);
+  if(!list.length){ s.appendChild(el("div", "empty", "Nenhum assunto neste filtro.")); return; }
+  list.forEach(function(n){
+    var c = el("article", "nt");
+    var its = n.itens.map(function(i){
+      return '<li><div class="row"><span class="pill v-' + i.v + '">' + VERD[i.v] + '</span><span class="k">' + i.k + '</span></div><div class="d">' + i.d + '</div></li>';
+    }).join("");
+    c.innerHTML =
+      '<div class="nt-h"><span class="nt-n">' + pad(n.n) + '</span><div><div class="nt-t">' + n.t + '</div><div class="nt-f">' + n.fonte + '</div></div></div>' +
+      '<div class="orig"><span class="lbl">Na anotação</span><p>' + n.orig + '</p></div>' +
+      '<ul class="its">' + its + '</ul>' +
+      (n.deep ? '<div class="deep">' + n.deep + '</div>' : '');
+    s.appendChild(c);
+  });
+}
+
+/* ============ OBJETIVAS (treino) ============ */
+function novoTreino(qs){
+  return {q: shuffle(qs.slice()).map(mixOpts), i:0, ok:0, erradas:[], answered:null};
+}
+function renderObj(){
+  var s = document.getElementById("tab-obj");
+  s.innerHTML = "";
+  var pool = OBJ.filter(inGrp);
+  if(!pool.length){ s.appendChild(el("div", "empty", "Nenhuma questão neste filtro.")); return; }
+  if(!state.quiz){
+    var key = "obj-" + state.grp, best = store.best[key];
+    var intro = el("div", "score");
+    intro.innerHTML = '<div class="big">' + pool.length + '</div><div class="lbl">objetivas' + (state.grp === "all" ? "" : " · " + grpName(state.grp)) + '</div>' +
+      '<p>As alternativas erradas usam os deslizes mais comuns das anotações. A ordem das alternativas muda a cada tentativa.' +
+      (best != null ? ' Seu melhor aqui: <b>' + best + '%</b>.' : '') + '</p>';
+    s.appendChild(intro);
+    var r = el("div", "rowbtns");
+    var b = el("button", "btn primary", "Começar");
+    b.onclick = function(){ state.quiz = novoTreino(pool); renderObj(); window.scrollTo(0, 0); };
+    r.appendChild(b); s.appendChild(r);
+    return;
+  }
+  var Q = state.quiz;
+  if(Q.i >= Q.q.length){
+    var pct = Math.round(Q.ok / Q.q.length * 100), k2 = "obj-" + state.grp;
+    if(!Q.retry && (store.best[k2] == null || pct > store.best[k2])){ store.best[k2] = pct; save(); }
+    var sc = el("div", "score");
+    sc.innerHTML = '<div class="big">' + pct + '%</div><div class="lbl">' + Q.ok + ' de ' + Q.q.length + ' corretas</div>' +
+      '<p>' + (pct >= 80 ? "Bom nível para a prova. Revise só as que errou." : pct >= 60 ? "Base boa. Refaça as erradas e releia os cartões com “Corrigir”." : "Volte às anotações corrigidas antes de repetir.") + '</p>';
+    s.appendChild(sc);
+    var rr = el("div", "rowbtns");
+    if(Q.erradas.length){
+      var be = el("button", "btn no", "Refazer as " + Q.erradas.length + " erradas");
+      be.onclick = function(){ state.quiz = {q: shuffle(Q.erradas.slice()).map(mixOpts), i:0, ok:0, erradas:[], answered:null, retry:true}; renderObj(); window.scrollTo(0, 0); };
+      rr.appendChild(be);
+    }
+    var bn = el("button", "btn primary", "Recomeçar");
+    bn.onclick = function(){ state.quiz = null; renderObj(); window.scrollTo(0, 0); };
+    rr.appendChild(bn); s.appendChild(rr);
+    return;
+  }
+  var q = Q.q[Q.i];
+  var bar = el("div", "deck-bar");
+  bar.innerHTML = '<span class="deck-count">' + (Q.i + 1) + '/' + Q.q.length + '</span><span class="bar"><i style="width:' + Math.round(Q.i / Q.q.length * 100) + '%"></i></span><span class="deck-count">' + Q.ok + ' ok</span>';
+  s.appendChild(bar);
+  var box = el("div", "qcard");
+  box.innerHTML = '<div class="qmeta"><span>' + grpName(q.grp) + '</span><span>' + q.tema + '</span></div><div class="qtext">' + q.q + '</div>';
+  var opts = el("div", "opts");
+  q.o.forEach(function(txt, idx){
+    var b = el("button", "opt", '<span class="k">' + "ABCD"[idx] + '</span><span>' + txt + '</span>');
+    if(Q.answered != null){
+      b.disabled = true;
+      if(idx === q.r) b.className = "opt right";
+      else if(idx === Q.answered) b.className = "opt wrong";
+    } else {
+      b.onclick = function(){ Q.answered = idx; if(idx === q.r) Q.ok++; else Q.erradas.push(q); renderObj(); };
+    }
+    opts.appendChild(b);
+  });
+  box.appendChild(opts);
+  if(Q.answered != null){ box.appendChild(el("div", "why", '<span class="src">' + q.src + '</span>' + q.why)); }
+  s.appendChild(box);
+  if(Q.answered != null){
+    var r2 = el("div", "rowbtns");
+    var nx = el("button", "btn primary", Q.i + 1 < Q.q.length ? "Próxima" : "Ver resultado");
+    nx.onclick = function(){ Q.i++; Q.answered = null; renderObj(); window.scrollTo(0, 0); };
+    r2.appendChild(nx); s.appendChild(r2);
+  }
+}
+
+/* ============ DISCURSIVAS (treino) ============ */
+function keysPlain(keys){
+  return '<ul class="keys"><li class="kl">O que não pode faltar</li>' + keys.map(function(k){ return '<li class="plain">' + k + '</li>'; }).join("") + '</ul>';
+}
+function renderDisc(){
+  var s = document.getElementById("tab-disc");
+  s.innerHTML = "";
+  var list = DISC.filter(inGrp);
+  var head = el("div", "blk");
+  head.innerHTML = '<div class="kicker">Como treinar</div><p>Escreva a resposta antes de abrir a resposta-modelo. Na correção, a banca procura os termos da FI: confira se você usou os itens da lista “o que não pode faltar”. O que você escrever fica salvo neste navegador.</p>';
+  s.appendChild(head);
+  if(!list.length){ s.appendChild(el("div", "empty", "Nenhuma questão neste filtro.")); return; }
+  list.forEach(function(d){
+    var box = el("div", "disc");
+    box.innerHTML = '<div class="qq"><span class="n">' + d.id.toUpperCase() + '</span><span>' + d.q + '</span></div>';
+    var ta = el("textarea");
+    ta.id = "txt-" + d.id;
+    ta.placeholder = "Sua resposta…";
+    ta.value = store.txt[d.id] || "";
+    ta.oninput = function(){ store.txt[d.id] = ta.value; save(); };
+    box.appendChild(ta);
+    var open = !!state.revealed[d.id];
+    var btn = el("button", "reveal", open ? "▾ Ocultar resposta-modelo" : "▸ Ver resposta-modelo");
+    var ans = el("div", "ans", '<div>' + d.a + '</div>' + keysPlain(d.keys));
+    ans.hidden = !open;
+    btn.onclick = function(){ state.revealed[d.id] = !state.revealed[d.id]; ans.hidden = !state.revealed[d.id]; btn.textContent = ans.hidden ? "▸ Ver resposta-modelo" : "▾ Ocultar resposta-modelo"; };
+    box.appendChild(btn); box.appendChild(ans);
+    s.appendChild(box);
+  });
+}
+
+/* ============ PROVA-MODELO ============ */
+function novaProva(){
+  var objs = shuffle(OBJ.slice()).slice(0, N_OBJ).map(mixOpts);
+  var ds = shuffle(DISC.slice()).slice(0, N_DISC).map(function(d){ return d.id; });
+  return {objs: objs, ds: ds, ans: {}, txt: {}, chk: {}, done: false};
+}
+function discById(id){ for(var i = 0; i < DISC.length; i++){ if(DISC[i].id === id) return DISC[i]; } return null; }
+function notaProva(P){
+  var acertos = 0;
+  P.objs.forEach(function(q, i){ if(P.ans[i] === q.r) acertos++; });
+  var nObj = acertos * PESO_OBJ, nDisc = 0;
+  P.ds.forEach(function(id){
+    var d = discById(id); if(!d) return;
+    var marc = (P.chk[id] || []).filter(Boolean).length;
+    nDisc += PESO_DISC * marc / d.keys.length;
+  });
+  return {acertos: acertos, obj: nObj, disc: nDisc, total: nObj + nDisc};
+}
+function renderProva(){
+  var s = document.getElementById("tab-prova");
+  s.innerHTML = "";
+  var P = store.prova;
+  if(!P){
+    var best = store.best["prova"];
+    var intro = el("div", "score");
+    intro.innerHTML = '<div class="big">10,0</div><div class="lbl">prova-modelo</div>' +
+      '<p><b>' + N_OBJ + ' objetivas</b> valendo ' + fmt(PESO_OBJ) + ' cada (8,0) e <b>' + N_DISC + ' discursivas</b> valendo ' + fmt(PESO_DISC) + ' cada (2,0), sorteadas do banco. Responda tudo e depois entregue para ver a nota.' +
+      (best != null ? ' Sua melhor nota: <b>' + fmt(best) + '</b>.' : '') + '</p>';
+    s.appendChild(intro);
+    var note = el("div", "blk");
+    note.style.marginTop = "12px";
+    note.innerHTML = '<p class="muted">O instrutor informou só o peso de cada parte. A divisão em 20 objetivas e 2 discursivas é uma suposição, que fecha 22 questões.</p>';
+    s.appendChild(note);
+    var r = el("div", "rowbtns");
+    var b = el("button", "btn primary", "Começar prova-modelo");
+    b.onclick = function(){ store.prova = novaProva(); save(); renderProva(); window.scrollTo(0, 0); };
+    r.appendChild(b); s.appendChild(r);
+    return;
+  }
+
+  if(P.done){
+    var n = notaProva(P);
+    var res = el("div", "blk");
+    res.innerHTML = '<div class="kicker">Resultado</div>' +
+      '<div class="grade">' +
+        '<div class="cellx"><div class="v" id="g-obj">' + fmt(n.obj) + '</div><div class="k">objetivas · ' + n.acertos + '/' + N_OBJ + '</div></div>' +
+        '<div class="cellx"><div class="v" id="g-disc">' + fmt(n.disc) + '</div><div class="k">discursivas</div></div>' +
+        '<div class="cellx total"><div class="v" id="g-tot">' + fmt(n.total) + '</div><div class="k">nota final</div></div>' +
+      '</div>' +
+      '<p class="muted">Nas discursivas, marque os itens que a sua resposta trouxe. A nota se ajusta sozinha.</p>';
+    s.appendChild(res);
+  } else {
+    var respondidas = Object.keys(P.ans).length;
+    var info = el("div", "blk");
+    info.innerHTML = '<div class="kicker">Em andamento</div><p>' + respondidas + ' de ' + N_OBJ + ' objetivas respondidas. As respostas ficam salvas neste navegador até você entregar.</p>';
+    s.appendChild(info);
+  }
+
+  var h1 = el("div", "pm-part", '<h2>Objetivas</h2><span class="pts">' + N_OBJ + ' × ' + fmt(PESO_OBJ) + ' = 8,0</span>');
+  s.appendChild(h1);
+  P.objs.forEach(function(q, i){
+    var box = el("div", "pm-q");
+    box.innerHTML = '<div class="qmeta"><span>Questão ' + pad(i + 1) + '</span><span>' + q.tema + '</span></div><div class="qtext">' + q.q + '</div>';
+    var opts = el("div", "opts");
+    q.o.forEach(function(txt, idx){
+      var cls = "opt";
+      if(P.done){
+        if(idx === q.r) cls += " right";
+        else if(P.ans[i] === idx) cls += " wrong";
+      } else if(P.ans[i] === idx){ cls += " sel"; }
+      var b = el("button", cls, '<span class="k">' + "ABCD"[idx] + '</span><span>' + txt + '</span>');
+      if(P.done){ b.disabled = true; }
+      else {
+        b.onclick = function(){
+          P.ans[i] = idx; save();
+          Array.prototype.forEach.call(opts.children, function(o, j){ o.className = "opt" + (j === idx ? " sel" : ""); });
+          var inf = s.querySelector(".blk p"); if(inf) inf.textContent = Object.keys(P.ans).length + " de " + N_OBJ + " objetivas respondidas. As respostas ficam salvas neste navegador até você entregar.";
+        };
+      }
+      opts.appendChild(b);
+    });
+    box.appendChild(opts);
+    if(P.done){
+      var st = P.ans[i] == null ? "Em branco. " : "";
+      box.appendChild(el("div", "why", '<span class="src">' + q.src + '</span>' + st + q.why));
+    }
+    s.appendChild(box);
+  });
+
+  var h2 = el("div", "pm-part", '<h2>Discursivas</h2><span class="pts">' + N_DISC + ' × ' + fmt(PESO_DISC) + ' = 2,0</span>');
+  s.appendChild(h2);
+  P.ds.forEach(function(id, k){
+    var d = discById(id); if(!d) return;
+    var box = el("div", "disc");
+    box.innerHTML = '<div class="qq"><span class="n">D' + (k + 1) + '</span><span>' + d.q + '</span></div>';
+    var ta = el("textarea");
+    ta.id = "pm-txt-" + id;
+    ta.placeholder = "Sua resposta…";
+    ta.value = P.txt[id] || "";
+    ta.readOnly = P.done;
+    ta.oninput = function(){ P.txt[id] = ta.value; save(); };
+    box.appendChild(ta);
+    if(P.done){
+      var ans = el("div", "ans", '<div>' + d.a + '</div>');
+      var ul = el("ul", "keys", '<li class="kl">Marque o que a sua resposta trouxe</li>');
+      if(!P.chk[id]) P.chk[id] = d.keys.map(function(){ return false; });
+      d.keys.forEach(function(kt, j){
+        var li = el("li");
+        var lab = el("label");
+        var cb = el("input"); cb.type = "checkbox"; cb.id = "chk-" + id + "-" + j; cb.checked = !!P.chk[id][j];
+        cb.onchange = function(){
+          P.chk[id][j] = cb.checked; save();
+          var nn = notaProva(P);
+          document.getElementById("g-disc").textContent = fmt(nn.disc);
+          document.getElementById("g-tot").textContent = fmt(nn.total);
+          ds.textContent = "Nesta questão: " + fmt(PESO_DISC * P.chk[id].filter(Boolean).length / d.keys.length) + " de " + fmt(PESO_DISC);
+          if(store.best["prova"] == null || nn.total > store.best["prova"]){ store.best["prova"] = Math.round(nn.total * 10) / 10; save(); }
+        };
+        lab.appendChild(cb); lab.appendChild(el("span", null, kt));
+        li.appendChild(lab); ul.appendChild(li);
+      });
+      ans.appendChild(ul);
+      var ds = el("div", "dscore", "Nesta questão: " + fmt(PESO_DISC * P.chk[id].filter(Boolean).length / d.keys.length) + " de " + fmt(PESO_DISC));
+      ans.appendChild(ds);
+      box.appendChild(ans);
+    }
+    s.appendChild(box);
+  });
+
+  var r = el("div", "rowbtns");
+  if(!P.done){
+    var ent = el("button", "btn primary", "Entregar prova");
+    var confirmBox = el("div", "blk");
+    confirmBox.hidden = true;
+    confirmBox.style.marginTop = "12px";
+    ent.onclick = function(){
+      var faltam = N_OBJ - Object.keys(P.ans).length;
+      if(faltam > 0 && confirmBox.hidden){
+        confirmBox.innerHTML = '<p>Faltam <b>' + faltam + '</b> objetivas sem resposta. Toque em “Entregar prova” de novo para entregar assim mesmo.</p>';
+        confirmBox.hidden = false;
+        return;
+      }
+      P.done = true; save();
+      var nn = notaProva(P);
+      if(store.best["prova"] == null || nn.total > store.best["prova"]){ store.best["prova"] = Math.round(nn.total * 10) / 10; save(); }
+      renderProva(); window.scrollTo(0, 0);
+    };
+    r.appendChild(ent);
+    s.appendChild(r);
+    s.appendChild(confirmBox);
+  } else {
+    var nova = el("button", "btn primary", "Nova prova-modelo");
+    nova.onclick = function(){ store.prova = novaProva(); save(); renderProva(); window.scrollTo(0, 0); };
+    var sair = el("button", "btn", "Voltar ao início");
+    sair.onclick = function(){ store.prova = null; save(); renderProva(); window.scrollTo(0, 0); };
+    r.appendChild(nova); r.appendChild(sair);
+    s.appendChild(r);
+  }
+}
+
+/* ============ RENDER ============ */
+function render(){
+  buildTabs(); buildChips();
+  TABS.forEach(function(t){ document.getElementById("tab-" + t.id).hidden = (t.id !== state.tab); });
+  var t = TABS.filter(function(x){ return x.id === state.tab; })[0];
+  document.getElementById("ttl").textContent = t.ttl;
+  document.getElementById("sub").textContent = t.sub;
+  if(state.tab === "notas") renderNotas();
+  if(state.tab === "obj") renderObj();
+  if(state.tab === "disc") renderDisc();
+  if(state.tab === "prova") renderProva();
+}
+document.getElementById("theme").onclick = function(){
+  var cur = document.documentElement.getAttribute("data-theme");
+  var dark = cur ? cur === "dark" : window.matchMedia("(prefers-color-scheme: dark)").matches;
+  document.documentElement.setAttribute("data-theme", dark ? "light" : "dark");
+};
+if(store.prova && (!store.prova.objs || !store.prova.ds)) store.prova = null;
+render();
+</script>
+
+<!-- PDF do resumo: o que entra no PDF deste app (explicado no README) -->
+<script>
+window.PDF_RESUMO = [
+  {"arquivo":"pmn-caderno","titulo":"PMN · Anotações corrigidas (Prova 2)","aba":{"sel":"#tabs button","texto":"Anotações"},"raiz":"#tab-notas"}
+];
+</script>
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->
+</body></html>

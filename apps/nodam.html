@@ -1,0 +1,1611 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#fff;color:#000}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Revisão da NODAM</title>
+<meta name="claude:viewport-fit-sides" content="cover">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=Courier+Prime:wght@400;700&family=Tinos:ital,wght@0,400;0,700;1,400&display=swap" rel="stylesheet">
+<style>
+/* Layout: uma folha no padrão ofício abre a página; abas e índice de partes fixos no topo; uma coluna de leitura; exemplos de documento em fonte serifada, como nos DA. */
+:root{
+  --bg:#E7ECF0; --surface:#FFFFFF; --ink:#10263D; --muted:#4F6175; --line:#C5CFD8;
+  --navy:#173A61; --on-navy:#FFFFFF; --navy-text:#173A61; --seg-bg:#DCE3E9; --pri-bg:#D6E2F0;
+  --ok:#17784A; --ok-bg:#E2F2E9; --bad:#B3261E; --bad-bg:#FBE7E5;
+  --mark:rgba(242,183,5,.42); --drift:rgba(200,16,46,.10); --drift-line:#C8102E;
+  --tip-bg:#DDE6EE; --trap-bg:#FFF6DC; --trap-line:#E9CF7A;
+  --paper:#FCFDFB; --paper-ink:#132D4A; --paper-rule:rgba(23,58,97,.09); --paper-perf:rgba(23,58,97,.22); --paper-tag:#8A4B00;
+  --focus:#1D6FD1;
+  --f-red:#D52B1E; --f-blue:#0B3D91; --f-yellow:#F9C80E; --f-black:#000000; --f-white:#FFFFFF; --f-edge:#6B7A89;
+  --font-body:"Atkinson Hyperlegible",system-ui,-apple-system,"Segoe UI",Roboto,Arial,sans-serif;
+  --font-mono:"Courier Prime","Courier New",Courier,ui-monospace,monospace;
+  --font-doc:"Tinos","Times New Roman",Times,serif;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --bg:#0C1A2A; --surface:#13263A; --ink:#E6EDF3; --muted:#9DAFC1; --line:#29425C;
+    --navy:#8DB4E6; --on-navy:#0C1A2A; --navy-text:#A9C8EE; --seg-bg:#102235; --pri-bg:#1D3A5C;
+    --ok:#56C68F; --ok-bg:#12352A; --bad:#F2777A; --bad-bg:#3A1C22;
+    --mark:rgba(245,200,66,.30); --drift:rgba(226,71,90,.18); --drift-line:#E2475A;
+    --tip-bg:#182F47; --trap-bg:#2E2A16; --trap-line:#6B5A1F;
+    --paper:#DCE3E9; --paper-ink:#10263D; --paper-rule:rgba(16,38,61,.10); --paper-perf:rgba(16,38,61,.28); --paper-tag:#7A3F00;
+    --focus:#F5C842; --f-edge:#9DAFC1;
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --bg:#0C1A2A; --surface:#13263A; --ink:#E6EDF3; --muted:#9DAFC1; --line:#29425C;
+  --navy:#8DB4E6; --on-navy:#0C1A2A; --navy-text:#A9C8EE; --seg-bg:#102235; --pri-bg:#1D3A5C;
+  --ok:#56C68F; --ok-bg:#12352A; --bad:#F2777A; --bad-bg:#3A1C22;
+  --mark:rgba(245,200,66,.30); --drift:rgba(226,71,90,.18); --drift-line:#E2475A;
+  --tip-bg:#182F47; --trap-bg:#2E2A16; --trap-line:#6B5A1F;
+  --paper:#DCE3E9; --paper-ink:#10263D; --paper-rule:rgba(16,38,61,.10); --paper-perf:rgba(16,38,61,.28); --paper-tag:#7A3F00;
+  --focus:#F5C842; --f-edge:#9DAFC1;
+  color-scheme:dark;
+}
+*,*::before,*::after{box-sizing:border-box}
+[hidden]{display:none!important}
+html{-webkit-text-size-adjust:100%}
+body{margin:0;background:var(--bg);color:var(--ink);font:400 17px/1.55 var(--font-body)}
+body::before{content:"";position:fixed;inset:0 0 auto;height:env(safe-area-inset-top,0px);z-index:30;background:var(--bg)}
+.wrap{max-width:44rem;margin:0 auto;padding-left:max(16px,env(safe-area-inset-left,0px));padding-right:max(16px,env(safe-area-inset-right,0px));padding-block:0 56px}
+a{color:var(--navy-text)}
+button,input,select{font:inherit;color:inherit}
+:focus-visible{outline:3px solid var(--focus);outline-offset:2px}
+h1,h2,h3,h4{text-wrap:balance}
+p{margin:8px 0}
+ul,ol{padding-left:1.25em;margin:8px 0}
+li{margin:4px 0}
+.muted{color:var(--muted)}
+.small{font-size:14.5px}
+.sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap}
+.m{font-family:var(--font-mono);font-weight:700;letter-spacing:.01em;white-space:nowrap;font-variant-numeric:tabular-nums}
+.mono{font-family:var(--font-mono);font-weight:700}
+.hl{background:linear-gradient(transparent 60%,var(--mark) 60%);font-weight:700}
+
+/* faixa de teleimpressora */
+.strip{position:relative;margin:18px 0 0;background-color:var(--paper);color:var(--paper-ink);padding:24px 30px;border-radius:3px;
+  background-image:repeating-linear-gradient(to bottom,transparent 0 23px,var(--paper-rule) 23px 24px);
+  box-shadow:0 1px 2px rgba(16,38,61,.14),0 16px 30px -24px rgba(16,38,61,.6)}
+.strip::before,.strip::after{content:"";position:absolute;top:0;bottom:0;width:12px;background:radial-gradient(circle at 6px 12px,var(--bg) 0 3.6px,transparent 4.3px) 0 0/12px 24px repeat-y}
+.strip::before{left:7px}.strip::after{right:7px}
+.form{font-family:var(--font-mono);font-size:15.5px;line-height:24px;border-left:1px dashed var(--paper-perf);border-right:1px dashed var(--paper-perf);padding:0 12px;overflow-wrap:anywhere;font-variant-numeric:tabular-nums}
+.form .ln{display:block;min-height:24px}
+.form .gap{display:block;height:24px}
+.form .lb{display:inline-block;width:4.6em}
+.form h1{font:700 15.5px/24px var(--font-mono);margin:0}
+.form b,.form .urg{font-weight:700;letter-spacing:.04em}
+.form sup{font-family:var(--font-body);font-size:11px;font-weight:700;color:var(--drift-line);margin-left:2px}
+.form .tag{font-family:var(--font-body);font-style:normal;font-size:12px;font-weight:700;line-height:1;color:var(--paper-tag);border:1px solid currentColor;border-radius:999px;padding:2px 7px;margin-left:8px;vertical-align:2px;white-space:nowrap}
+.strip.mini{margin:12px 0;padding:24px 26px}
+.strips{display:grid;gap:12px;margin:12px 0}
+.strips .strip{margin:0}
+@media (min-width:640px){.strips{grid-template-columns:1fr 1fr}}
+.dtg{font:inherit;color:inherit;background:none;border:0;padding:0;cursor:pointer;text-decoration:underline dotted;text-decoration-thickness:1.5px;text-underline-offset:5px}
+.hint{font-size:14.5px;color:var(--muted);margin:10px 2px 0}
+.legend{display:grid;grid-template-columns:auto 1fr;gap:4px 14px;margin:10px 0 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:12px;font-size:15px}
+.legend dt{font-family:var(--font-mono);font-weight:700}
+.legend dd{margin:0}
+
+/* abas e índice */
+.tabs{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--bg);padding:12px 0 8px;margin-top:10px}
+.seg{display:grid;grid-template-columns:repeat(3,1fr);gap:4px;background:var(--seg-bg);border:1px solid var(--line);border-radius:12px;padding:4px}
+.seg button{font-weight:700;font-size:15.5px;border:0;border-radius:9px;padding:9px 4px;background:transparent;color:var(--ink);cursor:pointer}
+.seg button[aria-selected="true"],.seg button[aria-pressed="true"]{background:var(--navy);color:var(--on-navy)}
+.seg.two{grid-template-columns:1fr 1fr}
+.seg.two button{font-size:14.5px;padding:7px 4px}
+.index{position:relative;display:flex;gap:6px;overflow-x:auto;padding:8px 0 2px;scrollbar-width:none}
+.index::-webkit-scrollbar{display:none}
+.index a{flex:none;text-decoration:none;color:var(--ink);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:5px 12px;font-size:14.5px}
+.index a[aria-current="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+section[id]{scroll-margin-top:calc(env(safe-area-inset-top,0px) + 122px)}
+
+/* resumo */
+.legendline{font-size:14.5px;color:var(--muted);margin:10px 0 0}
+.unit{margin:30px 0 0;padding-top:20px;border-top:2px solid var(--line)}
+.unit:first-of-type{margin-top:14px;border-top:0;padding-top:0}
+.unit>header{display:flex;flex-wrap:wrap;align-items:center;gap:6px 8px;margin-bottom:8px}
+.unit>header h2{flex:1 1 100%}
+.ue{display:block;font-family:var(--font-mono);font-weight:700;font-size:14px;color:var(--muted);letter-spacing:.04em;margin-bottom:2px}
+h2{font-size:1.38rem;line-height:1.25;margin:0;font-weight:700}
+h3{font-size:1.06rem;line-height:1.3;margin:24px 0 6px}
+h4{font-size:1rem;line-height:1.3;margin:0 0 6px}
+h3 .chip,h3 .pri,h4 .chip{margin-left:6px;vertical-align:2px}
+.chip{display:inline-block;font-size:13px;font-weight:400;color:var(--muted);background:var(--surface);border:1px solid var(--line);border-radius:999px;padding:1px 10px;white-space:nowrap}
+.pri{display:inline-block;font-size:12.5px;font-weight:700;color:var(--navy-text);background:var(--pri-bg);border-radius:999px;padding:2px 9px;white-space:nowrap;line-height:1.35}
+blockquote.def{margin:12px 0;padding:12px 14px;background:var(--surface);border:1px solid var(--line);border-radius:10px}
+blockquote.def p{margin:0}
+blockquote.def cite{display:block;margin-top:6px;font-style:normal;font-size:13.5px;color:var(--muted)}
+.tip{background:var(--tip-bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:16px}
+.trap{display:flex;gap:10px;align-items:flex-start;border:1px solid var(--trap-line);background:var(--trap-bg);border-radius:10px;padding:10px 12px;margin:12px 0;font-size:16px}
+.uflag{flex:none;display:inline-block;width:16px;height:16px;margin-top:4px;border:1px solid var(--f-edge);
+  background:linear-gradient(90deg,var(--f-red) 50%,var(--f-white) 50%) top/100% 50% no-repeat,linear-gradient(90deg,var(--f-white) 50%,var(--f-red) 50%) bottom/100% 50% no-repeat}
+h2 .uflag{width:20px;height:20px;margin:0 10px 0 0;vertical-align:-2px}
+.traplist{list-style:none;padding:0;margin:8px 0 0;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.traplist li{margin:0;padding:10px 14px;font-size:16px;border-top:1px solid var(--line)}
+.traplist li:first-child{border-top:0}
+.src{display:block;font-size:13px;color:var(--muted);margin-top:3px}
+.src .pri{margin-left:6px;font-size:11.5px;padding:1px 7px}
+.chain{display:grid;gap:12px;margin:12px 0}
+.hop{position:relative;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.hop+.hop::before{content:"";position:absolute;left:24px;top:-13px;width:2px;height:12px;background:var(--line)}
+.who{display:flex;justify-content:space-between;gap:8px;font-weight:700;font-size:15px}
+.who span{font-weight:400;color:var(--muted);font-size:13px;white-space:nowrap}
+.hop p{margin:4px 0 0;font-size:16px}
+mark.drift{background:var(--drift);color:inherit;border-bottom:2px solid var(--drift-line);padding:0 1px}
+.pair{display:grid;gap:10px;margin:10px 0}
+@media (min-width:600px){.pair{grid-template-columns:1fr 1fr}}
+.pair>div,.boxes>div{min-width:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px}
+.pair .q{margin:0;font-size:15.5px}
+.pair .src{margin:4px 0 8px}
+.pair .gist{margin:0;padding-top:8px;border-top:1px solid var(--line);font-size:15.5px}
+.pair ul,.boxes ul{margin:0;padding-left:1.1em;font-size:15.5px}
+.boxes{display:grid;gap:10px;margin:10px 0;grid-template-columns:repeat(auto-fit,minmax(9.5rem,1fr))}
+.boxes p{margin:4px 0 0;font-size:15px}
+.cases{display:grid;gap:10px;margin:10px 0}
+.cases>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:12px 14px}
+.cases p,.cases li{font-size:16px}
+.roles{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:10px 0}
+.roles>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;font-size:16px}
+.roles .r{display:block;font-family:var(--font-mono);font-weight:700;font-size:21px;color:var(--navy-text);line-height:1.2}
+.ladder{list-style:none;padding:0;margin:10px 0;display:grid;gap:6px}
+.ladder li{display:flex;align-items:center;gap:12px;margin:0;background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:7px 12px}
+.ladder li:nth-child(1){width:100%;border-color:var(--navy)}
+.ladder li:nth-child(2){width:93%}
+.ladder li:nth-child(3){width:86%}
+.ladder li:nth-child(4){width:79%}
+.ladder li:nth-child(5){width:72%}
+.ladder .code{font-family:var(--font-mono);font-weight:700;font-size:22px;width:1.1em;text-align:center;color:var(--navy-text)}
+.ladder .name{font-weight:700}
+.ladder .note{margin-left:auto;font-size:13px;color:var(--muted);text-align:right}
+dl.prec{display:grid;gap:8px;margin:12px 0}
+dl.prec>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+dl.prec dt{font-weight:700;display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+dl.prec .code{font-family:var(--font-mono);font-size:22px;color:var(--navy-text);width:1.1em;text-align:center}
+dl.prec dd{margin:6px 0 0;font-size:16px}
+dl.kv{display:grid;grid-template-columns:auto 1fr;gap:4px 12px;margin:6px 0}
+dl.kv dt{font-family:var(--font-mono);font-weight:700}
+dl.kv dd{margin:0}
+.abbr{display:grid;gap:10px;grid-template-columns:repeat(auto-fit,minmax(14rem,1fr));margin:12px 0}
+.abbr>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px}
+.conv{display:grid;grid-template-columns:repeat(auto-fit,minmax(12rem,1fr));gap:10px;margin:10px 0}
+.conv>div{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:10px 12px;display:grid;gap:2px}
+.conv .m{font-size:1.2rem}
+.anat{margin:12px 0;padding:12px;background:var(--surface);border:1px solid var(--line);border-radius:12px}
+.anat .full{font-family:var(--font-mono);font-weight:700;font-size:21px;margin:0 0 10px;overflow-wrap:anywhere}
+.anat .parts{display:flex;flex-wrap:wrap;gap:6px}
+.anat .parts span{display:flex;flex-direction:column;align-items:center;min-width:3.4em;border:1px solid var(--line);border-radius:8px;padding:5px 8px}
+.anat .parts b{font-family:var(--font-mono);font-size:18px}
+.anat .parts small{font-size:12.5px;color:var(--muted);text-align:center;line-height:1.25}
+.tbl{overflow-x:auto;margin:10px 0}
+table{border-collapse:collapse;width:100%;font-size:15px;background:var(--surface);border:1px solid var(--line)}
+th,td{text-align:left;padding:8px 10px;border-bottom:1px solid var(--line);vertical-align:top;font-variant-numeric:tabular-nums}
+thead th{font-size:13px;color:var(--muted);font-weight:700}
+tr:last-child td,tr:last-child th{border-bottom:0}
+td.m{font-weight:700}
+.strike{text-decoration:line-through;text-decoration-color:var(--drift-line);text-decoration-thickness:2px}
+.notes{padding-left:1.4em;font-size:15.5px}
+.mdtag{display:inline-block;font-size:11.5px;font-weight:700;color:var(--muted);border:1px solid var(--line);border-radius:6px;padding:0 5px;line-height:1.5}
+.trisearch{display:flex;gap:10px;align-items:center;margin:10px 0}
+.trisearch input{flex:1;min-width:0;border:1px solid var(--line);background:var(--surface);border-radius:10px;padding:10px 12px;font-size:16px}
+.trilist{list-style:none;margin:0;padding:0;background:var(--surface);border:1px solid var(--line);border-radius:12px;max-height:26rem;overflow-y:auto}
+.trilist li{display:grid;grid-template-columns:3.2em 1fr auto;gap:10px;align-items:baseline;padding:8px 12px;border-top:1px solid var(--line);margin:0;font-size:15.5px}
+.trilist li:first-child{border-top:0}
+.trilist li.empty{display:block;color:var(--muted)}
+
+/* bandeiras */
+.fgrid{display:grid;grid-template-columns:repeat(auto-fill,minmax(5.4rem,1fr));gap:14px 10px;margin:12px 0}
+.ftile{margin:0;display:flex;flex-direction:column;gap:5px;min-width:0}
+.ftile .fl{width:100%;max-width:84px}
+.ftile figcaption{font-size:14px;line-height:1.25}
+.ftile figcaption b{font-family:var(--font-mono);font-size:16px;margin-right:5px}
+.fl{display:block;height:auto}
+.fr{fill:var(--f-red)}.fb{fill:var(--f-blue)}.fy{fill:var(--f-yellow)}.fk{fill:var(--f-black)}.fw{fill:var(--f-white)}
+.sr-line{stroke:var(--f-red);fill:none}.sw-line{stroke:var(--f-white);fill:none}
+.fe{fill:none;stroke:var(--f-edge);stroke-width:1;vector-effect:non-scaling-stroke}
+
+/* cartões */
+.field{display:grid;gap:4px;margin:6px 0 10px}
+.field label{font-size:13.5px;color:var(--muted);font-weight:700}
+select{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:10px;padding:10px 12px;font-size:16px;width:100%;min-width:0}
+.row{display:flex;gap:8px;align-items:stretch}
+.row select{flex:1}
+@media (max-width:480px){.row{flex-direction:column}}
+.toolbar{display:flex;gap:8px;align-items:stretch;margin:6px 0 10px}
+.toolbar .seg{flex:1}
+.ghost{border:1px solid var(--line);background:var(--surface);color:var(--ink);border-radius:12px;padding:0 14px;font-weight:700;font-size:14.5px;cursor:pointer}
+.progress{margin:4px 0 12px}
+.bar{height:6px;background:var(--seg-bg);border-radius:999px;overflow:hidden}
+.bar i{display:block;height:100%;width:0;background:var(--navy);border-radius:999px;transition:width .3s ease}
+.progress p{margin:6px 0 0;font-size:14px;color:var(--muted);display:flex;justify-content:space-between;gap:10px}
+.fc{background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:18px 18px 20px;min-height:13rem;cursor:pointer;box-shadow:0 10px 24px -22px rgba(16,38,61,.7)}
+.fc.done{cursor:default}
+.fc .meta{display:flex;justify-content:space-between;align-items:center;gap:10px;font-size:13.5px;color:var(--muted)}
+.fc .q{font-size:1.2rem;line-height:1.35;font-weight:700;margin:10px 0 0}
+.fc .q .lead{display:block}
+.fc .q .fl{width:min(220px,75%);margin:14px 0 2px}
+.fc .a{margin-top:14px;padding-top:14px;border-top:2px dashed var(--line);font-size:16.5px}
+.fc .a.in{animation:rise .22s ease-out}
+@keyframes rise{from{opacity:0;transform:translateY(6px)}to{opacity:1;transform:none}}
+.actions{display:grid;grid-template-columns:1fr 1fr;gap:8px;margin:12px 0}
+.actions .wide{grid-column:1/-1}
+.btn{border:1px solid var(--navy);background:var(--navy);color:var(--on-navy);border-radius:11px;padding:12px 14px;font-weight:700;font-size:16px;cursor:pointer;text-align:center}
+.btn.alt{background:var(--surface);color:var(--navy-text);border-color:var(--line)}
+.btn.wide{width:100%}
+.linkbtn{background:none;border:0;color:var(--muted);text-decoration:underline;font-size:14px;padding:6px 0;cursor:pointer}
+
+/* simulado */
+.stack{display:grid;gap:8px;margin:14px 0}
+.qhead{display:flex;justify-content:space-between;gap:10px;font-size:14px;color:var(--muted);margin:6px 0}
+.stem{font-size:1.12rem;line-height:1.45;font-weight:700;margin:14px 0 6px}
+.stem .fl{width:min(200px,65%);margin:12px 0 0}
+.opt{display:flex;gap:12px;align-items:center;width:100%;text-align:left;background:var(--surface);color:var(--ink);border:1px solid var(--line);border-radius:12px;padding:11px 12px;margin:8px 0;cursor:pointer;font-size:16px;line-height:1.45}
+.opt .L{flex:none;width:28px;height:28px;border-radius:50%;display:grid;place-items:center;font-weight:700;font-size:14px;border:1px solid var(--line)}
+.opt .fl{width:96px}
+.opt[disabled]{cursor:default}
+.opt[disabled]:not(.right):not(.wrong){color:var(--muted);background:transparent}
+.opt.right{border-color:var(--ok);background:var(--ok-bg)}
+.opt.right .L{background:var(--ok);border-color:var(--ok);color:var(--on-navy)}
+.opt.wrong{border-color:var(--bad);background:var(--bad-bg)}
+.opt.wrong .L{background:var(--bad);border-color:var(--bad);color:var(--on-navy)}
+.fb{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:12px;margin:12px 0;font-size:16px}
+.fb .ok{color:var(--ok)}.fb .bad{color:var(--bad)}
+.score{font-size:2.6rem;line-height:1.1;margin:18px 0 4px;font-weight:700}
+.score span{font-size:1.1rem;font-weight:400;color:var(--muted)}
+.miss{list-style:none;padding:0;display:grid;gap:8px}
+.miss li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;margin:0;font-size:15.5px}
+.miss p{margin:0}
+.miss .fl{width:84px;margin:6px 0}
+.miss .ans{margin-top:6px;color:var(--ok);font-weight:700}
+footer{margin-top:40px;padding-top:14px;border-top:1px solid var(--line);font-size:13.5px;color:var(--muted)}
+footer p{margin:6px 0}
+
+/* folha padrão ofício e exemplos de documento */
+.sheet{position:relative;margin:18px 0 0;background:var(--paper);color:var(--paper-ink);border-radius:3px;padding:20px 22px 24px;font-family:var(--font-doc);font-size:16.5px;line-height:1.45;box-shadow:0 1px 2px rgba(16,38,61,.14),0 16px 30px -24px rgba(16,38,61,.6)}
+.sheet .tl{display:block;margin:0}
+.sheet .c{text-align:center}
+.sheet .r{text-align:right}
+.sheet .gap{display:block;height:12px}
+.sheet .arms{display:inline-grid;place-items:center;width:46px;height:46px;margin-bottom:4px;border:1.5px dashed var(--paper-perf);border-radius:50%;font:700 8.5px/1.15 var(--font-body);color:var(--paper-ink);text-align:center}
+.sheet .prec{font-weight:700;letter-spacing:.08em}
+.sheet .fld{font-weight:700}
+.sheet .tag{display:none;font-family:var(--font-body);font-style:normal;font-size:11.5px;font-weight:700;line-height:1;color:var(--paper-tag);border:1px solid currentColor;border-radius:999px;padding:2px 7px;margin-left:6px;vertical-align:2px;white-space:nowrap;text-indent:0}
+.sheet.show .tag{display:inline-block}
+.sheetbar{display:flex;align-items:center;justify-content:space-between;gap:10px;margin-top:10px}
+.sheetbar .hint{margin:0}
+.sheetbar .ghost{padding:8px 12px;flex:none}
+.ghost[aria-pressed="true"]{background:var(--navy);color:var(--on-navy);border-color:var(--navy)}
+.docx{background:var(--paper);color:var(--paper-ink);font-family:var(--font-doc);font-size:16px;line-height:1.45;border-radius:3px;padding:16px 18px;margin:12px 0;box-shadow:0 1px 2px rgba(16,38,61,.14),0 10px 22px -20px rgba(16,38,61,.6);overflow-wrap:anywhere}
+.docx p{margin:0}
+.docx .sig{text-align:center}
+.docx .sp{display:block;font-family:var(--font-body);font-size:12px;font-weight:700;color:var(--paper-tag);margin:4px 0}
+.docx .stamp{display:inline-block;margin-top:6px;border:1px solid var(--paper-ink);padding:1px 8px;font-family:var(--font-body);font-size:12.5px}
+.docx dl{display:grid;grid-template-columns:auto 1fr;gap:0 18px;margin:4px 0 0}
+.docx dt{font-weight:400}
+.docx dd{margin:0}
+.verbs td,.verbs th{text-align:center}
+.verbs td:first-child,.verbs th:first-child{text-align:left}
+.verbs td.y{color:var(--ok);font-weight:700}
+.verbs td.n{color:var(--muted)}
+.verbs tr.only td:first-child{font-weight:700}
+@media (max-width:420px){.verbs th,.verbs td{padding:8px 5px}.verbs thead th{font-size:12.5px}.verbs .solo{display:table;border-collapse:separate;margin:3px 0 0}}
+.solo{display:inline-block;margin-left:6px;font-size:11.5px;font-weight:700;color:var(--navy-text);background:var(--pri-bg);border-radius:999px;padding:1px 7px;white-space:nowrap}
+.h1sr{position:absolute;width:1px;height:1px;overflow:hidden;clip:rect(0 0 0 0);white-space:nowrap;margin:0}
+.boxes.three{grid-template-columns:repeat(auto-fit,minmax(12rem,1fr))}
+.strips .docx{margin:0}
+.answer{border:1px solid var(--line);background:var(--surface);border-radius:12px;padding:10px 12px;margin:10px 0;font-size:16px}
+@media (prefers-reduced-motion: reduce){*{animation:none!important;transition:none!important;scroll-behavior:auto!important}}
+</style>
+
+<div class="wrap">
+  <h1 class="h1sr">Revisão da NODAM: documentação administrativa na MB</h1>
+
+  <div class="sheet" id="sheet" role="group" aria-label="Abertura no formato de um ofício">
+    <span class="tl c prec">ROTINA <i class="tag">precedência</i></span>
+    <span class="gap"></span>
+    <span class="tl c"><span class="arms" aria-hidden="true">Armas<br>Nacionais</span><i class="tag">timbre</i></span>
+    <span class="tl c">MARINHA DO BRASIL</span>
+    <span class="tl c">[NOME DA OM] <i class="tag">nome da OM</i></span>
+    <span class="gap"></span>
+    <span class="tl">Ofício nº 1/2026 <i class="tag">título e número de ordem</i></span>
+    <span class="tl">NUP: [número] <i class="tag">NUP</i></span>
+    <span class="tl r"><span id="sheet-date">Rio de Janeiro, 19 de outubro de 2026.</span> <i class="tag">local e data</i></span>
+    <span class="gap"></span>
+    <span class="tl"><span class="fld">Ao:</span> [Titular da OM destinatária] <i class="tag">destinatário</i></span>
+    <span class="tl"><span class="fld">Assunto:</span> revisão da documentação administrativa na MB <i class="tag">assunto</i></span>
+    <span class="tl"><span class="fld">Referência:</span> apostila “Documentação Administrativa na MB: noções básicas” <i class="tag">referência</i></span>
+    <span class="gap"></span>
+    <span class="tl">1. Participo que esta página reúne a apostila em três modos: resumo para ler, cartões para decorar e simulado para testar. Comece pelos pontos onde é fácil errar.</span>
+  </div>
+  <div class="sheetbar">
+    <p class="hint">A data é a de hoje, escrita pela regra da apostila. No texto de um DA interno, ela fica <span class="m" id="sheet-ddmmm">19OUT2026</span>.</p>
+    <button class="ghost" id="parts" aria-pressed="false" aria-controls="sheet">Ver as partes</button>
+  </div>
+
+  <div id="tabs-anchor"></div>
+  <nav class="tabs" aria-label="Modos de estudo">
+    <div class="seg" role="tablist" aria-label="Modo de estudo">
+      <button role="tab" id="tab-sum" aria-controls="p-sum" aria-selected="true">Resumo</button>
+      <button role="tab" id="tab-cards" aria-controls="p-cards" aria-selected="false" tabindex="-1">Cartões</button>
+      <button role="tab" id="tab-quiz" aria-controls="p-quiz" aria-selected="false" tabindex="-1">Simulado</button>
+    </div>
+    <div class="index" id="sum-index" aria-label="Ir para a parte">
+      <a href="#erros">Onde é fácil errar</a>
+      <a href="#s-grp">Grupos e classificação</a>
+      <a href="#s-lgpd">LGPD</a>
+      <a href="#s-lai">LAI e sigilo</a>
+      <a href="#s-cab">Cabeçalho</a>
+      <a href="#s-dhn">Datas e números</a>
+      <a href="#s-red">Texto e verbos</a>
+      <a href="#s-ass">Assinatura</a>
+      <a href="#s-cop">Cópias</a>
+      <a href="#s-sic">SIC</a>
+    </div>
+  </nav>
+
+  <main>
+  <div id="p-sum" role="tabpanel" aria-labelledby="tab-sum">
+
+    <section class="unit" id="erros">
+      <header><h2><span class="uflag" aria-hidden="true"></span>Onde é fácil errar</h2></header>
+      <p>Os pontos que mais confundem, agrupados por assunto.</p>
+
+      <h3>Classificação e sigilo</h3>
+      <ul class="traplist">
+        <li>Precedência de DA é <b>URGENTE, ESPECIAL ou ROTINA</b>. Z, Y, O, P e R são precedências de mensagem.<span class="src">Página 7</span></li>
+        <li>Mesmo ostensivos, os DA de informação pessoal são tratados como <b>RESERVADO</b>.<span class="src">Página 27</span></li>
+        <li>DA com anexos sigilosos recebe grau <b>igual ou superior ao maior</b> grau dos anexos. Anexos ostensivo, secreto e reservado: o DA é, no mínimo, secreto.<span class="src">Página 25</span></li>
+        <li>Reprodução de DA sigiloso: <b>mesmo grau</b> do original, com autorização da autoridade expedidora. Extrato: grau <b>igual ou inferior</b>.<span class="src">Página 24</span></li>
+        <li>Prazos máximos: ultrassecreta 25 anos, secreta 15, reservada 5.<span class="src">Página 21</span></li>
+        <li>Titular de autarquia, fundação, empresa pública ou sociedade de economia mista classifica até <b>secreto</b>, nunca ultrassecreto.<span class="src">Páginas 22 e 23</span></li>
+        <li>O TCI formaliza classificar, desclassificar, reclassificar ou reduzir o prazo. Modelo do <b>EMA-414</b>, criado no SIGAD-MB.<span class="src">Página 26</span></li>
+        <li>Na LGPD, informação financeira deve ser protegida, mas <b>não é dado sensível</b>.<span class="src">Página 11</span></li>
+        <li>Um e-mail pessoal como josé@gmail.com <b>é dado pessoal</b> pela LGPD, porque leva a uma pessoa identificável. Cuidado: a apostila diz que, sozinho, ele não seria.<span class="src">Páginas 12 e 13</span></li>
+      </ul>
+
+      <h3>Cabeçalho</h3>
+      <ul class="traplist">
+        <li>O timbre com “MINISTÉRIO DA DEFESA” é <b>exclusivo do Comandante da Marinha</b>.<span class="src">Página 32</span></li>
+        <li>Nome da OM resumido só em DA <b>interno</b>. No externo, completo e por extenso, exceto os numerais: “COMANDO DO 5º DISTRITO NAVAL”.<span class="src">Página 33</span></li>
+        <li>Ao Vice-Chefe do Estado-Maior da Armada, só DA de <b>rotina</b>.<span class="src">Página 36</span></li>
+        <li>“Aos:” segue a <b>sequência hierárquica</b>. “Via:” segue a <b>ordem de tramitação</b>, independente da antiguidade.<span class="src">Páginas 37 a 39</span></li>
+        <li>“Via” só em DA interno, e nunca em DA dirigido a várias autoridades.<span class="src">Página 38</span></li>
+        <li>Assunto “Remessa de Documento” não se usa: discrimine o documento enviado.<span class="src">Página 41</span></li>
+        <li>Referências no cabeçalho só em DA <b>interno</b>. No externo, vão no texto.<span class="src">Página 42</span></li>
+      </ul>
+
+      <h3>Datas, números e texto</h3>
+      <ul class="traplist">
+        <li>Por extenso, o dia vai sem zero (2 de maio de 2017) e o primeiro dia é <b>1º</b>. No formato <span class="m">DDMMMAAAA</span>, o dia tem sempre dois algarismos (02JAN2022).<span class="src">Páginas 46 e 60</span></li>
+        <li><span class="m">DDMMMAAAA</span> só no texto de DA interno. Barras (DD/MM/AAAA) só em DA externo.<span class="src">Página 46</span></li>
+        <li>Número de uma palavra vai por extenso (dezoito); de mais de uma, em algarismos (35%). Algarismo com extenso, só em valor monetário: R$ 100,00 (cem reais).<span class="src">Página 48</span></li>
+        <li>Um DA não precisa ter três itens. Assuntos simples podem ter um ou dois.<span class="src">Página 52</span></li>
+        <li>“Submeter” e “levar ao conhecimento” só para superior. “Determinar”, “enviar” e “recomendar” só para subordinada.<span class="src">Páginas 55 a 57</span></li>
+        <li>Na menção a militares, o Corpo da Armada (CA) não aparece depois do posto.<span class="src">Página 58</span></li>
+      </ul>
+
+      <h3>Assinatura e cópias</h3>
+      <ul class="traplist">
+        <li>Assinar “Por ordem:” produz o <b>mesmo efeito</b> da assinatura da autoridade delegante.<span class="src">Página 63</span></li>
+        <li>Para o CM, o CEMA e os Almirantes de Esquadra, “Por ordem:” só em assunto de <b>rotina</b>.<span class="src">Página 65</span></li>
+        <li>No impedimento, a linguagem segue a hierarquia de <b>quem assina</b>.<span class="src">Página 66</span></li>
+        <li>“No impedimento de:” só em DA interno. No externo, o texto começa com <b>“Incumbiu-me”</b>.<span class="src">Página 68</span></li>
+        <li>Cópias: OM em ordem alfabética de siglas, a OM expedidora no fim e, por último, “Arquivo”.<span class="src">Página 74</span></li>
+      </ul>
+
+      <h3>Segurança da informação</h3>
+      <ul class="traplist">
+        <li>Os cinco pilares: confidencialidade, integridade, disponibilidade, autenticidade e <b>irretratabilidade</b> (não repúdio).<span class="src">Página 82</span></li>
+        <li>Hash é exemplo de <b>integridade</b>; backup e servidores redundantes, de <b>disponibilidade</b>.<span class="src">Páginas 82 e 83</span></li>
+        <li>Segurança de TI é um <b>subconjunto</b> da Segurança da Informação.<span class="src">Página 84</span></li>
+        <li>Gray hat invade sem permissão, mas pode avisar sobre as falhas.<span class="src">Página 98</span></li>
+      </ul>
+    </section>
+
+    <section class="unit" id="s-grp">
+      <header><h2><span class="ue">Partes 1 e 2</span>Documento, grupos e classificação</h2><span class="chip">Páginas 3 a 8</span></header>
+      <blockquote class="def">
+        <p>“Constitui uma unidade de registro de informações, qualquer que seja o suporte ou formato.”</p>
+        <cite>Documento, página 3</cite>
+      </blockquote>
+      <p>Há dois tipos de documento: o <b>físico</b> e o <b>digital</b>. Os DA devem tramitar pelo sistema de gerência de documentos homologado pela MB, o <b>SIGAD-MB</b>.</p>
+
+      <h3>Os três padrões de DA <span class="chip">Páginas 4 e 5</span></h3>
+      <p>Os DA previstos na <b>SGM-105 (6ª Revisão)</b> foram analisados, junto com os procedimentos técnicos do <b>MatDoc</b>, e agrupados pela semelhança de formatação:</p>
+      <div class="boxes three">
+        <div><h4>Padrão Ofício</h4><ul><li>Ofício (Of)</li><li>Ofício Externo (OfExt)</li><li>Memorando (Memo)</li><li>Despacho (Desp)</li><li>Comunicação Padronizada (CP)</li><li>Carta</li></ul></div>
+        <div><h4>Padrão Parecer</h4><ul><li>Parecer</li><li>Atestado</li><li>Termo</li><li>Certidão</li><li>Ordem do Dia (OD)</li><li>Ordem de Serviço (OS)</li></ul></div>
+        <div><h4>Padrão Instrução</h4><ul><li>Instrução Permanente</li><li>Norma Permanente</li><li>Ordem Interna</li><li>Circular (Circ)</li></ul></div>
+      </div>
+      <p class="tip">Ordem do Dia e Ordem de Serviço parecem “ordens”, mas ficam no Padrão Parecer. A Circular fica no Padrão Instrução.</p>
+
+      <h3>Classificação dos DA <span class="chip">Páginas 6 a 8</span></h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Quanto ao</th><th>Os DA podem ser</th></tr></thead>
+          <tbody>
+            <tr><td><b>Âmbito</b></td><td>interno ou externo</td></tr>
+            <tr><td><b>Precedência</b></td><td><span class="mono">URGENTE</span>, <span class="mono">ESPECIAL</span> ou <span class="mono">ROTINA</span></td></tr>
+            <tr><td><b>Acesso</b></td><td>ostensivos; sigilosos, nos graus ultrassecreto (U), secreto (S) e reservado (R); ou informação pessoal</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="trap"><span class="uflag" aria-hidden="true"></span><span>Precedência de DA tem três graus: urgente, especial e rotina. As cinco precedências com letra (Z, Y, O, P, R) são das mensagens.</span></p>
+    </section>
+
+    <section class="unit" id="s-lgpd">
+      <header><h2><span class="ue">Parte 2</span>Lei Geral de Proteção de Dados Pessoais</h2><span class="chip">Páginas 9 a 13</span></header>
+      <p>A LGPD (ou LGPDP) é a <b>Lei Federal nº 13.709/2018</b>. Ela segue os padrões internacionais de proteção de dados. Para a lei, <b>tratamento</b> é toda e qualquer operação realizada com dados pessoais, com algumas exceções.</p>
+      <p>A LGPD <b>não regula</b>: o uso particular de informações (a lista de contatos do celular), o jornalismo, a arte, os estudos acadêmicos e aspectos de segurança pública.</p>
+      <div class="cases">
+        <div>
+          <h4>Dado pessoal <span class="chip">Páginas 10 e 11</span></h4>
+          <p>“Informação relacionada a pessoa natural identificada ou identificável.” Nome completo, RG e CPF, mas também endereço, e-mail e telefone. Até compras on-line e códigos de dispositivos eletrônicos, se puderem ser ligados a alguém.</p>
+        </div>
+        <div>
+          <h4>Dado pessoal sensível <span class="chip">Página 11</span></h4>
+          <p>Lista especial, mais protegida, porque pode causar discriminação: origem racial ou étnica; convicção religiosa; opinião política; filiação a sindicato; filiação religiosa, filosófica ou política; dado de saúde; dado da vida sexual; dado genético; dado biométrico.</p>
+          <p><b>Atenção:</b> informações financeiras devem ser sempre protegidas, mas <b>não são sensíveis</b>.</p>
+        </div>
+        <div>
+          <h4>Dado anonimizado <span class="chip">Página 12</span></h4>
+          <p>Não está ligado a nenhuma pessoa específica. Uma loja que só quer saber a média de idade, o sexo e a cidade dos clientes usa dados genéricos e estatísticos, e a LGPD não regula esse uso.</p>
+        </div>
+      </div>
+      <p>Pela LGPD, dado pessoal é a informação relacionada a pessoa natural identificada <b>ou identificável</b>. Por isso, um e-mail pessoal como josé@gmail.com já é dado pessoal: mesmo sem o sobrenome, ele leva a uma pessoa específica. A apostila (páginas 12 e 13) diz o contrário: que, sozinho, ele não seria dado pessoal e só passaria a ser junto com fotos ou perfil de rede social.</p>
+      <p>Os <b>titulares</b> somos todos nós: cada pessoa é titular dos próprios dados. O objetivo da lei é dar a ela mais controle sobre essas informações.</p>
+    </section>
+
+    <section class="unit" id="s-lai">
+      <header><h2><span class="ue">Parte 2</span>LAI, graus de sigilo e TCI</h2><span class="chip">Páginas 14 a 27</span></header>
+      <p>A <b>Lei nº 12.527/2011</b>, Lei de Acesso à Informação, regulamenta os procedimentos que União, Estados e Municípios devem observar para garantir o acesso a informações previsto no inciso XXXIII do art. 5º, no inciso II do § 3º do art. 37 e no § 2º do art. 216 da CF/88.</p>
+      <dl class="kv">
+        <dt>Informação</dt><dd>dados, processados ou não, que podem ser usados para produção e transmissão de conhecimento, em qualquer meio, suporte ou formato.</dd>
+        <dt>Sigilosa</dt><dd>submetida, <b>temporariamente</b>, à restrição de acesso público em razão de sua imprescindibilidade para a segurança da sociedade e do Estado.</dd>
+        <dt>Pessoal</dt><dd>relacionada à intimidade, vida pessoal, honra e imagem da pessoa natural identificada ou identificável.</dd>
+      </dl>
+
+      <h3>O que pode ser classificado <span class="chip">Páginas 16 a 18</span></h3>
+      <p>As informações cuja divulgação ou acesso irrestrito possam:</p>
+      <ol style="list-style:upper-roman">
+        <li>pôr em risco a defesa e a soberania nacionais ou a integridade do território nacional;</li>
+        <li>prejudicar ou pôr em risco a condução de negociações ou as relações internacionais do País, ou as que tenham sido fornecidas em caráter sigiloso por outros Estados e organismos internacionais;</li>
+        <li>pôr em risco a vida, a segurança ou a saúde da população;</li>
+        <li>oferecer elevado risco à estabilidade financeira, econômica ou monetária do País;</li>
+        <li>prejudicar ou causar risco a planos ou operações estratégicos das Forças Armadas;</li>
+        <li>prejudicar ou causar risco a projetos de pesquisa ou desenvolvimento científico ou tecnológico, assim como a sistemas, bens, instalações ou áreas de interesse estratégico nacional;</li>
+        <li>pôr em risco a segurança de instituições ou altas autoridades nacionais ou estrangeiras e seus familiares; e</li>
+        <li>comprometer atividades de inteligência, bem como de investigação ou fiscalização em andamento.</li>
+      </ol>
+
+      <h3>Graus de sigilo, prazos e quem classifica <span class="chip">Páginas 19 a 23</span></h3>
+      <div class="cases">
+        <div><h4>Ultrassecreto (U), até 25 anos</h4><p>Requer <b>excepcionais</b> medidas de segurança. O teor só deve ser do conhecimento de agentes públicos <b>ligados ao seu estudo ou manuseio</b>.</p><p class="small muted">Classificam: Presidente e Vice-Presidente da República; Ministros de Estado e autoridades com as mesmas prerrogativas; Comandantes da MB, EB e FAB; Chefes de Missões Diplomáticas e Consulares permanentes no exterior.</p></div>
+        <div><h4>Secreto (S), até 15 anos</h4><p>Requer <b>rigorosas</b> medidas de segurança. O teor pode ser conhecido por agentes públicos sem ligação íntima com o estudo ou manuseio, desde que <b>autorizados em razão da responsabilidade funcional</b>.</p><p class="small muted">Classificam: as autoridades do grau ultrassecreto e os titulares de autarquias, fundações ou empresas públicas e sociedades de economia mista.</p></div>
+        <div><h4>Reservado (R), até 5 anos</h4><p>DA que <b>não deve, imediatamente</b>, ser do conhecimento do público em geral.</p><p class="small muted">Classificam: as autoridades acima e as que exercem funções de direção, comando ou chefia, nível DAS 101.5 ou superior, ou de hierarquia equivalente.</p></div>
+      </div>
+
+      <h3>Reprodução, extrato e anexos <span class="chip">Páginas 24 e 25</span></h3>
+      <ul>
+        <li><b>Reprodução</b> do todo ou de parte de DA sigiloso: tem o <b>mesmo grau</b> do original e depende de <b>autorização da autoridade expedidora</b>.</li>
+        <li><b>Extrato</b> de DA sigiloso: grau <b>igual ou inferior</b> ao do original, conforme o conteúdo transcrito.</li>
+        <li>DA com <b>anexos sigilosos</b>: grau <b>igual ou superior ao maior grau</b> dos anexos.</li>
+      </ul>
+      <p class="tip">A pergunta da página 25: um DA leva os anexos A (ostensivo), B (secreto) e C (reservado). Ele será classificado, no mínimo, como <b>secreto</b>, o maior grau entre os anexos.</p>
+
+      <h3>Termo de Classificação da Informação (TCI) <span class="chip">Página 26</span></h3>
+      <p>Formulário que formaliza a decisão de <b>classificação, desclassificação, reclassificação ou redução do prazo</b> de sigilo, em qualquer grau. O DA sigiloso é formalizado por meio do TCI, conforme o modelo do <b>EMA-414</b>, e o TCI é criado no <b>SIGAD-MB</b>.</p>
+
+      <h3>Informação pessoal na MB <span class="chip">Página 27</span></h3>
+      <p>Normalmente, a MB classifica como informação pessoal os assuntos de <b>carreira</b> (justiça, contravenções disciplinares etc.) e de <b>saúde</b> que possam expor ou constranger o militar.</p>
+      <p class="trap"><span class="uflag" aria-hidden="true"></span><span>Mesmo quando ostensivos, os DA de informação pessoal são tratados como <b>RESERVADO</b>.</span></p>
+    </section>
+
+    <section class="unit" id="s-cab">
+      <header><h2><span class="ue">Parte 3</span>Composição e cabeçalho</h2><span class="chip">Páginas 28 a 45</span></header>
+      <p><b>Marcações</b> (página 29). A precedência fica no <b>topo</b> do documento, <b>centralizada</b> e <b>abaixo</b> da marcação de sigilo ou acesso restrito. A marcação de sigilo ou acesso restrito segue as orientações do <b>EMA</b>, observando o editor de texto nativo do SIGAD-MB.</p>
+      <p><b>Composição básica</b> (página 30). Os DA de correspondência têm cabeçalho, texto, assinatura e indicação de cópias.</p>
+
+      <h3>Ordem do cabeçalho <span class="chip">Página 31</span></h3>
+      <ol>
+        <li>timbre</li><li>nome da OM</li><li>título e número de ordem</li><li>NUP</li><li>local e data</li><li>destinatário</li><li>via</li><li>assunto</li><li>referência</li><li>anexo</li><li>vocativo</li>
+      </ol>
+      <p class="tip">Na folha do topo da página, toque em “Ver as partes” para ver essa ordem num ofício.</p>
+
+      <h3>Timbre e nome da OM <span class="chip">Páginas 32 e 33</span></h3>
+      <div class="pair">
+        <div><h4>Comandante da Marinha</h4><p class="q">Armas Nacionais encimando “MINISTÉRIO DA DEFESA” e, na linha seguinte, “MARINHA DO BRASIL”. Uso <b>exclusivo</b> do Comandante da Marinha.</p></div>
+        <div><h4>Demais autoridades</h4><p class="q">Armas Nacionais encimando “MARINHA DO BRASIL” e, na segunda linha seguinte, o <b>nome da OM</b>.</p></div>
+      </div>
+      <p>O nome da OM identifica a OM expedidora. No DA <b>interno</b>, se não couber numa linha, pode ser resumido (Delegacia da Capitania dos Portos em Itajaí vira Delegacia em Itajaí). No DA <b>externo</b>, vai completo e por extenso, exceto os numerais: <span class="mono">COMANDO DO 5º DISTRITO NAVAL</span>.</p>
+
+      <h3>Título, número, local e data, NUP <span class="chip">Páginas 34 e 35</span></h3>
+      <ul>
+        <li>O <b>título</b> identifica a espécie de DA e vem seguido do <b>número de ordem</b>, que pode ser anual ou departamental, conforme o MatDoc. Local e data seguem o inciso 1.4.5 do MatDoc.</li>
+        <li>O <b>NUP</b> (Número Único de Protocolo) controla documentos, avulsos ou processos, no Sistema de Protocolo Integrado da Administração Pública Federal e, na MB, entre as OM.</li>
+        <li>Recebem NUP: INST, NORM, Port, IN, Carta, Circular, CP, Of, Of Ext, Desp, Memo, DD, OD, OS e CPPJ, além de <b>todos os DA sigilosos</b>, constituam ou não um processo.</li>
+      </ul>
+
+      <h3>Destinatário e Via <span class="chip">Páginas 36 a 39</span></h3>
+      <ul>
+        <li>São destinatários os <b>titulares de OM</b> e o <b>Vice-Chefe do Estado-Maior da Armada</b>. A este, só DA de <b>rotina</b>. Outras pessoas podem ser destinatárias conforme o DA (carta, ofício externo).</li>
+        <li>Um destinatário: logo após <span class="mono">Ao:</span>. Vários: abaixo de <span class="mono">Aos:</span>, em <b>sequência hierárquica</b>.</li>
+        <li>A tramitação <span class="mono">Via:</span> só se aplica a DA <b>interno</b> que precise passar, antes do destinatário, por autoridades que devam conhecer ou se manifestar. A ordem é a de <b>tramitação</b>, independente da antiguidade.</li>
+        <li><b>Não</b> se usa “Via” em DA dirigido a várias autoridades.</li>
+      </ul>
+      <div class="docx" aria-label="Exemplo de destinatários e via">
+        <dl><dt>Aos:</dt><dd>Chefe do Estado-Maior da Armada<br>Diretor de Abastecimento da Marinha</dd></dl>
+        <p class="sp">sequência hierárquica</p>
+        <dl><dt>Via:</dt><dd>Chefe do Estado-Maior da Armada<br>Diretor de Abastecimento da Marinha</dd></dl>
+        <p class="sp">ordem de tramitação</p>
+      </div>
+
+      <h3>Assunto <span class="chip">Páginas 40 e 41</span></h3>
+      <p>Expressão clara e objetiva que indique a matéria principal. Ex.: <span class="mono">Assunto: remessa de laudo médico</span>. Não se usa “Remessa de Documento”: discrimina-se, pelo menos, o documento encaminhado.</p>
+      <p><b>Assunto de rotina</b> é a remessa de informações funcionais periódicas, de documentos ou de materiais, e a comunicação de fatos com características de coisa comum, previstos na legislação, que não envolvam juízo de valor da OM, juízos de competência superior, decisões, ordens ou determinações.</p>
+
+      <h3>Referência e anexo <span class="chip">Páginas 42 a 45</span></h3>
+      <ul>
+        <li>No DA <b>interno</b>, os documentos citados vão no cabeçalho, após <span class="mono">Referência:</span> ou <span class="mono">Referências:</span>. No DA <b>externo</b>, as referências são citadas <b>no texto</b>.</li>
+        <li>A letra só aparece no texto se houver mais de um documento: “ofício em referência” (há um só) e “ofício em referência C” (há mais de um).</li>
+        <li>Documentos enviados vão após <span class="mono">Anexo:</span> ou <span class="mono">Anexos:</span>. Documento de fora da MB é identificado pela própria numeração, como “Of nº 30295/2017-DSI/CGU-PR, da Controladoria-Geral da União”.</li>
+        <li>Referências e anexos seguem a <b>ordem em que são citados no texto</b>, com letras A), B)… quando há mais de um.</li>
+      </ul>
+      <div class="docx" aria-label="Exemplo de referências e anexos">
+        <dl><dt>Referências:</dt><dd>A) Port nº 10/2025 …; e<br>B) Of nº 200/2025 … .</dd></dl>
+        <dl><dt>Anexos:</dt><dd>A) cópia do Of nº 236/2025, da DFM; e<br>B) cópia do Of nº 51/2025, do CCIMAR.</dd></dl>
+      </div>
+    </section>
+
+    <section class="unit" id="s-dhn">
+      <header><h2><span class="ue">Parte 3</span>Datas, horas e números</h2><span class="chip">Páginas 46 a 49 e 60</span></header>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Onde</th><th>Formato</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td>Por extenso</td><td>dia sem zero; primeiro dia “1º”; ano sem ponto</td><td><span class="mono">2 de maio de 2017</span></td></tr>
+            <tr><td>Texto de DA interno</td><td><span class="m">DDMMMAAAA</span>: dia com dois algarismos, mês com três letras maiúsculas, ano com quatro algarismos</td><td><span class="m">02JAN2022</span></td></tr>
+            <tr><td>DA externo</td><td>com barras, DD/MM/AAAA</td><td><span class="m">02/01/2022</span></td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="trap"><span class="uflag" aria-hidden="true"></span><span>Por extenso, o dia vai <b>sem zero</b>. No formato DDMMMAAAA, o dia tem <b>sempre dois algarismos</b>.</span></p>
+
+      <h3>Horas <span class="chip">Página 47</span></h3>
+      <p>Exemplos da apostila: <span class="m">12h</span>, <span class="m">7h15</span>, <span class="m">11h30min</span>, <span class="m">2h30min20s</span> e <span class="m">11h15min52s</span>. Quando a hora é de um fuso específico, a letra do fuso vem no fim: <span class="m">1h30O</span>, <span class="m">12h00P</span>, <span class="m">15h50Z</span>.</p>
+
+      <h3>Números <span class="chip">Páginas 48 e 49</span></h3>
+      <ul>
+        <li>Por extenso quando formam <b>uma única palavra</b>, inclusive porcentagens: quinze, trezentos, mil, quinze por cento.</li>
+        <li>Em algarismos quando têm <b>mais de uma palavra</b>: 25, 141, 142%.</li>
+        <li>Não se usa algarismo seguido do extenso, como “25% (vinte e cinco por cento)”.</li>
+        <li>Exceção: <b>valores monetários</b> vão em algarismos com o extenso entre parênteses, <span class="mono">R$ 100,00 (cem reais)</span>. O cifrão nunca se separa do número no fim da linha.</li>
+      </ul>
+      <div class="docx" aria-label="Exemplos de números no texto">
+        <p>“…foram adquiridas 150 impressoras, sendo que dezoito apresentaram defeitos.”</p>
+        <p>“…dos oitenta alunos reprovados, 22 obtiveram nota zero em pelo menos…”</p>
+        <p>“…que cinco por cento dos gastos referem-se a 35% do montante destinado…”</p>
+      </div>
+    </section>
+
+    <section class="unit" id="s-red">
+      <header><h2><span class="ue">Parte 3</span>Texto, itens e verbos</h2><span class="chip">Páginas 50 a 60</span></header>
+      <p>A redação do DA deve ter <b>impessoalidade</b>, padrão culto de linguagem, clareza, formalidade, concisão, simplicidade e objetividade. Os DA de correspondência, exceto o Ofício Externo, dividem o texto em itens que seguem o raciocínio:</p>
+      <ol>
+        <li><b>Item 1</b>: exposição concisa e precisa de um fato, apresentação de um problema ou comunicação de uma situação.</li>
+        <li><b>Item 2</b>: estudo do fato, discussão do problema ou análise da situação.</li>
+        <li><b>Item 3</b>: conclusão, solução proposta, providência solicitada ou ação recomendada.</li>
+        <li><b>Item 4</b>, se houver: só informações complementares importantes para a tramitação, como a alteração do grau de sigilo e da tramitação.</li>
+      </ol>
+      <p class="trap"><span class="uflag" aria-hidden="true"></span><span>Não é obrigatório ter pelo menos três itens. Assuntos simples podem ter um ou dois (página 52).</span></p>
+
+      <h3>Itenização <span class="chip">Páginas 53 e 54</span></h3>
+      <p>Nos DA normativos (exceto Portaria), de correspondência e declaratórios: item <span class="m">1, 2, 3</span>; subitem <span class="m">1.1, 2.1</span>; alínea <span class="m">a), b), c)</span>; subalínea <span class="m">I), II), III)</span>.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Portaria</th><th>Normas</th><th>Lei e Decreto</th></tr></thead>
+          <tbody>
+            <tr><td>Artigo 1º, 2º</td><td>Capítulo 1, 2, 3</td><td>Capítulo I, II, III</td></tr>
+            <tr><td>Parágrafo (§) 1º, 2º</td><td>Artigo 1.1, 1.2</td><td>Seção I, II, III</td></tr>
+            <tr><td>Inciso I, II</td><td>Inciso 1.1.1, 1.1.2</td><td>Artigo 1º, 11, 21</td></tr>
+            <tr><td>Alínea a), b)</td><td>Alínea a), b), c)</td><td>Parágrafo (§) 2º, 3º, 10</td></tr>
+            <tr><td>Item 1., 2.</td><td>Subalínea I), II), III)</td><td>Inciso I, II, III</td></tr>
+            <tr><td></td><td></td><td>Alínea a), b), c)</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Verbos por posição hierárquica <span class="chip">Páginas 55 a 57</span></h3>
+      <p>O verbo depende da posição de quem elabora o DA em relação a quem recebe. Marcados com <span class="solo">só aqui</span> os que aparecem em uma única lista.</p>
+      <div class="tbl">
+        <table class="verbs" id="verbs-table">
+          <thead><tr><th>Verbo</th><th>Superior ou equiva&shy;lente</th><th>Inferior não subor&shy;dinada</th><th>Subor&shy;dinada</th></tr></thead>
+          <tbody></tbody>
+        </table>
+      </div>
+      <p class="tip">Para lembrar: quem escreve para cima <b>submete</b> e <b>leva ao conhecimento</b>; quem escreve para um subordinado <b>determina</b>, <b>envia</b> e <b>recomenda</b>. <b>Restituir</b> e <b>apresentar</b> servem para todos.</p>
+
+      <h3>Menção a militares <span class="chip">Páginas 58 e 59</span></h3>
+      <ul>
+        <li><b>Oficiais</b>: posto e corpo (ou quadro), seguidos do nome. O Corpo da Armada (CA) <b>não</b> aparece.</li>
+        <li><b>Praças</b>: graduação e especialidade, seguidas do nome.</li>
+      </ul>
+      <div class="docx" aria-label="Modelos de menção a militares">
+        <p>“… a presença do CT (Md) [NIP] [NOME] no período de …”</p>
+        <p>“… que o CF [NIP] [NOME] deixou de …” <span class="sp">Corpo da Armada: sem a sigla CA</span></p>
+        <p>“… o 3ºSG-ES [NIP] [NOME] ficou ciente da …”</p>
+      </div>
+      <p class="hint">Nomes e números dos exemplos da apostila foram omitidos.</p>
+    </section>
+
+    <section class="unit" id="s-ass">
+      <header><h2><span class="ue">Parte 3</span>Assinatura</h2><span class="chip">Páginas 61 a 73</span></header>
+      <p>Todo documento só existe depois de <b>assinado</b> pelo Titular da OM ou por autoridade por ele delegada. Há três modalidades: <b>interinamente</b>, <b>por delegação de competência</b> (por ordem) e <b>no impedimento</b>.</p>
+
+      <h3>Interinamente <span class="chip">Página 62</span></h3>
+      <p>Quem está no cargo em caráter interino assina com a palavra “<b>interino</b>” logo após a denominação oficial do cargo.</p>
+      <div class="docx" aria-label="Modelo de assinatura interina">
+        <p>1. Remeto o expediente ora continuado para apreciação, na forma estabelecida no art. 2.1 da referência.</p>
+        <span class="sp">4 linhas</span>
+        <p class="sig">(NOME)<br>Capitão de Mar e Guerra<br>Diretor-Interino</p>
+      </div>
+
+      <h3>Por delegação de competência <span class="chip">Páginas 63 a 65</span></h3>
+      <ul>
+        <li>Cabe ao <b>Titular da OM</b> decidir se delega competência a subordinados para assinar “<b>Por ordem:</b>”. A portaria de delegação define as espécies de DA e as restrições.</li>
+        <li>O DA assinado assim produz o <b>mesmo efeito</b> daquele assinado pela autoridade delegante.</li>
+        <li>No DA interno, “Por ordem:” vem digitado ou carimbado logo abaixo do texto, no alinhamento do parágrafo.</li>
+      </ul>
+      <div class="docx" aria-label="Modelo de assinatura por ordem">
+        <p>1. Remeto o expediente ora continuado para apreciação, na forma estabelecida no art. 2.1 da referência.</p>
+        <span class="sp">2 linhas</span>
+        <p>Por ordem:</p>
+        <span class="sp">2 linhas</span>
+        <p class="sig">(NOME)<br>Capitão de Mar e Guerra<br>Diretor interino</p>
+      </div>
+      <p><b>Não</b> se usa a assinatura por delegação de competência quando o DA:</p>
+      <ul>
+        <li>comunica aplicação de pena disciplinar, salvo se imposta pelo próprio signatário, por delegação;</li>
+        <li>aprecia atos ou trabalhos de competência de autoridade de escalão mais elevado;</li>
+        <li>implica decisão sobre assunto que venha a firmar doutrina;</li>
+        <li>está em termos imperativos, de ordem ou determinação, dirigido a autoridade superior a quem assina “Por ordem:”;</li>
+        <li>vai ao CM, ao CEMA, aos demais Almirantes de Esquadra ou à autoridade superior na cadeia de comando, <b>exceto</b> em assuntos de rotina.</li>
+      </ul>
+
+      <h3>No impedimento <span class="chip">Páginas 66 a 68</span></h3>
+      <ul>
+        <li>Na ausência, prevista ou imprevista, de quem deveria assinar, o documento que não pode esperar é assinado pelo <b>substituto legal</b>, se não houver restrições administrativas.</li>
+        <li>A linguagem do texto acompanha a posição hierárquica de <b>quem assina</b> em relação ao destinatário.</li>
+        <li>No DA <b>interno</b>, a assinatura vem precedida de “<b>No impedimento de:</b>” (ou “No impto. de:”, se imprescindível).</li>
+        <li>No DA <b>externo</b>, não se usa esse termo. O texto começa com “<b>Incumbiu-me</b>” e só aparecem nome, posto e cargo de quem assina.</li>
+      </ul>
+      <div class="strips">
+        <div class="docx" aria-label="Modelo de assinatura no impedimento, DA interno">
+          <p>1. Comunico …</p>
+          <span class="sp">4 linhas</span>
+          <p>No impedimento de:</p>
+          <p class="sig">(NOME)<br>Capitão-Tenente (IM)<br>Encarregado da Divisão de Intendência</p>
+          <p class="sig">(NOME)<br>Capitão de Corveta (IM)<br>Chefe do Departamento Administrativo</p>
+        </div>
+        <div class="docx" aria-label="Modelo de assinatura no impedimento, DA externo">
+          <p>1. Incumbiu-me o Diretor de Finanças da Marinha de participar …</p>
+          <span class="sp">2 linhas</span>
+          <p>Atenciosamente,</p>
+          <span class="sp">4 linhas</span>
+          <p class="sig">(NOME)<br>Capitão de Mar e Guerra<br>Vice-Diretor</p>
+        </div>
+      </div>
+
+      <h3>Os cinco exemplos <span class="chip">Páginas 69 a 73</span></h3>
+      <p>O mesmo item 2 aparece assinado de cinco formas. Repare no verbo: o Diretor “informa”; quem assina com posto menor “participa”, porque a linguagem acompanha a hierarquia de quem assina.</p>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Página</th><th>Quem assina</th><th>Marcação</th><th>Verbo</th></tr></thead>
+          <tbody>
+            <tr><td>69</td><td>O Diretor, Vice-Almirante</td><td>nenhuma</td><td>Informo</td></tr>
+            <tr><td>70</td><td>A Diretora Interina, Capitão de Mar e Guerra</td><td>“Diretora Interina”</td><td>Participo</td></tr>
+            <tr><td>71</td><td>O Vice-Diretor de Administração, Capitão de Mar e Guerra</td><td>Por ordem:</td><td>Participo</td></tr>
+            <tr><td>72</td><td>O Chefe do Departamento de Apoio, Capitão de Corveta, no impedimento do Diretor</td><td>No impedimento de:</td><td>Participo</td></tr>
+            <tr><td>73</td><td>A Chefe do Departamento de Suprimentos, Capitão de Corveta, no impedimento do Vice-Diretor</td><td>Por ordem: e No impedimento de:</td><td>Participo</td></tr>
+          </tbody>
+        </table>
+      </div>
+      <p class="small muted">No exemplo da página 73, o documento traz ainda o carimbo “ASSINADO DIGITALMENTE”.</p>
+    </section>
+
+    <section class="unit" id="s-cop">
+      <header><h2><span class="ue">Parte 3</span>Divulgação: indicação de cópias</h2><span class="chip">Páginas 74 a 77</span></header>
+      <p>A divulgação usa “<b>Cópia:</b>” ou “<b>Distribuição</b>”, depois da assinatura. Abaixo de “Cópia:” vêm todas as cópias extraídas, com siglas de publicação oficial:</p>
+      <ol>
+        <li>as OM em <b>ordem alfabética de siglas</b>;</li>
+        <li>a <b>OM que expediu</b> o documento, obrigatoriamente no fim da lista;</li>
+        <li>por último, “<b>Arquivo</b>”, a via original destinada ao SECOM da OM.</li>
+      </ol>
+      <div class="strips">
+        <div class="docx" aria-label="Exemplo 1 de cópias">
+          <p><b>Exemplo nº 1</b></p>
+          <p>Cópias:</p>
+          <dl><dt>DAbM</dt><dd>c/anexos</dd><dt>DFM</dt><dd>c/anexo C</dd><dt>DAdM-03</dt><dd>s/anexos</dd><dt>DAdM-10</dt><dd>c/anexos A e C</dd><dt>DAdM-12.2</dt><dd>s/anexo D</dd><dt>Arquivo</dt><dd>s/anexos</dd></dl>
+          <span class="sp">a DAdM expediu: seus setores vêm no fim</span>
+        </div>
+        <div class="docx" aria-label="Exemplo 2 de cópias">
+          <p><b>Exemplo nº 2</b></p>
+          <p>Cópias:</p>
+          <p>DAbM c/anexos, DAdM s/anexo C, SGM-12.1 c/anexos e Arquivo s/anexos.</p>
+          <span class="sp">a lista também pode ser corrida</span>
+        </div>
+      </div>
+      <h3>Exercício: o exemplo nº 3 contém erros <span class="chip">Página 77</span></h3>
+      <div class="docx" aria-label="Exemplo 3 de cópias, com erros">
+        <p>Cópias:</p>
+        <dl><dt>DEnsM</dt><dd>c/anexos</dd><dt>EN</dt><dd>c/anexo C</dd><dt>CN</dt><dd>c/anexos A a C</dd><dt>CIAA</dt><dd>s/anexo B e F</dd><dt>CIAW-10</dt><dd>s/anexo D</dd><dt>CIAW-12</dt><dd>s/anexos</dd><dt>CIAW-12.4</dt><dd>c/anexos</dd><dt>Arquivo</dt><dd>s/anexos</dd></dl>
+      </div>
+      <button class="ghost" id="ex3-btn" aria-expanded="false" aria-controls="ex3-ans" style="padding:8px 12px">Mostrar os erros</button>
+      <div class="answer" id="ex3-ans" hidden>
+        <p>As OM não estão em <b>ordem alfabética de siglas</b>. O certo seria <span class="mono">CIAA, CN, DEnsM, EN</span>, depois os setores do CIAW (a OM que expediu) e, por último, o Arquivo.</p>
+        <p>Repare também em “s/anexo B e F”: dois anexos citados no singular. No exemplo nº 1, dois anexos aparecem como “c/anexos A e C”.</p>
+      </div>
+    </section>
+
+    <section class="unit" id="s-sic">
+      <header><h2><span class="ue">Parte 4</span>Segurança da Informação e Comunicação (SIC)</h2><span class="chip">Páginas 78 a 99</span></header>
+      <blockquote class="def">
+        <p>“É o conjunto de práticas, políticas e tecnologias destinadas a proteger dados e garantir a comunicação segura entre pessoas, sistemas e organizações.”</p>
+        <cite>Segurança da Informação, página 81</cite>
+      </blockquote>
+      <p>O objetivo é evitar acessos não autorizados, vazamentos, fraudes, interrupções e modificações indevidas. Na era digital, a informação é um dos ativos mais valiosos, e a SIC se aplica a governos, empresas e pessoas.</p>
+
+      <h3>Os cinco pilares <span class="chip">Página 82</span></h3>
+      <div class="tbl">
+        <table>
+          <thead><tr><th>Pilar</th><th>Garante</th><th>Exemplo</th></tr></thead>
+          <tbody>
+            <tr><td><b>Confidencialidade</b></td><td>que só pessoas autorizadas acessem as informações</td><td>sigilo dos dados, com acesso dos autorizados sempre que necessário</td></tr>
+            <tr><td><b>Integridade</b></td><td>que os dados não sejam alterados de forma indevida</td><td>funções hash para checar arquivos</td></tr>
+            <tr><td><b>Disponibilidade</b></td><td>que informações e sistemas estejam acessíveis quando necessário</td><td>servidores redundantes e backups atualizados</td></tr>
+            <tr><td><b>Autenticidade</b></td><td>a identidade dos usuários e a origem das informações</td><td>biometria ou duplo fator de autenticação</td></tr>
+            <tr><td><b>Irretratabilidade</b> (não repúdio)</td><td>que ninguém negue ações realizadas</td><td>assinatura digital com validade jurídica</td></tr>
+          </tbody>
+        </table>
+      </div>
+
+      <h3>Função hash <span class="chip">Página 83</span></h3>
+      <p>Algoritmo que funciona como uma “impressão digital” do arquivo: converte um conteúdo de qualquer tamanho numa sequência única de letras e números de <b>tamanho fixo</b>. A menor alteração, como mudar uma letra, gera um código completamente diferente.</p>
+      <ul>
+        <li><b>Verificar a integridade</b>: se o hash do seu arquivo é idêntico ao fornecido pelo criador, o arquivo não foi corrompido nem adulterado.</li>
+        <li><b>Detectar arquivos duplicados</b>.</li>
+        <li>Algoritmos mais comuns: MD5, SHA-1 e <b>SHA-256</b>, o mais moderno e seguro.</li>
+      </ul>
+
+      <h3>Segurança da Informação e Segurança de TI <span class="chip">Página 84</span></h3>
+      <p>A Segurança da Informação é mais ampla: protege a informação em si, física ou digital, abrangendo pessoas, processos, tecnologia, segurança física e RH. A Segurança de TI é um <b>subconjunto</b> dela, focado em redes, sistemas e software.</p>
+
+      <h3>Ameaças, medidas e boas práticas <span class="chip">Páginas 85 a 89</span></h3>
+      <ul>
+        <li><b>Ameaças comuns</b>: vírus, malwares, phishing, engenharia social, erros humanos, senhas fracas, wi-fi público sem segurança e falhas nos processos de comunicação.</li>
+        <li><b>Medidas técnicas</b>: criptografia, firewalls, controle de acesso e autenticação multifator. <b>Medidas organizacionais</b>: políticas, treinamentos e auditoria.</li>
+        <li><b>Boas práticas</b>: senhas fortes e únicas; não clicar em links suspeitos; sistemas e antivírus atualizados; backup regular; autenticação em dois fatores; cuidado ao compartilhar; sites HTTPS; não enviar dados sensíveis por e-mail ou app não confiável; criptografia na comunicação; atenção às redes sociais.</li>
+        <li><b>Benefícios</b> de um programa forte de SIC: continuidade de negócios, conformidade, economia de custo, maior eficiência, proteção da reputação e redução de risco.</li>
+      </ul>
+
+      <h3>Engenharia social <span class="chip">Páginas 90 a 95</span></h3>
+      <p>É a arte de <b>manipular pessoas</b>, o elo mais fraco da segurança, para que revelem informações confidenciais ou façam ações que comprometam sistemas. Explora a psicologia humana, a confiança e as emoções, e não falhas técnicas.</p>
+      <ol>
+        <li><b>Pesquisa</b> (reconhecimento): coleta de informações sobre a vítima, como redes sociais e dados públicos.</li>
+        <li><b>Criação de confiança</b>: o atacante finge ser autoridade ou pessoa confiável.</li>
+        <li><b>Manipulação</b> (engano): persuasão, urgência ou medo para a vítima clicar, baixar um anexo ou dar uma senha.</li>
+      </ol>
+      <dl class="kv">
+        <dt>Phishing</dt><dd>mensagem falsa que parece legítima e leva a um site falso.</dd>
+        <dt>Spear phishing</dt><dd>phishing direcionado a uma pessoa específica, com informações sobre ela.</dd>
+        <dt>Pretexting</dt><dd>um cenário inventado, como fingir ser do suporte técnico e pedir a senha.</dd>
+        <dt>Baiting</dt><dd>uma isca, como um pen drive “grátis” ou download com malware.</dd>
+        <dt>Tailgating</dt><dd>seguir alguém autorizado para entrar em área restrita (piggybacking).</dd>
+      </dl>
+      <p>Funciona porque usa curiosidade, medo, desejo de ajudar, ganância ou confiança, e porque é mais fácil enganar uma pessoa do que um firewall. Para se proteger: <b>desconfiar</b>, <b>verificar</b> a identidade por outro canal, fazer uma <b>pausa cognitiva</b> antes de clicar e <b>limitar</b> o que se compartilha online.</p>
+
+      <h3>Tipos de hackers <span class="chip">Páginas 96 a 98</span></h3>
+      <div class="boxes three">
+        <div><h4>Black hat</h4><p>Criminoso. Explora vulnerabilidades sem autorização para roubar dados, causar danos, obter ganho financeiro ou fraudar sistemas.</p></div>
+        <div><h4>White hat</h4><p>Ético e legal. Trabalha <b>com permissão</b> para testar a segurança, identificar e corrigir falhas.</p></div>
+        <div><h4>Gray hat</h4><p>Ambíguo. Invade <b>sem permissão</b>, mas pode avisar a empresa sobre as falhas, em busca de reconhecimento ou recompensa.</p></div>
+      </div>
+      <p>Na conclusão (página 99): pequenas ações fazem grande diferença, e todos são responsáveis pela proteção das informações.</p>
+    </section>
+
+    <footer>
+      <p>Feito a partir da apostila “Documentação Administrativa na MB: noções básicas” (UE-10, NODAM, SMV-SMO 2026), páginas 1 a 101. As referências da apostila são a Lei nº 12.527/2011, o Manual Técnico de Elaboração de Documentos Administrativos da MB, a Circular nº 27/2025 da SGM e o Estudo Dirigido de Segurança da Informação e da Comunicação.</p>
+      <p>Nos exemplos, nomes e números de militares foram omitidos. A revisão de Comunicações Navais está em <a href="#" data-hub-app="comunicacoes">outra página</a>.</p>
+    </footer>
+  </div>
+
+  <div id="p-cards" role="tabpanel" aria-labelledby="tab-cards" hidden>
+    <div class="field">
+      <label for="fc-deck">Baralho</label>
+      <select id="fc-deck"></select>
+    </div>
+    <div class="toolbar">
+      <div class="seg two" role="group" aria-label="Quais cartões mostrar">
+        <button data-filter="all" aria-pressed="true">Todos</button>
+        <button data-filter="todo" aria-pressed="false">Só os que faltam</button>
+      </div>
+      <button class="ghost" id="fc-shuffle">Embaralhar</button>
+    </div>
+    <div class="progress">
+      <div class="bar"><i id="fc-bar"></i></div>
+      <p><span id="fc-count">Já sei 0 de 0</span><span id="fc-pos"></span></p>
+    </div>
+    <article class="fc" id="fc-card" aria-live="polite">
+      <div class="meta"><span id="fc-topic"></span><span id="fc-slide"></span></div>
+      <div class="q" id="fc-q"></div>
+      <div class="a" id="fc-a" hidden></div>
+    </article>
+    <div class="actions" id="fc-actions"></div>
+    <button class="linkbtn" id="fc-reset">Zerar as marcações deste baralho</button>
+  </div>
+
+  <div id="p-quiz" role="tabpanel" aria-labelledby="tab-quiz" hidden>
+    <div id="qz"></div>
+  </div>
+  </main>
+</div>
+
+<script>
+(function(){
+  'use strict';
+
+  /* ---------- utilidades ---------- */
+  var PREFIX='nodam:';
+  var store={
+    get:function(k,d){try{var v=window.localStorage.getItem(PREFIX+k);return v===null?d:JSON.parse(v);}catch(e){return d;}},
+    set:function(k,v){try{window.localStorage.setItem(PREFIX+k,JSON.stringify(v));}catch(e){}}
+  };
+  function $(s,r){return (r||document).querySelector(s);}
+  function $$(s,r){return Array.prototype.slice.call((r||document).querySelectorAll(s));}
+  function shuffle(a){for(var i=a.length-1;i>0;i--){var j=Math.floor(Math.random()*(i+1));var t=a[i];a[i]=a[j];a[j]=t;}return a;}
+  function range(n){var a=[];for(var i=0;i<n;i++){a.push(i);}return a;}
+  function pick(a){return a[Math.floor(Math.random()*a.length)];}
+  var reduced=false;
+  try{reduced=window.matchMedia('(prefers-reduced-motion: reduce)').matches;}catch(e){}
+  function pageLabel(s){return (/\d\D+\d/.test(String(s))?'Páginas ':'Página ')+s;}
+
+  /* ---------- verbos (páginas 55 a 57) ---------- */
+  var VERBS={
+    sup:['participar','levar ao conhecimento','restituir','solicitar','consultar','submeter','transmitir','apresentar'],
+    nsub:['comunicar','consultar','encaminhar','esclarecer','informar','participar','remeter','restituir','solicitar','transmitir','apresentar'],
+    sub:['comunicar','determinar','enviar','esclarecer','informar','recomendar','remeter','restituir','apresentar']
+  };
+  var ALLV=['participar','levar ao conhecimento','submeter','solicitar','consultar','transmitir','restituir','apresentar','comunicar','encaminhar','esclarecer','informar','remeter','determinar','enviar','recomendar'];
+  var VCAT=[['sup','autoridade superior ou equivalente'],['nsub','autoridade inferior não subordinada'],['sub','autoridade subordinada']];
+
+  /* ---------- cartões ---------- */
+  var CARDS=[
+    {id:'n1',d:'grp',t:'Documento',s:'3',q:'O que é documento?',a:'Uma <b>unidade de registro de informações</b>, qualquer que seja o suporte ou formato. Pode ser <b>físico</b> ou <b>digital</b>.'},
+    {id:'n2',d:'grp',t:'Documento',s:'3',q:'Por qual sistema os DA devem tramitar?',a:'Pelo sistema de gerência de documentos homologado pela MB, o <b>SIGAD-MB</b>.'},
+    {id:'n3',d:'grp',t:'Grupos',s:'4',q:'Com base em que os DA foram analisados e agrupados?',a:'Nos documentos previstos na <b>SGM-105 (6ª Revisão)</b> e nos procedimentos técnicos do <b>MatDoc</b>, para dar mais uniformidade e padronização.'},
+    {id:'n4',d:'grp',t:'Grupos',s:'5',q:'Quais documentos formam o Padrão Ofício?',a:'Ofício (Of), Ofício Externo (OfExt), Memorando (Memo), Despacho (Desp), Comunicação Padronizada (CP) e Carta.'},
+    {id:'n5',d:'grp',t:'Grupos',s:'5',q:'Quais documentos formam o Padrão Parecer?',a:'Parecer, Atestado, Termo, Certidão, Ordem do Dia (OD) e Ordem de Serviço (OS).'},
+    {id:'n6',d:'grp',t:'Grupos',s:'5',q:'Quais documentos formam o Padrão Instrução?',a:'Instrução Permanente, Norma Permanente, Ordem Interna e Circular (Circ).'},
+    {id:'n7',d:'grp',t:'Classificação',s:'7',q:'Quanto a que os DA são classificados?',a:'Quanto ao <b>âmbito</b> (interno ou externo), à <b>precedência</b> e ao <b>acesso</b>.'},
+    {id:'n9',d:'grp',t:'Classificação',s:'7',q:'Quais são os graus de precedência dos DA?',a:'<b>URGENTE</b>, <b>ESPECIAL</b> ou <b>ROTINA</b>.<br><span class="muted">Z, Y, O, P e R são as precedências das mensagens.</span>'},
+    {id:'n10',d:'grp',t:'Classificação',s:'8',q:'Quanto ao acesso, como podem ser os DA?',a:'<b>Ostensivos</b>; <b>sigilosos</b> (ultrassecreto U, secreto S, reservado R); ou <b>informação pessoal</b>.'},
+
+    {id:'n11',d:'lgpd',t:'LGPD',s:'9',q:'Qual é o número da LGPD?',a:'<b>Lei Federal nº 13.709/2018</b>, a Lei Geral de Proteção de Dados Pessoais.'},
+    {id:'n12',d:'lgpd',t:'LGPD',s:'9',q:'O que é “tratamento” na LGPD?',a:'Toda e qualquer <b>operação realizada com dados pessoais</b>, com algumas exceções.'},
+    {id:'n13',d:'lgpd',t:'LGPD',s:'9',q:'O que a LGPD não regula?',a:'O <b>uso particular</b> (lista de contatos do celular), o <b>jornalismo</b>, a <b>arte</b>, os <b>estudos acadêmicos</b> e aspectos de <b>segurança pública</b>.'},
+    {id:'n14',d:'lgpd',t:'LGPD',s:'10 e 11',q:'Como a LGPD define dado pessoal?',a:'“Informação relacionada a pessoa natural <b>identificada ou identificável</b>.” Ex.: nome, RG, CPF, endereço, e-mail, telefone e até códigos de dispositivos que possam ser ligados a alguém.'},
+    {id:'n15',d:'lgpd',t:'LGPD',s:'11',q:'Quais são os dados pessoais sensíveis?',a:'Origem racial ou étnica; convicção religiosa; opinião política; filiação a sindicato; filiação religiosa, filosófica ou política; dado de saúde; dado da vida sexual; dado genético; dado biométrico.'},
+    {id:'n16',d:'lgpd',t:'LGPD',s:'11',q:'Informações financeiras são dados sensíveis?',a:'<b>Não</b>. Devem ser sempre protegidas, mas não são sensíveis.'},
+    {id:'n17',d:'lgpd',t:'LGPD',s:'12',q:'O que é dado anonimizado?',a:'O que <b>não está ligado a nenhuma pessoa específica</b>, como dados genéricos e estatísticos. A LGPD não regula o uso desses dados.'},
+    {id:'n18',d:'lgpd',t:'LGPD',s:'12 e 13',q:'Um e-mail pessoal como josé@gmail.com é dado pessoal?',a:'<b>Sim</b>, pela LGPD: ele se refere a uma pessoa natural identificável, mesmo sem o sobrenome. A apostila (páginas 12 e 13) diz que, sozinho, não seria.'},
+    {id:'n19',d:'lgpd',t:'LGPD',s:'13',q:'Quem são os titulares dos dados?',a:'<b>Todos nós</b>: cada pessoa é titular dos próprios dados pessoais. A lei dá a ela mais controle sobre essas informações.'},
+
+    {id:'n20',d:'lai',t:'LAI',s:'14',q:'O que a Lei 12.527/2011 regulamenta?',a:'Os procedimentos de União, Estados e Municípios para garantir o acesso a informações previsto no <b>inciso XXXIII do art. 5º</b>, no <b>inciso II do § 3º do art. 37</b> e no <b>§ 2º do art. 216</b> da CF/88.'},
+    {id:'n21',d:'lai',t:'LAI',s:'14',q:'O que é informação, para a LAI?',a:'Dados, processados ou não, que podem ser usados para produção e transmissão de conhecimento, em qualquer meio, suporte ou formato.'},
+    {id:'n22',d:'lai',t:'LAI',s:'15',q:'O que é informação sigilosa?',a:'A submetida, <b>temporariamente</b>, à restrição de acesso público em razão de sua imprescindibilidade para a segurança da sociedade e do Estado.'},
+    {id:'n23',d:'lai',t:'LAI',s:'15',q:'O que é informação pessoal, para a LAI?',a:'A relacionada à <b>intimidade, vida pessoal, honra e imagem</b> da pessoa natural identificada ou identificável.'},
+    {id:'n25',d:'lai',t:'Sigilo',s:'19',q:'O que caracteriza o grau ultrassecreto?',a:'Requer <b>excepcionais</b> medidas de segurança. O teor só deve ser conhecido por agentes públicos <b>ligados ao seu estudo ou manuseio</b>.'},
+    {id:'n26',d:'lai',t:'Sigilo',s:'19',q:'O que caracteriza o grau secreto?',a:'Requer <b>rigorosas</b> medidas de segurança. O teor pode ser conhecido por agentes públicos sem ligação íntima com o estudo ou manuseio, desde que <b>autorizados em razão da responsabilidade funcional</b>.'},
+    {id:'n27',d:'lai',t:'Sigilo',s:'20',q:'O que caracteriza o grau reservado?',a:'DA que <b>não deve, imediatamente</b>, ser do conhecimento do público em geral.'},
+    {id:'n28',d:'lai',t:'Sigilo',s:'21',q:'Quais são os prazos máximos de restrição de acesso?',a:'Ultrassecreta: <b>25 anos</b>. Secreta: <b>15 anos</b>. Reservada: <b>5 anos</b>.'},
+    {id:'n29',d:'lai',t:'Sigilo',s:'22',q:'Quem pode classificar como ultrassecreto?',a:'Presidente e Vice-Presidente da República; Ministros de Estado e autoridades com as mesmas prerrogativas; Comandantes da MB, EB e FAB; Chefes de Missões Diplomáticas e Consulares permanentes no exterior.'},
+    {id:'n30',d:'lai',t:'Sigilo',s:'23',q:'Quem pode classificar como secreto?',a:'As autoridades do grau ultrassecreto e os <b>titulares de autarquias, fundações ou empresas públicas e sociedades de economia mista</b>.'},
+    {id:'n31',d:'lai',t:'Sigilo',s:'23',q:'Quem pode classificar como reservado?',a:'As autoridades dos graus acima e as que exercem funções de <b>direção, comando ou chefia, nível DAS 101.5 ou superior</b>, ou de hierarquia equivalente.'},
+    {id:'n32',d:'lai',t:'Sigilo',s:'24',q:'Qual é o grau da reprodução de um DA sigiloso?',a:'O <b>mesmo grau do original</b>. A reprodução depende de <b>autorização da autoridade expedidora</b>.'},
+    {id:'n33',d:'lai',t:'Sigilo',s:'24',q:'Qual grau recebe um extrato de DA sigiloso?',a:'Grau <b>igual ou inferior</b> ao do original, conforme o conteúdo transcrito.'},
+    {id:'n34',d:'lai',t:'Sigilo',s:'25',q:'Como se classifica um DA com anexos sigilosos?',a:'Com grau <b>igual ou superior ao maior grau</b> dos anexos. Anexos ostensivo, secreto e reservado: o DA é, no mínimo, <b>secreto</b>.'},
+    {id:'n35',d:'lai',t:'TCI',s:'26',q:'O que é o TCI?',a:'O <b>Termo de Classificação da Informação</b>: formulário que formaliza a classificação, desclassificação, reclassificação ou redução do prazo de sigilo.'},
+    {id:'n36',d:'lai',t:'TCI',s:'26',q:'Qual é o modelo do TCI e onde ele é criado?',a:'Modelo do <b>EMA-414</b>, criado no <b>SIGAD-MB</b>.'},
+    {id:'n37',d:'lai',t:'Informação pessoal',s:'27',q:'Que assuntos a MB normalmente classifica como informação pessoal?',a:'Assuntos de <b>carreira</b> (justiça, contravenções disciplinares etc.) e de <b>saúde</b> que possam expor ou constranger o militar.'},
+    {id:'n38',d:'lai',t:'Informação pessoal',s:'27',q:'Como são tratados os DA de informação pessoal?',a:'Como <b>RESERVADO</b>, mesmo quando ostensivos.'},
+
+    {id:'n39',d:'cab',t:'Marcações',s:'29',q:'Onde se marca a precedência no documento?',a:'No <b>topo</b>, <b>centralizada</b> e <b>abaixo</b> da marcação de sigilo ou acesso restrito.'},
+    {id:'n40',d:'cab',t:'Marcações',s:'29',q:'Quem orienta a marcação de sigilo ou acesso restrito?',a:'O <b>EMA</b>, observando o editor de texto nativo do SIGAD-MB.'},
+    {id:'n41',d:'cab',t:'Composição',s:'30',q:'Quais são as partes básicas dos DA de correspondência?',a:'<b>Cabeçalho</b>, <b>texto</b>, <b>assinatura</b> e <b>indicação de cópias</b>.'},
+    {id:'n42',d:'cab',t:'Cabeçalho',s:'31',q:'Quais são as subdivisões do cabeçalho, na ordem?',a:'Timbre, nome da OM, título e número de ordem, NUP, local e data, destinatário, via, assunto, referência, anexo e vocativo.'},
+    {id:'n43',d:'cab',t:'Cabeçalho',s:'32',q:'Qual timbre é exclusivo do Comandante da Marinha?',a:'Armas Nacionais encimando “<b>MINISTÉRIO DA DEFESA</b>” e, na linha seguinte, “MARINHA DO BRASIL”. As demais autoridades usam “MARINHA DO BRASIL” e o nome da OM.'},
+    {id:'n44',d:'cab',t:'Cabeçalho',s:'33',q:'Quando o nome da OM pode ser resumido?',a:'Só em DA de <b>âmbito interno</b>, quando o nome por extenso não couber numa linha. Ex.: Delegacia em Itajaí.'},
+    {id:'n45',d:'cab',t:'Cabeçalho',s:'33',q:'Como fica o nome da OM em DA externo?',a:'<b>Completo e por extenso</b>, exceto os numerais: “COMANDO DO 5º DISTRITO NAVAL”.'},
+    {id:'n46',d:'cab',t:'Cabeçalho',s:'34',q:'Como pode ser o número de ordem?',a:'<b>Anual</b> ou <b>departamental</b>, conforme o MatDoc. Vem depois do título, que identifica a espécie de DA.'},
+    {id:'n47',d:'cab',t:'NUP',s:'35',q:'O que é o NUP?',a:'O <b>Número Único de Protocolo</b>: controla documentos, avulsos ou processos, no Sistema de Protocolo Integrado da Administração Pública Federal e, na MB, entre as OM.'},
+    {id:'n48',d:'cab',t:'NUP',s:'35',q:'Quais DA recebem NUP?',a:'INST, NORM, Port, IN, Carta, Circular, CP, Of, Of Ext, Desp, Memo, DD, OD, OS e CPPJ, além de <b>todos os DA sigilosos</b>, constituam ou não processo.'},
+    {id:'n49',d:'cab',t:'Destinatário',s:'36',q:'Quem são os destinatários de DA?',a:'Os <b>titulares de OM</b> e o <b>Vice-Chefe do Estado-Maior da Armada</b>, este só para assuntos de <b>rotina</b>. Outras pessoas, conforme o DA (carta, ofício externo).'},
+    {id:'n50',d:'cab',t:'Destinatário',s:'37',q:'Como se escrevem um e vários destinatários?',a:'Um: logo após “<b>Ao:</b>”. Vários: abaixo de “<b>Aos:</b>”, em <b>sequência hierárquica</b>.'},
+    {id:'n51',d:'cab',t:'Via',s:'38',q:'Quando se usa a tramitação “Via”?',a:'Só em DA <b>interno</b> que, antes do destinatário, precise passar por autoridades que devam conhecer ou se manifestar. Não é permitida em DA dirigido a <b>várias autoridades</b>.'},
+    {id:'n52',d:'cab',t:'Via',s:'38 e 39',q:'Em que ordem se listam as autoridades “Via”?',a:'Na <b>ordem de tramitação</b>, independente da antiguidade: primeiro quem deve conhecer primeiro.'},
+    {id:'n53',d:'cab',t:'Assunto',s:'40 e 41',q:'Como deve ser o assunto?',a:'Expressão clara e objetiva da matéria principal, como “Assunto: acidente em serviço”. Não se usa “Remessa de Documento”: discrimina-se o documento enviado.'},
+    {id:'n54',d:'cab',t:'Assunto',s:'41',q:'O que é “assunto de rotina”?',a:'Remessa de informações funcionais periódicas, de documentos ou de materiais, e comunicação de fatos comuns previstos na legislação, <b>sem juízo de valor</b>, decisões, ordens ou determinações.'},
+    {id:'n55',d:'cab',t:'Referência',s:'42',q:'Onde vão as referências nos DA interno e externo?',a:'Interno: no <b>cabeçalho</b>, após “Referência:” ou “Referências:”. Externo: <b>no texto</b>.'},
+    {id:'n56',d:'cab',t:'Referência',s:'42',q:'Quando se cita a letra da referência no texto?',a:'Só se houver mais de um documento: “ofício em referência” (há um só) e “ofício em referência C” (há mais de um).'},
+    {id:'n57',d:'cab',t:'Referência',s:'43 e 45',q:'Em que ordem se listam referências e anexos?',a:'Na <b>ordem em que são citados no texto</b>, com letras A), B)… quando há mais de um.'},
+    {id:'n58',d:'cab',t:'Anexo',s:'44',q:'Como se identifica um anexo de fora da MB?',a:'Pela própria numeração do documento, como “Of nº 30295/2017-DSI/CGU-PR, da Controladoria-Geral da União”.'},
+
+    {id:'n59',d:'dhn',t:'Datas',s:'46',q:'Como se escreve uma data por extenso?',a:'Sem zero antes do dia (<b>2 de maio de 2017</b>). O primeiro dia é “<b>1º</b>”. O ano não leva ponto.'},
+    {id:'n60',d:'dhn',t:'Datas',s:'46 e 60',q:'Como é o formato DDMMMAAAA e onde se usa?',a:'Dia com dois algarismos, três primeiras letras do mês em maiúsculas e ano com quatro algarismos: <span class="m">02JAN2022</span>. Só no <b>texto de DA interno</b>.'},
+    {id:'n61',d:'dhn',t:'Datas',s:'46',q:'Onde se usa a data com barras (DD/MM/AAAA)?',a:'Só em documento de <b>âmbito externo</b>.'},
+    {id:'n62',d:'dhn',t:'Horas',s:'47',q:'Como se escrevem as horas?',a:'<span class="m">12h</span>, <span class="m">7h15</span>, <span class="m">11h30min</span>, <span class="m">2h30min20s</span>. Com fuso, a letra no fim: <span class="m">1h30O</span>, <span class="m">12h00P</span>, <span class="m">15h50Z</span>.'},
+    {id:'n63',d:'dhn',t:'Números',s:'48',q:'Quando o número vai por extenso?',a:'Quando é <b>uma única palavra</b> (quinze, trezentos, mil), inclusive porcentagem (quinze por cento). Com mais de uma palavra, em algarismos (25, 141, 142%).'},
+    {id:'n64',d:'dhn',t:'Números',s:'48',q:'Pode escrever “25% (vinte e cinco por cento)”?',a:'<b>Não</b>. Não se usa algarismo acompanhado do extenso. A exceção são os valores monetários.'},
+    {id:'n65',d:'dhn',t:'Números',s:'48',q:'Como se escrevem valores monetários?',a:'Em algarismos, com o extenso entre parênteses: <b>R$ 100,00 (cem reais)</b>. O cifrão nunca se separa do número no fim da linha.'},
+
+    {id:'n66',d:'red',t:'Redação',s:'50',q:'Quais são as características da redação de um DA?',a:'Impessoalidade, padrão culto de linguagem, clareza, formalidade, concisão, simplicidade e objetividade.'},
+    {id:'n67',d:'red',t:'Itens',s:'51',q:'Para que serve cada um dos três itens do padrão ofício?',a:'<b>Item 1</b>: expor o fato, problema ou situação.<br><b>Item 2</b>: estudar, discutir ou analisar.<br><b>Item 3</b>: conclusão, solução, providência solicitada ou ação recomendada.'},
+    {id:'n68',d:'red',t:'Itens',s:'52',q:'Pode haver um quarto item?',a:'Sim, só para <b>informações complementares</b> importantes para a tramitação, como a alteração do grau de sigilo e da tramitação.'},
+    {id:'n69',d:'red',t:'Itens',s:'52',q:'Todo DA precisa ter pelo menos três itens?',a:'<b>Não</b>. Assuntos simples podem ter um ou dois itens.'},
+    {id:'n70',d:'red',t:'Itens',s:'53',q:'Como se subdividem os itens?',a:'Item 1, 2, 3; subitem 1.1, 2.1; alínea a), b), c); subalínea I), II), III).'},
+    {id:'n71',d:'red',t:'Itenização',s:'54',q:'Como se itemiza uma Portaria?',a:'Artigo 1º, 2º; parágrafo (§) 1º, 2º; inciso I, II; alínea a), b); item 1., 2.'},
+    {id:'n72',d:'red',t:'Itenização',s:'54',q:'Como se itemizam as Normas?',a:'Capítulo 1, 2, 3; artigo 1.1, 1.2; inciso 1.1.1, 1.1.2; alínea a), b), c); subalínea I), II), III).'},
+    {id:'n73',d:'red',t:'Itenização',s:'54',q:'Como se itemizam Lei e Decreto?',a:'Capítulo I, II, III; seção I, II, III; artigo 1º, 11, 21; parágrafo (§) 2º, 3º, 10; inciso I, II, III; alínea a), b), c).'},
+    {id:'n74',d:'red',t:'Verbos',s:'55',q:'Que verbos se usam para autoridade superior ou equivalente?',a:'Participar, levar ao conhecimento, restituir, solicitar, consultar, submeter, transmitir e apresentar.'},
+    {id:'n75',d:'red',t:'Verbos',s:'56',q:'Que verbos se usam para autoridade inferior não subordinada?',a:'Comunicar, consultar, encaminhar, esclarecer, informar, participar, remeter, restituir, solicitar, transmitir e apresentar.'},
+    {id:'n76',d:'red',t:'Verbos',s:'57',q:'Que verbos se usam para autoridade subordinada?',a:'Comunicar, determinar, enviar, esclarecer, informar, recomendar, remeter, restituir e apresentar.'},
+    {id:'n77',d:'red',t:'Verbos',s:'55 a 57',q:'Que verbos aparecem nas três listas?',a:'<b>Restituir</b> e <b>apresentar</b>.'},
+    {id:'n78',d:'red',t:'Verbos',s:'55 a 57',q:'Que verbos aparecem em uma única lista?',a:'Só para superior: <b>levar ao conhecimento</b> e <b>submeter</b>.<br>Só para inferior não subordinada: <b>encaminhar</b>.<br>Só para subordinada: <b>determinar</b>, <b>enviar</b> e <b>recomendar</b>.'},
+    {id:'n79',d:'red',t:'Menção a militares',s:'58',q:'Como se cita um militar no texto do DA?',a:'Oficial: <b>posto e corpo (ou quadro)</b> + nome, sem a sigla CA para o Corpo da Armada. Praça: <b>graduação e especialidade</b> + nome. Ex.: “CT (Md) [NIP] [NOME]”, “3ºSG-ES [NIP] [NOME]”.'},
+
+    {id:'n80',d:'ass',t:'Assinatura',s:'61',q:'Quando um documento passa a existir?',a:'Só depois de <b>assinado</b> pelo Titular da OM ou por autoridade por ele delegada.'},
+    {id:'n81',d:'ass',t:'Assinatura',s:'61',q:'Quais são as modalidades de assinatura?',a:'<b>Interinamente</b>, <b>por delegação de competência</b> (por ordem) e <b>no impedimento</b>.'},
+    {id:'n82',d:'ass',t:'Assinatura',s:'62',q:'Como se assina interinamente?',a:'Com a palavra “<b>interino</b>” logo após a denominação oficial do cargo. Ex.: Diretor-Interino.'},
+    {id:'n83',d:'ass',t:'Por ordem',s:'63',q:'Quem decide delegar competência para assinar “Por ordem:”?',a:'O <b>Titular da OM</b>. A portaria de delegação define as espécies de DA e as restrições.'},
+    {id:'n84',d:'ass',t:'Por ordem',s:'63',q:'Que efeito tem o DA assinado por delegação de competência?',a:'O <b>mesmo efeito</b> daquele assinado pela autoridade delegante.'},
+    {id:'n85',d:'ass',t:'Por ordem',s:'64',q:'Onde aparece o “Por ordem:” no DA interno?',a:'Digitado ou carimbado logo abaixo do texto, no mesmo alinhamento do parágrafo, antes do nome de quem assina.'},
+    {id:'n86',d:'ass',t:'Por ordem',s:'65',q:'Quando NÃO se usa a assinatura por delegação de competência?',a:'Pena disciplinar (salvo imposta pelo próprio signatário); apreciação de atos de escalão mais elevado; decisão que firme doutrina; ordem a autoridade superior a quem assina; DA ao CM, ao CEMA, aos Almirantes de Esquadra ou à autoridade superior na cadeia de comando, exceto rotina.'},
+    {id:'n87',d:'ass',t:'Impedimento',s:'66',q:'Quem assina no impedimento, e com que linguagem?',a:'O <b>substituto legal</b>, quando o documento não pode esperar e não há restrições administrativas. A linguagem segue a posição hierárquica de <b>quem assina</b>.'},
+    {id:'n88',d:'ass',t:'Impedimento',s:'66 e 67',q:'Como aparece o impedimento no DA interno?',a:'“<b>No impedimento de:</b>” (ou “No impto. de:”, se imprescindível), seguido da identificação da autoridade impedida e, abaixo, de quem assina.'},
+    {id:'n89',d:'ass',t:'Impedimento',s:'68',q:'E no DA externo, como fica o impedimento?',a:'Não se usa “No impedimento de:”. O texto começa com “<b>Incumbiu-me</b>” e só aparecem nome, posto e cargo de quem assina.'},
+    {id:'n90',d:'ass',t:'Exemplos',s:'69 a 73',q:'Por que os exemplos trocam “Informo” por “Participo”?',a:'O Diretor (Vice-Almirante) “informa”. Quem assina com posto menor, interinamente, por ordem ou no impedimento, “participa”, porque a linguagem acompanha a hierarquia de <b>quem assina</b>.'},
+    {id:'n92',d:'ass',t:'Cópias',s:'74',q:'Como se indica a divulgação do DA?',a:'Com “<b>Cópia:</b>” ou “<b>Distribuição</b>”, depois da assinatura, usando siglas de publicação oficial.'},
+    {id:'n93',d:'ass',t:'Cópias',s:'74',q:'Em que ordem se listam as cópias?',a:'OM em <b>ordem alfabética de siglas</b>; a OM que expediu vem <b>no fim da lista</b>; por último, “<b>Arquivo</b>”, a via original do SECOM.'},
+    {id:'n94',d:'ass',t:'Cópias',s:'75 e 76',q:'Como se indica o que segue com cada cópia?',a:'Com “c/” e “s/”: “DAbM c/anexos”, “DFM c/anexo C”, “DAdM-03 s/anexos”. A lista pode ser vertical ou corrida, separada por vírgulas.'},
+    {id:'n95',d:'ass',t:'Cópias',s:'77',q:'Qual é o erro principal do exemplo nº 3 de cópias?',a:'As OM não estão em ordem alfabética: o certo seria CIAA, CN, DEnsM e EN, depois os setores do CIAW e o Arquivo. Repare também em “s/anexo B e F”, dois anexos no singular.'},
+
+    {id:'n96',d:'sic',t:'SIC',s:'81',q:'O que é Segurança da Informação?',a:'Conjunto de <b>práticas, políticas e tecnologias</b> para proteger dados e garantir a comunicação segura, evitando acessos não autorizados, vazamentos, fraudes, interrupções e modificações indevidas.'},
+    {id:'n97',d:'sic',t:'Pilares',s:'82',q:'Quais são os cinco pilares da SIC?',a:'<b>Confidencialidade</b>, <b>integridade</b>, <b>disponibilidade</b>, <b>autenticidade</b> e <b>irretratabilidade</b> (não repúdio).'},
+    {id:'n98',d:'sic',t:'Pilares',s:'82',q:'Confidencialidade: o que garante?',a:'Que só pessoas autorizadas tenham acesso às informações.'},
+    {id:'n99',d:'sic',t:'Pilares',s:'82',q:'Integridade: o que garante e qual o exemplo?',a:'Que os dados não sejam alterados de forma indevida. Exemplo: <b>funções hash</b> para checar arquivos.'},
+    {id:'n100',d:'sic',t:'Pilares',s:'82',q:'Disponibilidade: o que garante e qual o exemplo?',a:'Que informações e sistemas estejam acessíveis quando necessário. Exemplo: <b>servidores redundantes e backups</b>.'},
+    {id:'n101',d:'sic',t:'Pilares',s:'82',q:'Autenticidade: o que garante e qual o exemplo?',a:'Confirma a <b>identidade dos usuários e a origem</b> das informações. Exemplo: biometria ou duplo fator de autenticação.'},
+    {id:'n102',d:'sic',t:'Pilares',s:'82',q:'Irretratabilidade: o que garante e qual o exemplo?',a:'Impede que alguém <b>negue ações realizadas</b>. Exemplo: <b>assinatura digital</b> com validade jurídica.'},
+    {id:'n103',d:'sic',t:'Hash',s:'83',q:'O que é uma função hash?',a:'Algoritmo que funciona como “impressão digital” do arquivo, convertendo qualquer conteúdo numa sequência de <b>tamanho fixo</b>. A menor alteração gera um código completamente diferente.'},
+    {id:'n104',d:'sic',t:'Hash',s:'83',q:'Para que serve o hash e quais algoritmos são citados?',a:'Verificar a <b>integridade</b> e detectar arquivos duplicados. MD5, SHA-1 e <b>SHA-256</b>, o mais moderno e seguro.'},
+    {id:'n105',d:'sic',t:'SI e TI',s:'84',q:'Qual é a diferença entre Segurança da Informação e Segurança de TI?',a:'A SI é mais ampla: protege a informação física ou digital, com pessoas, processos, tecnologia, segurança física e RH. A Segurança de TI é um <b>subconjunto</b> dela, focado em redes, sistemas e software.'},
+    {id:'n106',d:'sic',t:'Ameaças',s:'85',q:'Quais são as ameaças comuns e as medidas técnicas?',a:'Ameaças: vírus, malwares, phishing, engenharia social, erros humanos, senhas fracas, wi-fi público e falhas de comunicação. Medidas técnicas: criptografia, firewalls, controle de acesso e autenticação multifator.'},
+    {id:'n107',d:'sic',t:'Boas práticas',s:'86 e 87',q:'Cite boas práticas de segurança da informação.',a:'Senhas fortes e únicas; não clicar em links suspeitos; sistemas e antivírus atualizados; backup regular; 2FA; sites HTTPS; não enviar dados sensíveis por e-mail ou app não confiável; criptografia; atenção às redes sociais.'},
+    {id:'n108',d:'sic',t:'Benefícios',s:'89',q:'Quais são os benefícios de um programa forte de SIC?',a:'Continuidade de negócios, conformidade, economia de custo, maior eficiência, proteção da reputação e redução de risco.'},
+    {id:'n109',d:'sic',t:'Engenharia social',s:'92',q:'O que é engenharia social?',a:'A arte de <b>manipular pessoas</b>, o elo mais fraco da segurança, para que revelem informações ou façam ações que comprometam sistemas, explorando psicologia, confiança e emoções.'},
+    {id:'n110',d:'sic',t:'Engenharia social',s:'93',q:'Quais são as etapas de um ataque de engenharia social?',a:'1. <b>Pesquisa</b> (reconhecimento). 2. <b>Criação de confiança</b>. 3. <b>Manipulação</b> (engano), com persuasão, urgência ou medo.'},
+    {id:'n111',d:'sic',t:'Engenharia social',s:'94 e 95',q:'Diferencie phishing, spear phishing, pretexting, baiting e tailgating.',a:'<b>Phishing</b>: mensagem falsa que parece legítima. <b>Spear phishing</b>: phishing direcionado a uma pessoa. <b>Pretexting</b>: cenário inventado. <b>Baiting</b>: isca, como pen drive com malware. <b>Tailgating</b>: seguir alguém autorizado para entrar.'},
+    {id:'n112',d:'sic',t:'Engenharia social',s:'95',q:'Como se proteger da engenharia social?',a:'<b>Desconfiar</b>, <b>verificar</b> a identidade por outro canal, fazer uma <b>pausa cognitiva</b> antes de clicar e <b>limitar</b> o que se compartilha online.'},
+    {id:'n113',d:'sic',t:'Hackers',s:'96 a 98',q:'Quais são os três tipos de hackers?',a:'<b>Black hat</b>: criminoso, por malícia ou ganho. <b>White hat</b>: ético, com permissão. <b>Gray hat</b>: invade sem permissão, mas pode reportar as falhas.'}
+  ];
+
+  /* ---------- simulado: questões fixas ---------- */
+  var QUIZ=[
+    {d:'grp',s:'3',q:'Documento é:',o:['uma unidade de registro de informações, qualquer que seja o suporte ou formato','somente o registro em papel assinado','qualquer arquivo digital da MB','o conjunto de mensagens de uma OM'],ok:0,e:'Pode ser físico ou digital.'},
+    {d:'grp',s:'3',q:'Os DA devem tramitar por meio do:',o:['SIGAD-MB','correio eletrônico pessoal','BONO','Circuito 102'],ok:0,e:'O sistema de gerência de documentos homologado pela MB.'},
+    {d:'grp',s:'4',q:'A análise que agrupou os DA tomou como base os documentos previstos na:',o:['SGM-105 (6ª Revisão)','Lei de Acesso à Informação','LGPD','EMA-414'],ok:0,e:'E os procedimentos técnicos do MatDoc.'},
+    {d:'grp',s:'5',q:'Pertencem ao Padrão Ofício:',o:['Ofício, Ofício Externo, Memorando, Despacho, Comunicação Padronizada e Carta','Parecer, Atestado, Termo e Certidão','Instrução Permanente, Norma Permanente e Ordem Interna','Ordem do Dia, Ordem de Serviço e Circular'],ok:0,e:'OD e OS são do Padrão Parecer; a Circular, do Padrão Instrução.'},
+    {d:'grp',s:'5',q:'A Ordem do Dia (OD) pertence ao padrão:',o:['Ofício','Parecer','Instrução','Normativo'],ok:1,e:'Padrão Parecer: Parecer, Atestado, Termo, Certidão, OD e OS.'},
+    {d:'grp',s:'5',q:'A Circular (Circ) pertence ao padrão:',o:['Ofício','Parecer','Instrução','Declaratório'],ok:2,e:'Padrão Instrução: Instrução Permanente, Norma Permanente, Ordem Interna e Circular.'},
+    {d:'grp',s:'7',q:'Os graus de precedência dos DA são:',o:['URGENTE, ESPECIAL e ROTINA','Instantânea, Emergência, Imediata, Preferencial e Rotina','Ultrassecreto, Secreto e Reservado','Interno e Externo'],ok:0,e:'Z, Y, O, P e R são as precedências das mensagens, não dos DA.'},
+    {d:'grp',s:'7',q:'Quanto ao âmbito, os DA classificam-se em:',o:['interno e externo','ostensivo e sigiloso','urgente e rotina','normativo e declaratório'],ok:0,e:'Os DA são classificados quanto ao âmbito, à precedência e ao acesso.'},
+    {d:'grp',s:'8',q:'Quanto ao acesso, os DA podem ser:',o:['ostensivos, sigilosos (U, S, R) ou de informação pessoal','ostensivos ou confidenciais','apenas reservados ou secretos','urgentes, especiais ou de rotina'],ok:0,e:'Página 8.'},
+
+    {d:'lgpd',s:'9',q:'A LGPD é a Lei Federal nº:',o:['13.709/2018','12.527/2011','8.112/1990','13.105/2015'],ok:0,e:'A 12.527/2011 é a Lei de Acesso à Informação.'},
+    {d:'lgpd',s:'9',q:'A LGPD NÃO regula:',o:['os estudos acadêmicos','o tratamento de dados de clientes por empresas','o uso de dados pessoais em compras on-line','a coleta de dados pessoais por órgãos públicos'],ok:0,e:'Também ficam de fora o uso particular, o jornalismo, a arte e aspectos de segurança pública.'},
+    {d:'lgpd',s:'9',q:'Para a LGPD, “tratamento” é:',o:['toda e qualquer operação realizada com dados pessoais','apenas o armazenamento de dados sensíveis','somente a venda de dados a terceiros','a anonimização de dados'],ok:0,e:'Com algumas exceções.'},
+    {d:'lgpd',s:'10',q:'Dado pessoal é a informação relacionada a pessoa natural:',o:['identificada ou identificável','maior de 18 anos','com CPF ativo','que autorizou o uso'],ok:0,e:'Inclui nome, RG, CPF, endereço, e-mail e telefone.'},
+    {d:'lgpd',s:'11',q:'NÃO é dado pessoal sensível:',o:['informação financeira','dado de saúde','dado biométrico','opinião política'],ok:0,e:'Informações financeiras devem ser protegidas, mas não são sensíveis.'},
+    {d:'lgpd',s:'11',q:'São dados pessoais sensíveis, EXCETO:',o:['endereço residencial','origem racial ou étnica','filiação a sindicato','dado genético'],ok:0,e:'Endereço é dado pessoal, mas não sensível.'},
+    {d:'lgpd',s:'12',q:'A média de idade dos clientes de uma loja, sem identificar ninguém, é:',o:['dado anonimizado','dado pessoal sensível','informação sigilosa','dado pessoal'],ok:0,e:'A LGPD não regula o uso desses dados genéricos e estatísticos.'},
+    {d:'lgpd',s:'12 e 13',q:'Pela LGPD, um e-mail pessoal como josé@gmail.com:',o:['é dado pessoal, pois se refere a uma pessoa natural identificável','não é dado pessoal, pois não identifica um José específico','é dado pessoal sensível','é informação sigilosa'],ok:0,e:'Dado pessoal é a informação relacionada a pessoa natural identificada ou identificável (LGPD, art. 5º, I). A apostila (páginas 12 e 13) diz que, sozinho, ele não seria dado pessoal.'},
+    {d:'lgpd',s:'13',q:'Os “titulares” dos dados pessoais são:',o:['as próprias pessoas a quem os dados se referem','as empresas que coletam os dados','os órgãos públicos','os provedores de internet'],ok:0,e:'A lei busca dar a eles mais controle sobre os próprios dados.'},
+
+    {d:'lai',s:'14',q:'A LAI regulamenta o acesso a informações previsto, entre outros, no:',o:['inciso XXXIII do art. 5º da CF/88','art. 142 da CF/88','art. 1º da LGPD','EMA-414'],ok:0,e:'Também no inciso II do § 3º do art. 37 e no § 2º do art. 216.'},
+    {d:'lai',s:'15',q:'Pela LAI, informação pessoal é a relacionada:',o:['à intimidade, vida pessoal, honra e imagem da pessoa natural identificada ou identificável','à segurança da sociedade e do Estado','a projetos de pesquisa e desenvolvimento','a qualquer dado em meio digital'],ok:0,e:'Página 15.'},
+    {d:'lai',s:'19',q:'O grau que requer excepcionais medidas de segurança, com teor só para agentes ligados ao seu estudo ou manuseio, é o:',o:['ultrassecreto','secreto','reservado','acesso restrito'],ok:0,e:'O secreto requer rigorosas medidas; o reservado não deve, imediatamente, ser do conhecimento do público.'},
+    {d:'lai',s:'19',q:'No grau secreto, o teor pode ser conhecido por agentes públicos que:',o:['sejam autorizados em razão da responsabilidade funcional, mesmo sem ligação íntima com o estudo','tenham posto de oficial superior','trabalhem na mesma OM','tenham assinado o TCI'],ok:0,e:'Página 19.'},
+    {d:'lai',s:'20',q:'Reservado é o DA que:',o:['não deve, imediatamente, ser do conhecimento do público em geral','exige excepcionais medidas de segurança','só pode ser lido pelo Comandante','nunca pode ser desclassificado'],ok:0,e:'Página 20.'},
+    {d:'lai',s:'21',q:'O prazo máximo de restrição de uma informação ultrassecreta é:',o:['25 anos','15 anos','5 anos','50 anos'],ok:0,e:'Secreta: 15 anos. Reservada: 5 anos.'},
+    {d:'lai',s:'22 e 23',q:'NÃO tem competência para classificar no grau ultrassecreto:',o:['o titular de uma autarquia','o Presidente da República','o Comandante da Marinha','o Chefe de Missão Diplomática permanente no exterior'],ok:0,e:'Titulares de autarquias classificam até o grau secreto.'},
+    {d:'lai',s:'23',q:'No grau reservado, além das autoridades dos graus acima, classificam as que exercem direção, comando ou chefia de nível:',o:['DAS 101.5 ou superior','DAS 101.1 ou superior','DAS 101.3','qualquer nível'],ok:0,e:'Ou de hierarquia equivalente.'},
+    {d:'lai',s:'24',q:'A reprodução do todo ou de parte de um DA sigiloso:',o:['tem o mesmo grau do original e depende de autorização da autoridade expedidora','pode ter grau inferior, a critério de quem copia','é sempre ostensiva','é proibida'],ok:0,e:'Já o extrato pode ter grau igual ou inferior.'},
+    {d:'lai',s:'24',q:'Um extrato de DA sigiloso recebe grau de sigilo:',o:['igual ou inferior ao do original, conforme o conteúdo transcrito','sempre igual ao do original','sempre superior ao do original','sempre ostensivo'],ok:0,e:'Página 24.'},
+    {d:'lai',s:'25',q:'Um DA tem três anexos: um ostensivo, um secreto e um reservado. O DA será classificado, no mínimo, como:',o:['secreto','reservado','ostensivo','ultrassecreto'],ok:0,e:'Grau igual ou superior ao maior grau dos anexos.'},
+    {d:'lai',s:'26',q:'O TCI formaliza:',o:['classificação, desclassificação, reclassificação ou redução do prazo de sigilo','apenas a reprodução de DA sigiloso','a delegação de competência para assinar','a tramitação “Via”'],ok:0,e:'Termo de Classificação da Informação, criado no SIGAD-MB.'},
+    {d:'lai',s:'26',q:'O modelo do TCI está no:',o:['EMA-414','MD33-M-02','SGM-105','MatDoc'],ok:0,e:'O TCI é criado no SIGAD-MB.'},
+    {d:'lai',s:'27',q:'Na MB, DA de informação pessoal, mesmo ostensivos, são tratados como:',o:['RESERVADO','SECRETO','ULTRASSECRETO','URGENTE'],ok:0,e:'Ex.: assuntos de carreira (justiça, contravenções disciplinares) e de saúde.'},
+
+    {d:'cab',s:'29',q:'A precedência é marcada:',o:['no topo, centralizada, abaixo do sigilo ou acesso restrito','no rodapé, à direita','acima do sigilo, à esquerda','depois da assinatura'],ok:0,e:'A marcação de sigilo segue as orientações do EMA.'},
+    {d:'cab',s:'30',q:'Os DA de correspondência compõem-se basicamente de:',o:['cabeçalho, texto, assinatura e indicação de cópias','preâmbulo, endereço, prefixo e texto','timbre, assunto e fecho','título, NUP e anexo'],ok:0,e:'Preâmbulo, endereço e prefixo são partes da mensagem, não do DA.'},
+    {d:'cab',s:'31',q:'Qual destas NÃO é subdivisão do cabeçalho?',o:['indicação de cópias','NUP','via','vocativo'],ok:0,e:'A indicação de cópias vem depois da assinatura.'},
+    {d:'cab',s:'31',q:'No cabeçalho, o NUP vem logo depois de:',o:['título e número de ordem','local e data','destinatário','assunto'],ok:0,e:'Ordem: timbre, nome da OM, título e número de ordem, NUP, local e data, destinatário, via, assunto, referência, anexo e vocativo.'},
+    {d:'cab',s:'32',q:'O timbre com “MINISTÉRIO DA DEFESA” acima de “MARINHA DO BRASIL” é de uso exclusivo do:',o:['Comandante da Marinha','Chefe do Estado-Maior da Armada','titular de cada OM','Ministro da Defesa'],ok:0,e:'As demais autoridades usam “MARINHA DO BRASIL” e o nome da OM.'},
+    {d:'cab',s:'33',q:'Em DA de âmbito externo, o nome da OM é escrito:',o:['por completo e por extenso, exceto os numerais','de forma resumida','só com a sigla','por extenso, inclusive os numerais'],ok:0,e:'Ex.: “COMANDO DO 5º DISTRITO NAVAL”.'},
+    {d:'cab',s:'34',q:'O número de ordem do DA pode ser:',o:['anual ou departamental','apenas anual','sequencial desde a criação da OM','igual ao NUP'],ok:0,e:'Conforme o MatDoc.'},
+    {d:'cab',s:'35',q:'Deve receber NUP:',o:['todo DA sigiloso, mesmo que não constitua processo','apenas DA externo','apenas processos','apenas ofícios'],ok:0,e:'Também INST, NORM, Port, IN, Carta, Circular, CP, Of, Of Ext, Desp, Memo, DD, OD, OS e CPPJ.'},
+    {d:'cab',s:'36',q:'Ao Vice-Chefe do Estado-Maior da Armada só podem ser endereçados DA que tratem de:',o:['assunto de rotina','assunto sigiloso','pena disciplinar','alteração de doutrina'],ok:0,e:'Os destinatários de DA são os titulares de OM e o VCEMA.'},
+    {d:'cab',s:'37',q:'DA endereçado a várias autoridades: elas são relacionadas abaixo de “Aos:”:',o:['em sequência hierárquica','em ordem alfabética','na ordem de tramitação','por ordem de chegada'],ok:0,e:'A ordem de tramitação vale para a “Via”.'},
+    {d:'cab',s:'38',q:'A tramitação “Via”:',o:['só se aplica a DA interno e não é permitida em DA dirigido a várias autoridades','vale para qualquer DA externo','segue sempre a antiguidade das autoridades','substitui o destinatário'],ok:0,e:'A ordem segue quem deve conhecer primeiro.'},
+    {d:'cab',s:'38 e 39',q:'A ordem das autoridades “Via” segue:',o:['a ordem de tramitação, independente da antiguidade','a antiguidade','a ordem alfabética','a sequência hierárquica'],ok:0,e:'Prevalece a necessidade de quem deve conhecer primeiro.'},
+    {d:'cab',s:'41',q:'Sobre o assunto do DA, é correto:',o:['não usar “Remessa de Documento”, e sim discriminar o documento encaminhado','usar “Remessa de Documento” em todo encaminhamento','escrever o assunto só no texto','usar sempre letras maiúsculas'],ok:0,e:'Ex.: “Assunto: remessa de laudo médico”.'},
+    {d:'cab',s:'42',q:'Em DA de âmbito externo, as referências são citadas:',o:['no texto','no cabeçalho, após “Referência:”','no rodapé','na indicação de cópias'],ok:0,e:'No DA interno, vão no cabeçalho.'},
+    {d:'cab',s:'42',q:'Há só um ofício na lista de referências. No texto, ele é citado como:',o:['“ofício em referência”','“ofício em referência A”','“ofício referenciado nº 1”','“Ref. A”'],ok:0,e:'A letra só aparece quando há mais de um documento.'},
+    {d:'cab',s:'43 e 45',q:'Referências e anexos são listados:',o:['na ordem em que são citados no texto','em ordem alfabética','por data do documento','por grau de sigilo'],ok:0,e:'Com letras A), B)… quando há mais de um.'},
+
+    {d:'dhn',s:'46',q:'A forma correta de escrever a data por extenso é:',o:['2 de maio de 2017','02 de maio de 2017','2 de maio de 2.017','02/05/2017'],ok:0,e:'Sem zero antes do dia e sem ponto no ano.'},
+    {d:'dhn',s:'46',q:'O primeiro dia do mês, por extenso, é indicado como:',o:['1º','01','1','primeiro'],ok:0,e:'Ex.: 1º de maio de 2026.'},
+    {d:'dhn',s:'46 e 60',q:'No texto de um DA interno, a data de uso corrente fica:',o:['02JAN2022','2JAN2022','02/01/2022','02 jan. 2022'],ok:0,e:'DDMMMAAAA: dia com dois algarismos, mês com três letras maiúsculas e ano com quatro algarismos.'},
+    {d:'dhn',s:'46',q:'O formato com barras (DD/MM/AAAA) só deve ser usado:',o:['em documento de âmbito externo','no texto de DA interno','nunca','em mensagens'],ok:0,e:'No texto do DA interno, usa-se DDMMMAAAA.'},
+    {d:'dhn',s:'47',q:'Qual destas horas está grafada como nos exemplos da apostila?',o:['11h30min','11:30','11.30h','11h30m'],ok:0,e:'Outros exemplos: 12h, 7h15, 2h30min20s.'},
+    {d:'dhn',s:'47',q:'Em “12h00P”, a letra P indica:',o:['o fuso horário','a precedência Preferencial','o período da tarde','pontualidade'],ok:0,e:'A letra aparece quando se especifica a hora em determinado fuso.'},
+    {d:'dhn',s:'48',q:'Qual está correto?',o:['“dezoito apresentaram defeitos”','“18 (dezoito) apresentaram defeitos”','“dezoito (18) apresentaram defeitos”','“25% (vinte e cinco por cento)”'],ok:0,e:'Número de uma palavra vai por extenso, e não se usa algarismo com extenso, exceto em valor monetário.'},
+    {d:'dhn',s:'48',q:'Valores monetários são escritos:',o:['em algarismos, com o extenso entre parênteses: R$ 100,00 (cem reais)','só por extenso','só em algarismos','por extenso, com o número entre parênteses'],ok:0,e:'O cifrão nunca se separa do número no fim da linha.'},
+    {d:'dhn',s:'49',q:'“…que ____ dos gastos referem-se a ____ do montante…”. Complete conforme a regra:',o:['cinco por cento; 35%','5%; trinta e cinco por cento','cinco por cento; trinta e cinco por cento','5%; 35%'],ok:0,e:'“Cinco” é uma palavra (por extenso); “trinta e cinco” tem mais de uma (algarismos).'},
+
+    {d:'red',s:'50',q:'NÃO é característica da redação de um DA:',o:['pessoalidade','clareza','concisão','formalidade'],ok:0,e:'A redação deve ser impessoal.'},
+    {d:'red',s:'51',q:'No padrão ofício, o item 2 destina-se:',o:['ao estudo do fato, discussão do problema ou análise da situação','à exposição do fato','à conclusão ou solução proposta','às informações complementares'],ok:0,e:'Item 1: exposição. Item 3: conclusão, solução ou providência.'},
+    {d:'red',s:'51',q:'A providência solicitada ou a ação recomendada vai no:',o:['item 3','item 1','item 2','item 4'],ok:0,e:'O item 4, quando existe, é para informações complementares.'},
+    {d:'red',s:'52',q:'O quarto item, quando existe, destina-se a:',o:['informações complementares importantes para a tramitação','repetir a conclusão','listar os anexos','agradecimentos'],ok:0,e:'Ex.: alteração do grau de sigilo e da tramitação.'},
+    {d:'red',s:'52',q:'Sobre o número de itens de um DA:',o:['assuntos simples podem ter um ou dois itens','todo DA deve ter pelo menos três itens','todo DA deve ter quatro itens','o número é livre só no DA externo'],ok:0,e:'Página 52.'},
+    {d:'red',s:'53',q:'A sequência correta de subdivisão é:',o:['item 1; subitem 1.1; alínea a); subalínea I)','item I; subitem a); alínea 1.1; subalínea 1)','artigo 1º; parágrafo 1º; inciso I','capítulo 1; seção I; artigo 1.1'],ok:0,e:'Vale para DA normativo (exceto Portaria), de correspondência e declaratório.'},
+    {d:'red',s:'54',q:'Numa Portaria, a itenização começa por:',o:['artigo 1º, 2º','item 1, 2, 3','capítulo I, II, III','capítulo 1, 2, 3'],ok:0,e:'Depois: parágrafo (§), inciso, alínea e item.'},
+    {d:'red',s:'54',q:'Nas Normas, os artigos são numerados como:',o:['1.1, 1.2','1º, 2º','I, II','a), b)'],ok:0,e:'Normas: capítulo 1, 2, 3; artigo 1.1, 1.2; inciso 1.1.1, 1.1.2.'},
+    {d:'red',s:'54',q:'Em Lei e Decreto, capítulos e seções são numerados com:',o:['algarismos romanos (I, II, III)','algarismos arábicos (1, 2, 3)','letras (a, b, c)','números decimais (1.1, 1.2)'],ok:0,e:'Artigos: 1º, 11, 21. Parágrafos: § 2º, 3º, 10.'},
+    {d:'red',s:'55',q:'Num DA para autoridade superior, pode-se usar o verbo:',o:['submeter','determinar','enviar','recomendar'],ok:0,e:'Determinar, enviar e recomendar são para subordinada.'},
+    {d:'red',s:'57',q:'O verbo “determinar” só pode ser usado em DA para autoridade:',o:['subordinada','superior ou equivalente','inferior não subordinada','de outra Força'],ok:0,e:'Página 57.'},
+    {d:'red',s:'56',q:'O único verbo que aparece só na lista para autoridade inferior não subordinada é:',o:['encaminhar','informar','comunicar','remeter'],ok:0,e:'Informar, comunicar e remeter também valem para subordinada.'},
+    {d:'red',s:'58',q:'Como se menciona um oficial do Corpo da Armada no texto?',o:['posto, NIP e nome, sem a sigla CA','posto, CA, NIP e nome','só o nome','nome e posto entre parênteses'],ok:0,e:'Os demais corpos e quadros aparecem, como CT (Md) e CMG (EN).'},
+    {d:'red',s:'58',q:'Praças são citadas por:',o:['graduação e especialidade, seguidas do nome','posto e corpo','nome e NIP apenas','especialidade e OM'],ok:0,e:'Ex.: “3ºSG-ES [NIP] [NOME]”.'},
+
+    {d:'ass',s:'61',q:'São modalidades de assinatura previstas:',o:['interinamente, por delegação de competência (por ordem) e no impedimento','por procuração, por ordem e por ofício','titular, interino e honorário','digital, física e carimbada'],ok:0,e:'Página 61.'},
+    {d:'ass',s:'61',q:'Um documento só existe depois de:',o:['assinado pelo Titular da OM ou por autoridade por ele delegada','receber NUP','ser arquivado','ser lido pelo destinatário'],ok:0,e:'Página 61.'},
+    {d:'ass',s:'62',q:'Na assinatura interina, a palavra “interino” vem:',o:['logo após a denominação oficial do cargo','antes do nome','no início do texto','depois da indicação de cópias'],ok:0,e:'Ex.: Diretor-Interino.'},
+    {d:'ass',s:'63',q:'Quem decide sobre delegar competência para assinar “Por ordem:”?',o:['o Titular da OM','o Imediato','o encarregado da secretaria','o destinatário'],ok:0,e:'A portaria de delegação define as espécies de DA e as restrições.'},
+    {d:'ass',s:'63',q:'O DA assinado por delegação de competência:',o:['produz o mesmo efeito daquele assinado pela autoridade delegante','tem efeito apenas informativo','precisa ser ratificado pelo titular','vale só dentro da OM'],ok:0,e:'Página 63.'},
+    {d:'ass',s:'65',q:'A assinatura “Por ordem:” PODE ser usada quando o DA:',o:['trata de assunto de rotina dirigido ao CEMA','firma doutrina','aprecia atos de escalão mais elevado','dá ordem a autoridade superior a quem assina'],ok:0,e:'Para CM, CEMA e Almirantes de Esquadra, só em assuntos de rotina.'},
+    {d:'ass',s:'65',q:'NÃO se usa assinatura por delegação de competência em DA que:',o:['comunique aplicação de pena disciplinar não imposta pelo signatário','remeta documentos de rotina','encaminhe informações periódicas','trate de assunto rotineiro da OM'],ok:0,e:'Salvo se a pena for imposta pelo próprio signatário, por delegação.'},
+    {d:'ass',s:'66',q:'No impedimento, a linguagem do texto deve ser compatível com a posição hierárquica de:',o:['quem está assinando, em relação ao destinatário','a autoridade impedida','o Comandante da Marinha','o remetente original'],ok:0,e:'Por isso os exemplos trocam “Informo” por “Participo”.'},
+    {d:'ass',s:'66',q:'Em DA interno, a assinatura no impedimento é precedida de:',o:['“No impedimento de:”','“Incumbiu-me”','“Por ordem:”','“Interino”'],ok:0,e:'Admite-se “No impto. de:” nos casos imprescindíveis.'},
+    {d:'ass',s:'68',q:'Em DA externo, no impedimento:',o:['o texto começa com “Incumbiu-me” e só aparecem nome, posto e cargo de quem assina','usa-se “No impedimento de:” normalmente','usa-se “Por ordem:”','o DA não pode ser expedido'],ok:0,e:'Ex.: “1. Incumbiu-me o Diretor de Finanças da Marinha de participar…”.'},
+    {d:'ass',s:'69 a 73',q:'Nos exemplos das páginas 69 a 73, por que quem assina com posto menor escreve “Participo” em vez de “Informo”?',o:['porque a linguagem acompanha a hierarquia de quem assina','porque “Informo” é proibido em DA interno','porque o assunto mudou','porque o documento é externo'],ok:0,e:'“Participar” é verbo para autoridade superior ou equivalente.'},
+    {d:'ass',s:'74',q:'Na indicação de cópias, por último aparece:',o:['“Arquivo”, a via original do SECOM','a OM que expediu o documento','o destinatário','o NUP'],ok:0,e:'A OM expedidora vem no fim da lista das OM, antes do Arquivo.'},
+    {d:'ass',s:'74',q:'As OM listadas em “Cópias:” aparecem:',o:['em ordem alfabética de siglas, com a OM expedidora no fim','em ordem hierárquica','na ordem de tramitação','em ordem de antiguidade'],ok:0,e:'Usam-se siglas de publicação oficial.'},
+    {d:'ass',s:'77',q:'No exemplo nº 3 de cópias (DEnsM, EN, CN, CIAA, CIAW-10…), o erro principal é:',o:['as OM não estão em ordem alfabética de siglas','o Arquivo está no fim','os setores do CIAW estão no fim','o uso de “c/” e “s/”'],ok:0,e:'O certo seria CIAA, CN, DEnsM e EN, depois os setores do CIAW e o Arquivo.'},
+
+    {d:'sic',s:'82',q:'São pilares da SIC, EXCETO:',o:['anonimato','confidencialidade','integridade','irretratabilidade'],ok:0,e:'Os cinco: confidencialidade, integridade, disponibilidade, autenticidade e irretratabilidade.'},
+    {d:'sic',s:'82',q:'Servidores redundantes e backups atualizados são exemplo de:',o:['disponibilidade','integridade','confidencialidade','autenticidade'],ok:0,e:'Disponibilidade: informações e sistemas acessíveis quando necessário.'},
+    {d:'sic',s:'82',q:'O uso de funções hash para checar arquivos é exemplo de:',o:['integridade','disponibilidade','autenticidade','confidencialidade'],ok:0,e:'Integridade: dados não alterados de forma indevida.'},
+    {d:'sic',s:'82',q:'Biometria e duplo fator de autenticação são exemplos de:',o:['autenticidade','irretratabilidade','disponibilidade','integridade'],ok:0,e:'Confirma a identidade dos usuários e a origem das informações.'},
+    {d:'sic',s:'82',q:'A assinatura digital com validade jurídica, que impede alguém de negar o que fez, é exemplo de:',o:['irretratabilidade (não repúdio)','confidencialidade','disponibilidade','integridade'],ok:0,e:'Página 82.'},
+    {d:'sic',s:'83',q:'Sobre a função hash, é correto afirmar que:',o:['a menor alteração no arquivo gera um código completamente diferente','o tamanho do código cresce com o tamanho do arquivo','serve para criptografar e-mails','permite recuperar o arquivo a partir do código'],ok:0,e:'Ela converte qualquer conteúdo numa sequência de tamanho fixo.'},
+    {d:'sic',s:'83',q:'Dos algoritmos citados na apostila, o mais moderno e seguro é o:',o:['SHA-256','MD5','SHA-1','CRC32'],ok:0,e:'Os mais comuns: MD5, SHA-1 e SHA-256.'},
+    {d:'sic',s:'84',q:'Sobre Segurança da Informação e Segurança de TI:',o:['a Segurança de TI é um subconjunto da Segurança da Informação','são sinônimos','a Segurança da Informação é um subconjunto da de TI','a Segurança de TI cuida de pessoas e RH'],ok:0,e:'A SI abrange pessoas, processos, tecnologia, segurança física e RH.'},
+    {d:'sic',s:'85',q:'São medidas técnicas para mitigar ameaças:',o:['criptografia, firewalls, controle de acesso e autenticação multifator','treinamentos e auditorias','senhas fracas e wi-fi público','engenharia social'],ok:0,e:'Políticas, treinamentos e auditoria são medidas organizacionais.'},
+    {d:'sic',s:'92',q:'A engenharia social explora principalmente:',o:['a psicologia humana, a confiança e as emoções','falhas de hardware','vulnerabilidades de criptografia','erros de compilação'],ok:0,e:'As pessoas são o elo mais fraco da segurança.'},
+    {d:'sic',s:'93',q:'A primeira etapa de um ataque de engenharia social é:',o:['pesquisa (reconhecimento)','manipulação','criação de confiança','invasão do servidor'],ok:0,e:'Depois vêm a criação de confiança e a manipulação.'},
+    {d:'sic',s:'94',q:'Phishing direcionado a uma pessoa específica, com informações coletadas sobre ela, é:',o:['spear phishing','baiting','pretexting','tailgating'],ok:0,e:'Página 94.'},
+    {d:'sic',s:'94',q:'Deixar um pen drive “grátis” com malware para alguém usar é:',o:['baiting (isca)','pretexting','spear phishing','tailgating'],ok:0,e:'Página 94.'},
+    {d:'sic',s:'94',q:'Fingir ser do suporte técnico e pedir a senha para “resolver um problema urgente” é:',o:['pretexting','baiting','tailgating','spear phishing'],ok:0,e:'Criação de um cenário, o pretexto, para obter informações.'},
+    {d:'sic',s:'95',q:'Seguir alguém autorizado para entrar em área restrita é:',o:['tailgating (piggybacking)','spear phishing','baiting','pretexting'],ok:0,e:'Página 95.'},
+    {d:'sic',s:'95',q:'Confirmar a identidade de quem pede uma informação por outro canal, como telefone ou outro e-mail, é a medida:',o:['verificar','pausa cognitiva','limitar informações','desconfiar'],ok:0,e:'As quatro medidas: desconfiar, verificar, pausa cognitiva e limitar informações.'},
+    {d:'sic',s:'97',q:'O white hat:',o:['protege sistemas e trabalha com permissão para testar a segurança','invade por ganho financeiro','invade sem permissão e cobra resgate','vende falhas no mercado ilegal'],ok:0,e:'Página 97.'},
+    {d:'sic',s:'98',q:'O hacker que invade sem permissão, mas pode avisar a empresa sobre as falhas, é o:',o:['gray hat','white hat','black hat','red hat'],ok:0,e:'O white hat trabalha com permissão; o black hat age por malícia ou ganho.'}
+  ];
+
+  /* ---------- folha do topo: data de hoje pela regra da apostila ---------- */
+  var MESES=['janeiro','fevereiro','março','abril','maio','junho','julho','agosto','setembro','outubro','novembro','dezembro'];
+  var MES3=['JAN','FEV','MAR','ABR','MAI','JUN','JUL','AGO','SET','OUT','NOV','DEZ'];
+  function pad(n){return (n<10?'0':'')+n;}
+  function today(){
+    var d=new Date(),dia=d.getDate(),m=d.getMonth(),a=d.getFullYear();
+    $('#sheet-date').textContent='Rio de Janeiro, '+(dia===1?'1º':String(dia))+' de '+MESES[m]+' de '+a+'.';
+    $('#sheet-ddmmm').textContent=pad(dia)+MES3[m]+a;
+  }
+  today();
+  var sheet=$('#sheet'),partsBtn=$('#parts');
+  partsBtn.addEventListener('click',function(){
+    var on=!sheet.classList.contains('show');
+    sheet.classList.toggle('show',on);
+    partsBtn.setAttribute('aria-pressed',String(on));
+    partsBtn.textContent=on?'Esconder as partes':'Ver as partes';
+  });
+
+  /* ---------- tabela de verbos ---------- */
+  (function(){
+    var rows=ALLV.map(function(v){
+      var inS=VERBS.sup.indexOf(v)>=0,inN=VERBS.nsub.indexOf(v)>=0,inB=VERBS.sub.indexOf(v)>=0;
+      var only=(inS+inN+inB)===1;
+      function cell(on){return on?'<td class="y"><span aria-hidden="true">✓</span><span class="sr">sim</span></td>':'<td class="n"><span aria-hidden="true">–</span><span class="sr">não</span></td>';}
+      return '<tr'+(only?' class="only"':'')+'><td>'+v+(only?' <span class="solo">só aqui</span>':'')+'</td>'+cell(inS)+cell(inN)+cell(inB)+'</tr>';
+    });
+    $('#verbs-table tbody').innerHTML=rows.join('');
+  })();
+
+  /* ---------- exercício de cópias ---------- */
+  var ex3=$('#ex3-btn'),ex3a=$('#ex3-ans');
+  ex3.addEventListener('click',function(){
+    var open=ex3a.hidden;ex3a.hidden=!open;
+    ex3.setAttribute('aria-expanded',String(open));
+    ex3.textContent=open?'Esconder os erros':'Mostrar os erros';
+  });
+
+  /* ---------- abas e índice ---------- */
+  var tabs=$$('[role="tab"]'),idx=$('#sum-index');
+  function toPanelTop(){var a=$('#tabs-anchor');if(a&&window.scrollY>a.offsetTop){window.scrollTo(0,a.offsetTop);}}
+  function show(panelId,focus){
+    tabs.forEach(function(t){
+      var on=t.getAttribute('aria-controls')===panelId;
+      t.setAttribute('aria-selected',String(on));t.tabIndex=on?0:-1;
+      document.getElementById(t.getAttribute('aria-controls')).hidden=!on;
+      if(on&&focus){t.focus();}
+    });
+    idx.hidden=panelId!=='p-sum';
+    store.set('tab',panelId);
+    if(panelId==='p-sum'){spy();}
+  }
+  tabs.forEach(function(t,i){
+    t.addEventListener('click',function(){show(t.getAttribute('aria-controls'));toPanelTop();});
+    t.addEventListener('keydown',function(e){
+      if(e.key==='ArrowRight'||e.key==='ArrowLeft'){
+        e.preventDefault();
+        var n=(i+(e.key==='ArrowRight'?1:-1)+tabs.length)%tabs.length;
+        show(tabs[n].getAttribute('aria-controls'),true);
+      }
+    });
+  });
+  var links=$$('a',idx),secs=links.map(function(a){return document.getElementById(a.getAttribute('href').slice(1));}),current=-1,ticking=false;
+  function setCurrent(i){
+    if(current===i){return;}
+    current=i;
+    links.forEach(function(a,j){if(j===i){a.setAttribute('aria-current','true');}else{a.removeAttribute('aria-current');}});
+    var a=links[i];
+    if(a){idx.scrollLeft=Math.max(0,a.offsetLeft-(idx.clientWidth-a.offsetWidth)/2);}
+  }
+  function spy(){
+    if($('#p-sum').hidden){return;}
+    var line=idx.getBoundingClientRect().bottom+24,best=0;
+    secs.forEach(function(s,i){if(s&&s.getBoundingClientRect().top<=line){best=i;}});
+    setCurrent(best);
+  }
+  window.addEventListener('scroll',function(){if(!ticking){ticking=true;requestAnimationFrame(function(){ticking=false;spy();});}},{passive:true});
+
+  /* ---------- cartões ---------- */
+  var DECKS=[['all','Todos os assuntos'],['grp','Documento, grupos e classificação'],['lgpd','LGPD'],['lai','LAI, sigilo e TCI'],['cab','Composição e cabeçalho'],['dhn','Datas, horas e números'],['red','Texto, itens e verbos'],['ass','Assinatura e cópias'],['sic','Segurança da informação']];
+  function deckCards(key){return key==='all'?CARDS:CARDS.filter(function(c){return c.d===key;});}
+  var marks=store.get('marks',{});if(!marks||typeof marks!=='object'){marks={};}
+  var fc={deck:store.get('deck','all'),filter:store.get('filter','all')==='todo'?'todo':'all',order:[],pos:0,shown:false};
+  if(!DECKS.some(function(d){return d[0]===fc.deck;})){fc.deck='all';}
+  var deckSel=$('#fc-deck'),fcCard=$('#fc-card'),fcA=$('#fc-a'),fcAct=$('#fc-actions');
+  deckSel.innerHTML=DECKS.map(function(d){return '<option value="'+d[0]+'">'+d[1]+' ('+deckCards(d[0]).length+')</option>';}).join('');
+  deckSel.value=fc.deck;
+  function resetOrder(){fc.order=range(deckCards(fc.deck).length);fc.pos=0;fc.shown=false;}
+  resetOrder();
+  function visible(){var cards=deckCards(fc.deck);return fc.order.map(function(i){return cards[i];}).filter(function(c){return fc.filter==='all'||marks[c.id]!==1;});}
+  function knownIn(cards){var n=0;cards.forEach(function(c){if(marks[c.id]===1){n++;}});return n;}
+  function renderFC(animate){
+    var cards=deckCards(fc.deck),list=visible(),k=knownIn(cards);
+    $('#fc-count').textContent='Já sei '+k+' de '+cards.length;
+    $('#fc-bar').style.width=(cards.length?100*k/cards.length:0)+'%';
+    $$('[data-filter]').forEach(function(b){b.setAttribute('aria-pressed',String(b.getAttribute('data-filter')===fc.filter));});
+    if(fc.pos>=list.length){
+      fcCard.classList.add('done');
+      $('#fc-topic').textContent='';$('#fc-slide').textContent='';$('#fc-pos').textContent='';
+      fcA.hidden=false;fcA.classList.remove('in');
+      if(k===cards.length){
+        $('#fc-q').textContent='Você marcou todos os '+cards.length+' cartões deste baralho como “Já sei”.';
+        fcA.innerHTML='Hora do simulado. Se quiser repassar, recomece do início ou escolha outro baralho.';
+        fcAct.innerHTML='<button class="btn wide" data-act="restart">Recomeçar do início</button>';
+      }else{
+        $('#fc-q').textContent='Fim da rodada.';
+        fcA.innerHTML='Faltam '+(cards.length-k)+' de '+cards.length+' cartões. Repasse só esses até zerar.';
+        fcAct.innerHTML='<button class="btn" data-act="todo">Revisar os que faltam</button><button class="btn alt" data-act="restart">Recomeçar todos</button>';
+      }
+      return;
+    }
+    fcCard.classList.remove('done');
+    var c=list[fc.pos];
+    $('#fc-topic').textContent=c.t;
+    $('#fc-slide').textContent=pageLabel(c.s);
+    $('#fc-pos').textContent=(fc.pos+1)+' de '+list.length+(fc.filter==='todo'?' faltando':'');
+    $('#fc-q').innerHTML=c.q;
+    fcA.innerHTML=c.a;
+    fcA.hidden=!fc.shown;
+    fcA.classList.toggle('in',!!(fc.shown&&animate));
+    fcAct.innerHTML=fc.shown?'<button class="btn alt" data-act="no">Ainda não sei</button><button class="btn" data-act="yes">Já sei</button>':'<button class="btn wide" data-act="show">Mostrar resposta</button>';
+  }
+  fcAct.addEventListener('click',function(e){
+    var b=e.target.closest('[data-act]');if(!b){return;}
+    var act=b.getAttribute('data-act'),list=visible(),animate=false;
+    if(act==='show'){fc.shown=true;animate=true;}
+    else if(act==='yes'||act==='no'){
+      marks[list[fc.pos].id]=(act==='yes')?1:0;store.set('marks',marks);
+      fc.shown=false;
+      if(!(fc.filter==='todo'&&act==='yes')){fc.pos++;}
+    }
+    else if(act==='todo'){fc.filter='todo';store.set('filter','todo');fc.pos=0;fc.shown=false;}
+    else if(act==='restart'){fc.filter='all';store.set('filter','all');fc.pos=0;fc.shown=false;}
+    renderFC(animate);
+    var nb=fcAct.querySelector('.btn:last-child');if(nb){nb.focus({preventScroll:true});}
+  });
+  fcCard.addEventListener('click',function(){if(!fc.shown&&!fcCard.classList.contains('done')){fc.shown=true;renderFC(true);}});
+  $$('[data-filter]').forEach(function(b){
+    b.addEventListener('click',function(){fc.filter=b.getAttribute('data-filter');store.set('filter',fc.filter);fc.pos=0;fc.shown=false;renderFC();});
+  });
+  deckSel.addEventListener('change',function(){fc.deck=deckSel.value;store.set('deck',fc.deck);resetOrder();renderFC();});
+  $('#fc-shuffle').addEventListener('click',function(){fc.order=shuffle(range(deckCards(fc.deck).length));fc.pos=0;fc.shown=false;renderFC();});
+  var resetBtn=$('#fc-reset'),resetTimer=null,RESET_LABEL='Zerar as marcações deste baralho';
+  resetBtn.addEventListener('click',function(){
+    clearTimeout(resetTimer);
+    if(resetBtn.getAttribute('data-armed')==='1'){
+      deckCards(fc.deck).forEach(function(c){delete marks[c.id];});
+      store.set('marks',marks);fc.pos=0;fc.shown=false;
+      resetBtn.removeAttribute('data-armed');resetBtn.textContent='Marcações zeradas';
+      resetTimer=setTimeout(function(){resetBtn.textContent=RESET_LABEL;},2500);
+      renderFC();
+    }else{
+      resetBtn.setAttribute('data-armed','1');resetBtn.textContent='Toque de novo para zerar este baralho';
+      resetTimer=setTimeout(function(){resetBtn.removeAttribute('data-armed');resetBtn.textContent=RESET_LABEL;},4000);
+    }
+  });
+
+  /* ---------- simulado ---------- */
+  var QSUBJ=[['grp','Documento, grupos e classificação'],['lgpd','LGPD'],['lai','LAI, sigilo e TCI'],['cab','Composição e cabeçalho'],['dhn','Datas, horas e números'],['red','Texto, itens e verbos'],['verb','Verbos por hierarquia, sorteio'],['ass','Assinatura e cópias'],['sic','Segurança da informação']];
+  function fixedBy(d){return QUIZ.filter(function(q){return q.d===d;});}
+  function subjCount(k){return k==='verb'?12:fixedBy(k).length;}
+  function verbQ(){
+    var c=pick(VCAT),inC=VERBS[c[0]],out=ALLV.filter(function(v){return inC.indexOf(v)<0;});
+    var list='Para '+c[1]+': '+inC.join(', ')+'.';
+    if(Math.random()<0.5){
+      return {d:'verb',s:'55 a 57',q:'Num DA para '+c[1]+', qual destes verbos pode ser usado?',o:[pick(inC)].concat(shuffle(out.slice()).slice(0,3)),ok:0,e:list};
+    }
+    return {d:'verb',s:'55 a 57',q:'Num DA para '+c[1]+', qual destes verbos NÃO pode ser usado?',o:[pick(out)].concat(shuffle(inC.slice()).slice(0,3)),ok:0,e:list};
+  }
+  function buildMode(m){
+    if(m==='fast'){return shuffle(QUIZ.slice()).slice(0,15);}
+    if(m==='full'){return shuffle(QUIZ.slice());}
+    if(m==='verb'){var a=[];for(var i=0;i<12;i++){a.push(verbQ());}return a;}
+    return shuffle(fixedBy(m));
+  }
+  var host=$('#qz'),qz={list:[],i:0,perm:[],picked:[],wrong:[]};
+  function L(k){return 'ABCD'.charAt(k);}
+  function renderStart(){
+    var last=store.get('last',null),subj=store.get('qsubj','grp');
+    if(!QSUBJ.some(function(s){return s[0]===subj;})){subj='grp';}
+    host.innerHTML='<h2 style="margin-top:6px">Simulado</h2>'
+      +'<p>Questões de múltipla escolha sobre a apostila inteira. Cada resposta vem com a explicação e a página de onde saiu.</p>'
+      +'<div class="stack"><button class="btn" data-q="fast">Rápido: 15 questões sorteadas</button>'
+      +'<button class="btn alt" data-q="verb">Treino de verbos: 12 questões</button>'
+      +'<button class="btn alt" data-q="full">Completo: '+QUIZ.length+' questões</button></div>'
+      +'<div class="field"><label for="qz-subj">Por assunto</label><div class="row"><select id="qz-subj">'
+      +QSUBJ.map(function(s){return '<option value="'+s[0]+'"'+(s[0]===subj?' selected':'')+'>'+s[1]+' ('+subjCount(s[0])+')</option>';}).join('')
+      +'</select><button class="btn" data-q="subj">Começar</button></div></div>'
+      +(last&&typeof last.ok==='number'?'<p class="muted">Último resultado: '+last.ok+' de '+last.n+'.</p>':'');
+  }
+  function startQuiz(items){
+    qz.list=items;qz.i=0;qz.picked=[];
+    qz.perm=items.map(function(){return shuffle([0,1,2,3]);});
+    renderQ();toPanelTop();
+  }
+  function renderQ(){
+    if(qz.i>=qz.list.length){renderResult();return;}
+    var Q=qz.list[qz.i],perm=qz.perm[qz.i],picked=qz.picked[qz.i],answered=(picked!==undefined);
+    var h='<div class="qhead"><span>Questão '+(qz.i+1)+' de '+qz.list.length+'</span><span>'+pageLabel(Q.s)+'</span></div>'
+      +'<div class="bar"><i style="width:'+(100*(qz.i+(answered?1:0))/qz.list.length)+'%"></i></div>'
+      +'<div class="stem">'+Q.q+'</div><div role="group" aria-label="Alternativas">';
+    perm.forEach(function(orig,k){
+      var cls='opt';
+      if(answered){if(orig===Q.ok){cls+=' right';}else if(k===picked){cls+=' wrong';}}
+      h+='<button class="'+cls+'" data-k="'+k+'"'+(answered?' disabled':'')+'><span class="L">'+L(k)+'</span><span>'+Q.o[orig]+'</span></button>';
+    });
+    h+='</div>';
+    if(answered){
+      var good=(perm[picked]===Q.ok),okK=perm.indexOf(Q.ok);
+      h+='<div class="fb" role="status"><strong class="'+(good?'ok':'bad')+'">'+(good?'Certo.':'Errado. A resposta é a letra '+L(okK)+'.')+'</strong> '+Q.e+'<span class="src">'+pageLabel(Q.s)+'</span></div>'
+        +'<button class="btn wide" data-next="1">'+(qz.i+1<qz.list.length?'Próxima questão':'Ver resultado')+'</button>';
+    }
+    host.innerHTML=h;
+  }
+  function verdict(ok,n){
+    var r=ok/n;
+    if(r===1){return 'Gabaritou. Tente outro assunto ou o simulado completo.';}
+    if(r>=0.8){return 'Muito bom. Revise só os pontos abaixo.';}
+    if(r>=0.6){return 'Dá para melhorar. Releia as páginas das questões abaixo e refaça as erradas.';}
+    return 'Volte ao resumo, começando por “Onde é fácil errar”, e refaça as erradas.';
+  }
+  function renderResult(){
+    var ok=0,wrong=[];
+    qz.list.forEach(function(Q,j){if(qz.perm[j][qz.picked[j]]===Q.ok){ok++;}else{wrong.push(Q);}});
+    qz.wrong=wrong;
+    store.set('last',{ok:ok,n:qz.list.length});
+    var h='<p class="score">'+ok+' <span>de '+qz.list.length+' certas</span></p><p>'+verdict(ok,qz.list.length)+'</p>';
+    if(wrong.length){
+      h+='<h3>Para revisar</h3><ul class="miss">';
+      wrong.forEach(function(Q){h+='<li><div>'+Q.q+'</div><div class="ans">'+Q.o[Q.ok]+'</div><span class="src">'+pageLabel(Q.s)+'</span></li>';});
+      h+='</ul>';
+    }
+    h+='<div class="stack">'+(wrong.length?'<button class="btn" data-q="wrong">'+(wrong.length===1?'Refazer a que errei':'Refazer as '+wrong.length+' que errei')+'</button>':'')
+      +'<button class="btn alt" data-q="menu">Novo simulado</button></div>';
+    host.innerHTML=h;
+    toPanelTop();
+  }
+  host.addEventListener('change',function(e){if(e.target&&e.target.id==='qz-subj'){store.set('qsubj',e.target.value);}});
+  host.addEventListener('click',function(e){
+    var b=e.target.closest('button');if(!b||b.disabled){return;}
+    var q=b.getAttribute('data-q');
+    if(q==='fast'||q==='full'||q==='verb'){startQuiz(buildMode(q));}
+    else if(q==='subj'){var v=$('#qz-subj').value;store.set('qsubj',v);startQuiz(buildMode(v));}
+    else if(q==='wrong'){startQuiz(shuffle(qz.wrong.slice()));}
+    else if(q==='menu'){renderStart();toPanelTop();}
+    else if(b.hasAttribute('data-k')){
+      qz.picked[qz.i]=parseInt(b.getAttribute('data-k'),10);renderQ();
+      var fbEl=$('.fb',host);
+      if(fbEl&&fbEl.scrollIntoView){fbEl.scrollIntoView({block:'nearest',behavior:reduced?'auto':'smooth'});}
+      var nx=$('[data-next]',host);if(nx){nx.focus({preventScroll:true});}
+    }
+    else if(b.hasAttribute('data-next')){qz.i++;renderQ();toPanelTop();}
+  });
+
+  /* ---------- início ---------- */
+  renderFC();
+  renderStart();
+  var startTab=store.get('tab','p-sum');
+  if(['p-sum','p-cards','p-quiz'].indexOf(startTab)<0){startTab='p-sum';}
+  var hash=(location.hash||'').slice(1),target=hash?document.getElementById(hash):null;
+  if(target&&$('#p-sum').contains(target)){show('p-sum');target.scrollIntoView();}
+  else{show(startTab);}
+  spy();
+})();
+</script>
+
+<!-- PDF do resumo: o que entra no PDF deste app (explicado no README) -->
+<script>
+window.PDF_RESUMO = [
+  {"arquivo":"nodam","titulo":"Resumo da NODAM","aba":"#tab-sum","raiz":"#p-sum","mostrar":["#ex3-ans"]}
+];
+</script>
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->
+</body></html>

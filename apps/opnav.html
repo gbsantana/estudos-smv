@@ -1,0 +1,1443 @@
+<!doctype html><html><head><meta charset=utf8><meta name=viewport content="width=device-width,initial-scale=1,viewport-fit=cover"><style>:root{color-scheme:light;box-sizing:border-box;padding-top:env(safe-area-inset-top,0px);padding-bottom:env(safe-area-inset-bottom,0px)}html{scroll-padding-top:env(safe-area-inset-top,0px)}body{margin:0;padding:0;font:14px -apple-system,BlinkMacSystemFont,sans-serif;background:#faf9f5;color:#141413}img{max-width:100%}[hidden]:not([hidden=until-found i]){display:none!important}</style></head><body>
+<title>Revisão de Operações Navais</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Big+Shoulders+Stencil+Display:wght@700;800&display=swap">
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Atkinson+Hyperlegible:ital,wght@0,400;0,700;1,400&family=IBM+Plex+Mono:wght@500;600&display=swap">
+<style>
+:root{
+  --ground:#E9EEF2;
+  --surface:#FFFFFF;
+  --surface-2:#F3F6F8;
+  --ink:#0F1D2E;
+  --muted:#506072;
+  --line:#C6D0DA;
+  --navy:#16395F;
+  --on-navy:#FFFFFF;
+  --flag:#F2BF1A;
+  --flag-ink:#14110A;
+  --go:#147A4B;
+  --go-bg:#E0F2E7;
+  --stop:#B3322A;
+  --stop-bg:#FAE5E2;
+  --tint:#DCE5ED;
+  --shadow:0 1px 0 rgba(15,29,46,.05), 0 8px 20px -14px rgba(15,29,46,.35);
+  --display:"Big Shoulders Stencil Display","Saira Stencil One",Impact,"Arial Narrow",sans-serif;
+  --body:"Atkinson Hyperlegible","Segoe UI",system-ui,-apple-system,Roboto,sans-serif;
+  --mono:"IBM Plex Mono",ui-monospace,SFMono-Regular,Menlo,Consolas,monospace;
+  color-scheme:light;
+}
+@media (prefers-color-scheme: dark){
+  :root:not([data-theme="light"]){
+    --ground:#0B131E; --surface:#121D2B; --surface-2:#172437; --ink:#E3EAF2; --muted:#9CAABB; --line:#27384D;
+    --navy:#8DBAE9; --on-navy:#0B131E; --flag:#EBBD2D; --flag-ink:#14110A;
+    --go:#48C68D; --go-bg:#11301F; --stop:#F2776C; --stop-bg:#3A1714; --tint:#1A2A3F;
+    --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 24px -16px rgba(0,0,0,.85);
+    color-scheme:dark;
+  }
+}
+:root[data-theme="dark"]{
+  --ground:#0B131E; --surface:#121D2B; --surface-2:#172437; --ink:#E3EAF2; --muted:#9CAABB; --line:#27384D;
+  --navy:#8DBAE9; --on-navy:#0B131E; --flag:#EBBD2D; --flag-ink:#14110A;
+  --go:#48C68D; --go-bg:#11301F; --stop:#F2776C; --stop-bg:#3A1714; --tint:#1A2A3F;
+  --shadow:0 1px 0 rgba(0,0,0,.3), 0 10px 24px -16px rgba(0,0,0,.85);
+  color-scheme:dark;
+}
+
+*{box-sizing:border-box}
+body{background:var(--ground);color:var(--ink);font-family:var(--body);font-size:16px;line-height:1.55;-webkit-text-size-adjust:100%}
+.wrap{max-width:760px;margin-inline:auto;padding-inline:16px}
+a{color:var(--navy);text-underline-offset:2px}
+:focus-visible{outline:3px solid var(--flag);outline-offset:2px;border-radius:6px}
+b,strong{font-weight:700}
+mark{background:var(--flag);color:var(--flag-ink);padding:0 .18em;border-radius:2px;box-decoration-break:clone;-webkit-box-decoration-break:clone}
+code,.code{font-family:var(--mono);font-size:.9em;font-weight:500}
+
+/* ---------- header ---------- */
+.top{padding-block:28px 18px}
+.eyebrow{margin:0 0 6px;font:700 .74rem/1.3 var(--body);letter-spacing:.12em;text-transform:uppercase;color:var(--muted)}
+h1{margin:0;font-family:var(--display);font-weight:800;font-size:clamp(2.3rem,9vw,3.4rem);line-height:.95;letter-spacing:.01em;text-wrap:balance}
+.lead{margin:12px 0 0;max-width:62ch;color:var(--muted)}
+.exam-map{list-style:none;margin:18px 0 0;padding:0;display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+.exam-map li{background:var(--surface);border:1px solid var(--line);border-radius:10px;padding:10px 12px;font-size:.9rem;line-height:1.3;color:var(--muted)}
+.exam-map b{display:block;font-family:var(--display);font-weight:800;font-size:1.45rem;line-height:1;color:var(--ink);letter-spacing:.02em;margin-bottom:3px}
+@media (min-width:620px){.exam-map{grid-template-columns:repeat(4,minmax(0,1fr))}}
+
+/* ---------- tabs ---------- */
+.tabbar{position:sticky;top:env(safe-area-inset-top,0px);z-index:20;background:var(--ground);border-bottom:1px solid var(--line)}
+.tabs{display:grid;grid-template-columns:repeat(3,minmax(0,1fr));gap:6px;padding-block:10px}
+.tab{font:700 .98rem/1 var(--body);padding:12px 6px;border-radius:10px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.tab[aria-selected="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.panel{padding-block:18px 56px}
+
+/* ---------- resumo ---------- */
+.toc{display:flex;flex-wrap:wrap;gap:6px;margin:0 0 8px;padding:0;list-style:none}
+.toc a{display:inline-block;text-decoration:none;font-size:.86rem;line-height:1.2;padding:7px 10px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink)}
+.toc a span{font-family:var(--mono);font-weight:600;color:var(--muted);margin-right:4px;font-size:.78rem}
+.topic{padding-block:26px 6px;border-top:1px solid var(--line);scroll-margin-top:80px}
+.topic:first-of-type{border-top:0}
+.topic-head{display:flex;align-items:center;flex-wrap:wrap;gap:10px 12px;margin-bottom:10px}
+.plate{font-family:var(--display);font-weight:800;font-size:1.05rem;line-height:1;letter-spacing:.07em;background:var(--flag);color:var(--flag-ink);padding:.36em .6em .3em;border-radius:3px;white-space:nowrap}
+h2{margin:0;font:700 1.38rem/1.2 var(--body);text-wrap:balance}
+.sub{margin:22px 0 8px;font:700 .76rem/1.3 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);display:flex;align-items:center;gap:8px;flex-wrap:wrap}
+.count{font-family:var(--mono);font-weight:600;letter-spacing:0;text-transform:none;font-size:.78rem;color:var(--ink);background:var(--tint);border-radius:5px;padding:2px 7px}
+.topic p{margin:8px 0;max-width:68ch}
+ol.items,ul.items{margin:6px 0;padding-left:1.45em;display:grid;gap:6px}
+ol.items li::marker{font-family:var(--mono);font-size:.82em;color:var(--muted)}
+ul.items li::marker{color:var(--muted)}
+.items li{padding-left:2px}
+.items b{color:var(--ink)}
+.dim{color:var(--muted)}
+.ex{color:var(--muted);font-style:italic}
+.cols{display:grid;gap:10px}
+@media (min-width:620px){.cols.two{grid-template-columns:repeat(2,minmax(0,1fr))}.cols.three{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.box{background:var(--surface);border:1px solid var(--line);border-radius:12px;padding:14px 14px 12px}
+.box h4{margin:0 0 4px;font:700 1.02rem/1.25 var(--body)}
+.box .tag{display:inline-block;font:600 .72rem/1 var(--mono);color:var(--muted);margin-bottom:6px}
+.box p{margin:4px 0;font-size:.95rem}
+.defs{margin:6px 0;display:grid;gap:0;border-top:1px solid var(--line)}
+.defs > div{display:grid;grid-template-columns:minmax(0,1fr);gap:2px;padding:9px 0;border-bottom:1px solid var(--line)}
+.defs dt{font-weight:700}
+.defs dd{margin:0;color:var(--ink)}
+@media (min-width:620px){.defs > div{grid-template-columns:190px minmax(0,1fr);gap:14px}}
+.callout{border-radius:12px;padding:12px 14px;margin:14px 0;font-size:.95rem}
+.callout p{margin:6px 0}
+.callout ul{margin:6px 0;padding-left:1.2em;display:grid;gap:5px}
+.callout .lbl{display:inline-block;font:700 .7rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:4px;margin-bottom:4px}
+.trap{background:var(--stop-bg);color:var(--ink)}
+.trap .lbl{background:var(--stop);color:var(--surface)}
+.tip{background:var(--tint);color:var(--ink)}
+.tip .lbl{background:var(--navy);color:var(--on-navy)}
+.warn{background:var(--surface);border:1.5px dashed var(--flag)}
+.warn .lbl{background:var(--flag);color:var(--flag-ink)}
+.tbl{overflow-x:auto;margin:10px 0;border:1px solid var(--line);border-radius:12px;background:var(--surface)}
+.tbl table{border-collapse:collapse;width:100%;min-width:520px;font-size:.92rem}
+.tbl th,.tbl td{text-align:left;vertical-align:top;padding:9px 11px;border-bottom:1px solid var(--line)}
+.tbl th{font:700 .72rem/1.3 var(--body);letter-spacing:.08em;text-transform:uppercase;color:var(--muted);background:var(--surface-2)}
+.tbl tr:last-child td{border-bottom:0}
+.tbl td.code,.tbl td .code{white-space:nowrap}
+.tbl.narrow table{min-width:0}
+.designation{display:flex;flex-wrap:wrap;gap:8px;margin:12px 0}
+.designation span{font-family:var(--mono);font-weight:600;font-size:1.35rem;line-height:1;padding:10px 12px;border-radius:8px;background:var(--navy);color:var(--on-navy)}
+.designation i{font-style:normal;align-self:center;color:var(--muted);font-family:var(--mono);font-size:1.2rem}
+.sources{margin-top:30px;padding-top:18px;border-top:1px solid var(--line);font-size:.85rem;color:var(--muted)}
+.sources ul{padding-left:1.1em;margin:6px 0;display:grid;gap:4px}
+
+/* ---------- quiz ---------- */
+.intro{margin:0 0 14px;color:var(--muted);max-width:62ch}
+.legend{display:flex;flex-wrap:wrap;gap:8px 14px;font-size:.85rem;color:var(--muted);margin-bottom:14px}
+.legend span{display:inline-flex;align-items:center;gap:6px}
+.dot{width:11px;height:11px;border-radius:50%;display:inline-block}
+.dot.g{background:var(--go)} .dot.r{background:var(--stop)}
+.part{margin-top:26px}
+.part:first-of-type{margin-top:6px}
+.part-head{display:flex;align-items:center;justify-content:space-between;gap:10px;flex-wrap:wrap;margin-bottom:10px}
+.part-head h2{font-size:1.2rem}
+.pill{font:600 .82rem/1 var(--mono);padding:6px 9px;border-radius:999px;background:var(--surface);border:1px solid var(--line);color:var(--ink);white-space:nowrap}
+.qlist{display:grid;gap:12px}
+.q{background:var(--surface);border:1px solid var(--line);border-radius:14px;padding:15px 14px 14px;box-shadow:var(--shadow)}
+.q-top{display:flex;gap:10px;align-items:baseline}
+.q-num{font-family:var(--display);font-weight:800;font-size:1.25rem;line-height:1;color:var(--muted);letter-spacing:.03em;min-width:2.1em}
+.q-text{margin:0;font-weight:700;line-height:1.4}
+.q-text .plain{font-weight:400}
+.blank{display:inline-block;min-width:5.5em;border-bottom:2px solid var(--ink);vertical-align:baseline;height:1.1em}
+.blank.filled{min-width:0;border-bottom:0;height:auto}
+.opts{display:grid;gap:8px;margin-top:12px}
+.opts.row{grid-template-columns:repeat(2,minmax(0,1fr))}
+.opts.row3{grid-template-columns:minmax(0,1fr)}
+@media (min-width:520px){.opts.row3{grid-template-columns:repeat(3,minmax(0,1fr))}}
+.opt{display:flex;gap:10px;align-items:flex-start;text-align:left;width:100%;padding:11px 12px;border:1.5px solid var(--line);border-radius:10px;background:var(--surface-2);color:var(--ink);font:inherit;line-height:1.35;cursor:pointer;transition:border-color .12s ease,background-color .12s ease}
+.opts.row .opt,.opts.row3 .opt{justify-content:center;text-align:center;font-weight:700}
+.opt .k{font:600 .85rem/1.35 var(--mono);color:var(--muted);flex:none}
+@media (hover:hover){.opt:hover:not(:disabled){border-color:var(--navy)}}
+.opt:disabled{cursor:default}
+.opt.is-right{border-color:var(--go);background:var(--go-bg)}
+.opt.is-right .k{color:var(--go)}
+.opt.is-wrong{border-color:var(--stop);background:var(--stop-bg)}
+.opt.is-wrong .k{color:var(--stop)}
+.opt.is-dim{opacity:.55}
+.fb{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--tint);font-size:.94rem}
+.fb p{margin:4px 0}
+.fb ul{margin:4px 0;padding-left:1.15em;display:grid;gap:3px}
+.verdict{display:inline-block;font:700 .72rem/1 var(--body);letter-spacing:.12em;text-transform:uppercase;padding:4px 7px;border-radius:4px;margin-bottom:2px;color:var(--surface)}
+.verdict.ok{background:var(--go)} .verdict.no{background:var(--stop)} .verdict.self{background:var(--navy);color:var(--on-navy)}
+.btn{font:700 .95rem/1 var(--body);padding:12px 14px;border-radius:10px;border:1.5px solid var(--navy);background:var(--navy);color:var(--on-navy);cursor:pointer}
+.btn.ghost{background:transparent;color:var(--navy)}
+.btn.small{padding:9px 11px;font-size:.88rem}
+.btn-row{display:flex;flex-wrap:wrap;gap:8px;margin-top:12px}
+.answer{margin-top:10px;border-radius:10px;padding:10px 12px;background:var(--surface-2);border:1px solid var(--line);font-size:.95rem}
+.answer p{margin:5px 0}
+.answer ul,.answer ol{margin:5px 0;padding-left:1.2em;display:grid;gap:4px}
+.scoreboard{margin-top:28px;background:var(--surface);border:1px solid var(--line);border-radius:16px;padding:16px;box-shadow:var(--shadow)}
+.scoreboard h2{font-size:1.2rem;margin-bottom:10px}
+.scores{display:grid;grid-template-columns:repeat(2,minmax(0,1fr));gap:8px}
+@media (min-width:560px){.scores{grid-template-columns:repeat(4,minmax(0,1fr))}}
+.scores div{background:var(--surface-2);border-radius:10px;padding:10px}
+.scores b{display:block;font-family:var(--display);font-weight:800;font-size:1.9rem;line-height:1;font-variant-numeric:tabular-nums}
+.scores span{font-size:.82rem;color:var(--muted)}
+.scoreboard .msg{margin:12px 0 0}
+
+/* ---------- treino ---------- */
+.decks{display:flex;gap:8px;margin:0 -16px 12px;padding:2px 16px 6px;overflow-x:auto;scrollbar-width:none;-webkit-overflow-scrolling:touch}
+.decks::-webkit-scrollbar{display:none}
+@media (min-width:620px){.decks{flex-wrap:wrap;overflow:visible;margin-inline:0;padding-inline:0}}
+.chip{flex:none;white-space:nowrap;font:700 .88rem/1.2 var(--body);padding:9px 12px;border-radius:999px;border:1.5px solid var(--line);background:var(--surface);color:var(--ink);cursor:pointer}
+.chip[aria-pressed="true"]{background:var(--navy);border-color:var(--navy);color:var(--on-navy)}
+.deck-desc{margin:0 0 12px;color:var(--muted);font-size:.95rem}
+.stats{display:flex;flex-wrap:wrap;gap:6px;margin-bottom:10px}
+.stats span{font:600 .82rem/1 var(--mono);padding:7px 9px;border-radius:8px;background:var(--surface);border:1px solid var(--line);font-variant-numeric:tabular-nums}
+.drill .q-text{font-size:1.08rem}
+.drill .kicker{font:700 .72rem/1.2 var(--body);letter-spacing:.1em;text-transform:uppercase;color:var(--muted);margin:0 0 6px}
+
+@media (prefers-reduced-motion: reduce){*{transition:none!important;scroll-behavior:auto!important}}
+html{scroll-behavior:smooth}
+</style>
+
+<header class="top wrap">
+  <p class="eyebrow">CIAW · Operações Navais · SMV</p>
+  <h1>Revisão de Operações Navais</h1>
+  <p class="lead">Resumo organizado pelas questões da prova, simulado no mesmo formato e treino rápido de classificação. Base: a Folha de Informações de Operações Navais e o exercício de verificação. Os temas de aula que não estão na FI foram conferidos em fontes públicas (sites da Marinha e publicações navais).</p>
+  <ul class="exam-map" aria-label="Formato da prova">
+    <li><b>10</b>múltipla escolha</li>
+    <li><b>8</b>verdadeiro ou falso</li>
+    <li><b>Lacuna</b>tipo de navegação</li>
+    <li><b>Discursivas</b>Esquadra, DAE, compartimento, ações e operações</li>
+  </ul>
+</header>
+
+<div class="tabbar">
+  <div class="wrap tabs" role="tablist" aria-label="Seções">
+    <button class="tab" role="tab" id="tab-resumo" aria-controls="resumo" aria-selected="true">Resumo</button>
+    <button class="tab" role="tab" id="tab-simulado" aria-controls="simulado" aria-selected="false">Simulado</button>
+    <button class="tab" role="tab" id="tab-treino" aria-controls="treino" aria-selected="false">Treino</button>
+  </div>
+</div>
+
+<main>
+<section id="resumo" class="panel wrap" role="tabpanel" aria-labelledby="tab-resumo">
+  <ul class="toc" aria-label="Ir para">
+    <li><a href="#t-base"><span>BASE</span>Poder Naval</a></li>
+    <li><a href="#t-q01"><span>01</span>Tarefas</a></li>
+    <li><a href="#t-q02"><span>02·04</span>Formas de emprego</a></li>
+    <li><a href="#t-q03"><span>03</span>Esquadra</a></li>
+    <li><a href="#t-q05"><span>05</span>Aeronaves e DAE</a></li>
+    <li><a href="#t-q06"><span>06</span>FFE</a></li>
+    <li><a href="#t-q07"><span>07</span>Partes do navio e 04-32-3-M</a></li>
+    <li><a href="#t-q08"><span>08</span>Clube Naval</a></li>
+    <li><a href="#t-q09"><span>09·V/F</span>Guarnecimentos e CAv</a></li>
+    <li><a href="#t-q10"><span>10</span>Tipo × função do navio</a></li>
+    <li><a href="#t-lac"><span>LAC</span>Navegação</a></li>
+    <li><a href="#t-disc"><span>DISC</span>Ações e operações</a></li>
+  </ul>
+
+  <!-- BASE -->
+  <section class="topic" id="t-base">
+    <div class="topic-head"><span class="plate">BASE</span><h2>Do Poder Nacional ao Poder Naval</h2></div>
+    <p><b>Poder Nacional</b>: capacidade da Nação para alcançar e manter os Objetivos Nacionais.</p>
+    <div class="cols two">
+      <div class="box">
+        <span class="tag">5 expressões</span>
+        <p>Militar · Político · Econômico · Psicossocial · Científico-Tecnológico</p>
+      </div>
+      <div class="box">
+        <span class="tag">3 projeções (espaços)</span>
+        <p>Marítimo · Terrestre · Aeroespacial</p>
+      </div>
+    </div>
+    <p><mark>Poder Naval</mark> = a expressão <b>militar</b> projetada no ambiente <b>marítimo</b>: componente da expressão militar e integrante do Poder Marítimo. No Brasil, é representado pela <b>Marinha do Brasil</b>.</p>
+    <p><b>Poder Marítimo</b> tem 9 elementos: Poder Naval; Marinha Mercante e serviços de transporte aquaviário; infraestrutura marítima e hidroviária (portos, terminais, eclusas); indústria naval; indústria de defesa de interesse naval; indústria de pesca; pesquisa e desenvolvimento ligados ao mar; exploração dos recursos do mar, do leito e do subsolo; e o pessoal (e as escolas) das atividades do mar.</p>
+    <p><b>Missão da MB:</b> “Preparar e empregar o Poder Naval, a fim de contribuir para a Defesa da Pátria; para a garantia dos poderes constitucionais e, por iniciativa de qualquer destes, da lei e da ordem; para o cumprimento das atribuições subsidiárias previstas em Lei; e para o apoio à Política Externa.”</p>
+    <div class="callout trap"><span class="lbl">Pegadinha</span>
+      <p>Poder Naval ≠ Poder Marítimo. O Naval é <b>um</b> dos elementos do Marítimo; Marinha Mercante, portos e pesca são Poder Marítimo, não Naval.</p>
+    </div>
+  </section>
+
+  <!-- Q01 -->
+  <section class="topic" id="t-q01">
+    <div class="topic-head"><span class="plate">ME 01</span><h2>Tarefas Básicas do Poder Naval</h2></div>
+    <p>São as ações mais amplas que o Poder Naval deve executar para cumprir os Objetivos Estratégicos da Marinha.</p>
+    <h3 class="sub">As tarefas <span class="count">6</span></h3>
+    <ol class="items">
+      <li><b>Negar o Uso do Mar</b> — impedir que forças antagônicas usem uma região marítima.</li>
+      <li><b>Projetar Poder</b> — levar as expressões do Poder Nacional, por meio do Poder Naval, a território estrangeiro, a área sob influência estrangeira ou ao território nacional (meios, pessoal e armas, mas também informação e psicologia).</li>
+      <li><b>Controlar Áreas Marítimas e Águas Interiores</b> — assegurar o uso de vias navegáveis e áreas marítimas prioritárias; em paz, monitorar e controlar o tráfego nas AJB.</li>
+      <li><b>Realizar Proteção Marítima</b> — fazer cumprir leis e regulamentos nas AJB pelo emprego coercitivo do Poder Naval, inclusive contra delitos transfronteiriços e ambientais.</li>
+      <li><b>Prover a Segurança da Navegação Aquaviária</b> — por meio de atividades técnico-administrativas.</li>
+      <li><b>Contribuir para a Segurança e Desenvolvimento Nacional</b> — cooperar com outros órgãos: pesquisa marítima e Antártica, poluição, Defesa Civil, operações humanitárias, ensino profissional marítimo, campanhas institucionais.</li>
+    </ol>
+    <div class="callout tip"><span class="lbl">Para decorar</span>
+      <p>Toda tarefa começa com um <b>verbo</b>: <b>Negar · Projetar · Controlar · Realizar · Prover · Contribuir</b>.</p>
+    </div>
+
+    <h3 class="sub">Campos de Atuação <span class="count">4</span></h3>
+    <p class="dim">Onde, em alto nível, o Poder Naval pode ser empregado. Cada um se liga a um trecho da missão da MB.</p>
+    <div class="tbl"><table>
+      <thead><tr><th>Campo</th><th>Parte da missão</th><th>Tarefas associadas</th></tr></thead>
+      <tbody>
+        <tr><td><b>Defesa Naval</b><br><span class="dim">(o texto da FI escreve “Defesa Nacional”)</span></td><td>Defesa da Pátria</td><td>Controlar áreas marítimas e águas interiores · Negar o uso do mar · Projetar poder</td></tr>
+        <tr><td><b>Segurança Marítima</b></td><td>Atribuições subsidiárias</td><td>Controlar áreas · Realizar proteção marítima · Prover segurança da navegação · Contribuir p/ segurança e desenvolvimento</td></tr>
+        <tr><td><b>Diplomacia Naval</b></td><td>Apoio à política externa</td><td>Projetar poder · Contribuir p/ segurança e desenvolvimento</td></tr>
+        <tr><td><b>Apoio às Ações do Estado</b></td><td>Atribuições subsidiárias e garantia dos poderes constitucionais e da lei e da ordem</td><td>Contribuir p/ segurança e desenvolvimento</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Capacidades Estratégicas <span class="count">10</span></h3>
+    <dl class="defs">
+      <div><dt>Adaptabilidade</dt><dd>atingir objetivos diferentes com a mesma efetividade, adaptando-se às mudanças.</dd></div>
+      <div><dt>Consciência Situacional</dt><dd>perceber e acompanhar ameaças com antecedência (Inteligência, alarmes, Comando e Controle).</dd></div>
+      <div><dt>Cooperatividade</dt><dd>atuar com as outras Forças, agências e Marinhas amigas.</dd></div>
+      <div><dt>Expedicionária</dt><dd>força autossustentável, por tempo limitado, longe da base.</dd></div>
+      <div><dt>Mobilidade</dt><dd>deslocar-se prontamente e a grandes distâncias.</dd></div>
+      <div><dt>Permanência</dt><dd>operar continuamente, por longos períodos, em áreas distantes.</dd></div>
+      <div><dt>Poder de Combate</dt><dd>força e letalidade para vencer qualquer ameaça.</dd></div>
+      <div><dt>Presença</dt><dd>estar presente nas áreas de interesse (apoio logístico móvel + bases fixas).</dd></div>
+      <div><dt>Prontidão</dt><dd>estar pronto para emprego na brevidade que a situação requer.</dd></div>
+      <div><dt>Resiliência</dt><dd>absorver impactos e recuperar-se a tempo.</dd></div>
+    </dl>
+    <div class="callout trap"><span class="lbl">Pegadinha</span>
+      <p>A questão costuma misturar as três listas. <b>Tarefa</b> começa com verbo (Negar, Projetar…). <b>Campo</b> é Defesa Naval, Segurança Marítima, Diplomacia Naval ou Apoio às Ações do Estado. <b>Capacidade</b> é substantivo (Prontidão, Mobilidade, Consciência Situacional…).</p>
+    </div>
+  </section>
+  <!-- Q02 / Q04 -->
+  <section class="topic" id="t-q02">
+    <div class="topic-head"><span class="plate">ME 02 · 04</span><h2>As 3 formas de emprego do Poder Naval</h2></div>
+    <div class="cols three">
+      <div class="box">
+        <span class="tag">1 · guerra naval</span>
+        <h4>Guerra Naval</h4>
+        <p>Uso pleno da força contra o inimigo. Dividida em <b>Operações</b> (nível alto de Comando e Controle) e <b>Ações</b> (nível tático; cada operação tem uma ou mais ações).</p>
+      </div>
+      <div class="box">
+        <span class="tag">2 · emprego limitado</span>
+        <h4>Emprego Limitado da Força</h4>
+        <p>A MB exerce <b>poder de polícia</b> para impor a lei ou um mandato internacional. A força só é usada em legítima defesa, na intensidade necessária, conforme as <b>Regras de Engajamento</b> promulgadas antes de cada operação.</p>
+      </div>
+      <div class="box">
+        <span class="tag">3 · benignas</span>
+        <h4>Atividades Benignas</h4>
+        <p><b>Sem violência</b> e sem o uso da força como pré-requisito. Emprego organizado e autossustentável, podendo interagir com outras forças, órgãos, ONGs e empresas.</p>
+      </div>
+    </div>
+    <div class="callout tip"><span class="lbl">Como decidir (ME 04)</span>
+      <ul>
+        <li>Tem <b>inimigo</b>, combate, ataque, defesa contra forças adversárias? → <b>Guerra naval</b>.</li>
+        <li>A MB está <b>fiscalizando, policiando</b>, garantindo a lei, protegendo instalações ou cumprindo mandato da ONU (força só se necessário)? → <b>Emprego limitado da força</b>.</li>
+        <li>É <b>ajuda, apoio, cooperação</b>, salvar vidas, ciência, social, diplomacia sem força? → <b>Atividade benigna</b>.</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">Operações de Guerra Naval <span class="count">19</span></h3>
+    <ol class="items">
+      <li><b>Ataque</b> — armamento naval, aeronaval ou de fuzileiros para destruir ou neutralizar forças ou instalações inimigas. <span class="ex">Pearl Harbor, 1941.</span></li>
+      <li><b>Antissubmarino</b> — negar ao inimigo o uso eficaz de seus submarinos.</li>
+      <li><b>Anfíbia</b> — lançada do mar por uma Força-Tarefa Anfíbia para introduzir a Força de Desembarque em terra. <span class="ex">Inchon, 1950.</span></li>
+      <li><b>Minagem e Contramedidas de Minagem</b> — lançar minas para destruir ou conter o inimigo / neutralizar as minas dele e liberar o tráfego. <span class="ex">Starvation, 1945.</span></li>
+      <li><b>Esclarecimento</b> — obter informações para orientar o planejamento e o emprego de forças.</li>
+      <li><b>Bloqueio</b> — impedir que navios de <b>todos</b> os Estados (inimigos e neutros) entrem ou saiam de portos e costas do inimigo.</li>
+      <li><b>Apoio Logístico Móvel</b> — suprir a força no mar sem ela recorrer a porto ou base.</li>
+      <li><b>Especiais</b> — pessoal especializado e métodos não convencionais: sigilo, rapidez, surpresa, agressividade.</li>
+      <li><b>Defesa de Porto ou de Área Marítima Restrita</b> — proteger porto, fundeadouro, terminais, usinas nucleares litorâneas.</li>
+      <li><b>Defesa do Tráfego Marítimo</b> — proteger o tráfego nas AJB e Linhas de Comunicação Marítima: escoltas, comboios, rotas. <span class="ex">Pedestal, 1942.</span></li>
+      <li><b>Informação</b> — superioridade no ambiente informacional: negar, explorar, degradar ou destruir a informação do oponente e proteger a própria.</li>
+      <li><b>Interdição Marítima</b> — monitorar, interrogar, interceptar e, se preciso, abordar o tráfego numa área definida. <span class="ex">Market Time, Vietnã.</span></li>
+      <li><b>Psicológica</b> — criar emoções, atitudes ou comportamentos favoráveis em grupos (inimigos, neutros ou amigos).</li>
+      <li><b>Busca e Resgate em Combate (Combate SAR)</b> — resgatar tripulantes de aeronaves abatidas em ambiente hostil.</li>
+      <li><b>Ribeirinha</b> — controlar uma Área Ribeirinha (hidrovia, terra adjacente e espaço aéreo) ou negá-la ao inimigo.</li>
+      <li><b>Terrestre de Caráter Naval</b> — realizada em terra pelo Poder Naval, pela ligação entre o mar e o litoral.</li>
+      <li><b>Civil-Militar</b> — cooperação com população civil e autoridades para apoiar as operações.</li>
+      <li><b>Inteligência</b> — busca de dados de interesse militar que o inimigo nega.</li>
+      <li><b>Defesa de Ilhas e Arquipélagos Oceânicos</b> — defesa terrestre das ilhas + controle do mar e do ar ao redor + apoio logístico.</li>
+    </ol>
+
+    <h3 class="sub">Ações de Guerra Naval <span class="count">11</span></h3>
+    <ol class="items">
+      <li><b>Defesa Aeroespacial</b> — opor-se à ameaça aérea. <span class="ex">Okinawa: artilharia antiaérea.</span></li>
+      <li><b>Guerra Eletrônica</b> — explorar as emissões do oponente no espectro eletromagnético e negar-lhe o uso.</li>
+      <li><b>Guerra Cibernética</b> — ferramentas de TI e comunicações para desestabilizar os sistemas do inimigo e proteger os próprios.</li>
+      <li><b>Guerra Acústica</b> — energia acústica submarina (sonar). <span class="ex">Captura do U-505.</span></li>
+      <li><b>Defesa NBQR e Artefatos Explosivos</b> — opor-se a ataques nucleares, biológicos, químicos, radiológicos e explosivos.</li>
+      <li><b>Despistamento</b> — manipular, distorcer ou falsificar evidências para induzir o inimigo ao erro. <span class="ex">Operação Mincemeat.</span></li>
+      <li><b>Submarinos</b> — ocultação, mobilidade tridimensional, autonomia. <span class="ex">USS Archerfish × Shinano.</span></li>
+      <li><b>Superfície</b> — unidades de superfície contra unidades de superfície, comunicações marítimas ou plataformas. <span class="ex">Cabo Norte × Scharnhorst.</span></li>
+      <li><b>Aeronavais</b> — aeronaves do Poder Naval desdobradas em terra ou aeronaves orgânicas atacando alvos em terra. <span class="ex">Ataques ao Japão, 1945.</span></li>
+      <li><b>Aéreas</b> — aeronaves adjudicadas a um comando aéreo unificado (Força Aérea Componente) numa operação conjunta.</li>
+      <li><b>Terrestres</b> — em ambiente terrestre, no curso das operações navais.</li>
+    </ol>
+
+    <h3 class="sub">Emprego Limitado da Força <span class="count">13</span></h3>
+    <ol class="items">
+      <li><b>Garantia dos Poderes Constitucionais</b> — art. 142 da CF e LC 97/99.</li>
+      <li><b>Garantia da Lei e da Ordem (GLO)</b> — quando os órgãos de segurança pública se esgotam; ordem exclusiva do Presidente; episódica, em área definida, pelo menor tempo possível. Inclui segurança de autoridades estrangeiras e da votação e apuração.</li>
+      <li><b>Segurança durante Viagens Presidenciais</b> em território nacional ou em eventos na Capital Federal.</li>
+      <li><b>Ações contra Delitos Transfronteiriços e Ambientais</b> — patrulha, revista e prisão em flagrante na faixa de fronteira, no mar e nas águas interiores.</li>
+      <li><b>Patrulha Naval (PATNAV)</b> — fiscalizar leis nas AJB, plataforma continental e alto-mar: pirataria, terrorismo, contrabando, pesca não autorizada, poluição…</li>
+      <li><b>Inspeção Naval</b> — cunho administrativo; fiscaliza a LESTA (salvaguarda da vida, segurança da navegação, poluição).</li>
+      <li><b>Cooperação com Órgãos Federais</b> — apoio logístico, de inteligência, comunicações e instrução na repressão a delitos.</li>
+      <li><b>Operações de Retomada e Resgate</b> — retomar navios e instalações ou resgatar pessoal (reféns) de grupos adversos.</li>
+      <li><b>Segurança das Instalações Navais</b> — proteger pessoal, material, informação e instalações da MB desde o tempo de paz.</li>
+      <li><b>Segurança do Tráfego Marítimo</b> — em tempo de paz: Monitoramento, Direção e Defesa do Tráfego; segurança das LCM e da pesca.</li>
+      <li><b>Operações de Paz</b> — mandato da ONU; o Brasil não participa de Imposição da Paz (princípio da não intervenção).</li>
+      <li><b>Evacuação de Não Combatentes</b> — retirar brasileiros de país onde há ameaça ou calamidade.</li>
+      <li><b>Segurança de Representações Diplomáticas</b> — proteger embaixadas e pessoal diplomático do Brasil.</li>
+    </ol>
+
+    <h3 class="sub">Atividades Benignas <span class="count">14</span></h3>
+    <ol class="items">
+      <li><b>Apoio à Política Externa</b> — mostrar a bandeira, visitas de navios, exercícios bi e multilaterais, Diplomacia Preventiva.</li>
+      <li><b>Operação Humanitária</b> — em <b>outros países</b>, ambiente permissivo, para reduzir efeitos de desastres.</li>
+      <li><b>Ação Cívico-Social (ACISO)</b> — assistência a comunidades; inclui a ASSHOP dos Navios de Assistência Hospitalar.</li>
+      <li><b>Operação de Socorro</b> — salvar a <b>vida humana</b> no mar na Área SAR brasileira (SOLAS e Convenção SAR).</li>
+      <li><b>Operação de Salvamento</b> — salvar <b>bens materiais</b>: embarcação ou carga em perigo, incêndio, reboque, desencalhe.</li>
+      <li><b>Desativação de Artefatos Explosivos</b> — preventiva, por militares habilitados.</li>
+      <li><b>Cooperação com o Desenvolvimento Nacional</b> — construção naval, DHN, pesquisa, tecnologia dual, Base Industrial de Defesa.</li>
+      <li><b>Cooperação com a Defesa Civil</b> — planejamento, instrução, simulações e resposta a desastres.</li>
+      <li><b>Campanhas Institucionais</b> de utilidade pública ou interesse social.</li>
+      <li><b>Orientação e Controle da Marinha Mercante</b> no que interessa à Defesa Nacional (controle naval do tráfego, comboios, Ensino Profissional Marítimo).</li>
+      <li><b>Segurança da Navegação Aquaviária</b> — MB como Autoridade Marítima: LESTA, NORMAM, praticagem, cartas náuticas, Avisos aos Navegantes.</li>
+      <li><b>Políticas Nacionais do Mar</b> — PROANTAR, LEPLAC, PROMAR, PROTRINDADE, REMPLAC, PROARQUIPELAGO.</li>
+      <li><b>Apoio ao SIPRON</b> — proteção do Programa Nuclear Brasileiro.</li>
+      <li><b>Programas Sociais de Defesa</b> — Soldado Cidadão, Calha Norte, Forças no Esporte.</li>
+    </ol>
+
+    <div class="callout trap"><span class="lbl">Pegadinhas de nome parecido</span>
+      <ul>
+        <li><b>Defesa</b> do Tráfego Marítimo = guerra · <b>Segurança</b> do Tráfego Marítimo = emprego limitado · Segurança da <b>Navegação Aquaviária</b> = benigna.</li>
+        <li>Busca e Resgate <b>em Combate</b> = guerra · <b>Retomada</b> e Resgate = emprego limitado · <b>Socorro</b> = benigna.</li>
+        <li>Ações de <b>Defesa</b> NBQR e Artefatos Explosivos = guerra · <b>Desativação</b> de Artefatos Explosivos = benigna.</li>
+        <li>Operações de <b>Paz</b> = emprego limitado · Operação <b>Humanitária</b> = benigna.</li>
+        <li>Cooperação com <b>Órgãos Federais</b> = emprego limitado · Cooperação com a <b>Defesa Civil</b> e com o <b>Desenvolvimento Nacional</b> = benignas.</li>
+        <li><b>Socorro</b> salva vidas; <b>Salvamento</b> salva bens.</li>
+        <li><b>Bloqueio</b>: ninguém entra ou sai dos portos inimigos, nem neutros · <b>Interdição</b>: monitorar e abordar o tráfego numa área.</li>
+        <li><b>Aeronavais</b>: aeronaves da própria Marinha · <b>Aéreas</b>: aeronaves sob comando aéreo unificado (FAC).</li>
+      </ul>
+    </div>
+
+    <h3 class="sub">Socorro no Brasil: SALVAMAR <span class="count">9</span></h3>
+    <p class="dim">O <b>SALVAMAR BRASIL</b> fica no Comando de Operações Navais. Cada Distrito Naval tem o seu SALVAMAR, com o ponto cardeal da área.</p>
+    <div class="tbl narrow"><table>
+      <thead><tr><th>Distrito</th><th>SALVAMAR</th><th>Distrito</th><th>SALVAMAR</th></tr></thead>
+      <tbody>
+        <tr><td>1º</td><td>Sueste</td><td>6º</td><td>Oeste</td></tr>
+        <tr><td>2º</td><td>Leste</td><td>7º</td><td>Centro-Oeste</td></tr>
+        <tr><td>3º</td><td>Nordeste</td><td>8º</td><td>Sul-Sueste</td></tr>
+        <tr><td>4º</td><td>Norte</td><td>9º</td><td>Noroeste</td></tr>
+        <tr><td>5º</td><td>Sul</td><td></td><td></td></tr>
+      </tbody>
+    </table></div>
+  </section>
+  <!-- Q03 -->
+  <section class="topic" id="t-q03">
+    <div class="topic-head"><span class="plate">ME 03 · DISC</span><h2>Esquadra (ComemCh)</h2></div>
+    <p>O <b>Comando-em-Chefe da Esquadra (ComemCh)</b> é subordinado ao Comando de Operações Navais (ComOpNav).</p>
+    <h3 class="sub">Forças subordinadas à Esquadra (resposta da discursiva)</h3>
+    <ol class="items">
+      <li><b>Comando da Força de Superfície — ComForSup</b>: os navios de superfície.</li>
+      <li><b>Comando da Força de Submarinos — ComForS</b>: os submarinos.</li>
+      <li><b>Comando da Força Aeronaval — ComForAerNav</b>: as aeronaves (São Pedro da Aldeia, RJ).</li>
+    </ol>
+    <p class="dim">Também são subordinados ao ComemCh: Comando da 1ª e da 2ª Divisão da Esquadra (ComDiv-1 e ComDiv-2) e OMs de apoio, como a Base Naval do Rio de Janeiro, o CAAML, o CASOP, o CMEM, o Centro de Intendência da Marinha em Niterói e a Unidade Médica da Esquadra.</p>
+
+    <h3 class="sub">Navios que SÃO da Esquadra</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Tipo</th><th>Navios</th></tr></thead>
+      <tbody>
+        <tr><td>Navio-Aeródromo Multipropósito</td><td><b>NAM “Atlântico”</b> <span class="code">A140</span>, o maior navio da Esquadra</td></tr>
+        <tr><td>Fragatas</td><td>Classe Niterói: Defensora <span class="code">F41</span>, Constituição <span class="code">F42</span>, Liberal <span class="code">F43</span>, Independência <span class="code">F44</span>, União <span class="code">F45</span> · Classe Greenhalgh: Rademaker <span class="code">F49</span> · Classe Tamandaré: Tamandaré <span class="code">F200</span> (as seguintes em construção)</td></tr>
+        <tr><td>Corvetas</td><td>Júlio de Noronha <span class="code">V32</span> · Barroso <span class="code">V34</span></td></tr>
+        <tr><td>Submarinos</td><td>Tupi <span class="code">S30</span> · Tikuna <span class="code">S34</span> · Riachuelo <span class="code">S40</span> · Humaitá <span class="code">S41</span> · Tonelero (entregue em 2025)</td></tr>
+        <tr><td>Anfíbios e apoio</td><td>NDM “Bahia” <span class="code">G40</span> · NDCC “Almirante Saboia” <span class="code">G25</span> · Navio-Tanque “Almirante Gastão Motta” <span class="code">G23</span> · Navio de Socorro Submarino “Guillobel” <span class="code">K120</span> · Aviso “Almirante Hess” <span class="code">U30</span> · embarcações de desembarque</td></tr>
+        <tr><td>Navios-escola</td><td>NE “Brasil” <span class="code">U27</span> · NVe “Cisne Branco” <span class="code">U20</span> (ambos subordinados ao ComForSup)</td></tr>
+      </tbody>
+    </table></div>
+
+    <h3 class="sub">Navios que NÃO são da Esquadra (resposta típica da ME 03)</h3>
+    <ul class="items">
+      <li><b>Navios-patrulha</b> (NPa, NPaOc — ex.: “Macaé”, “Amazonas”) → Distritos Navais.</li>
+      <li><b>Navios hidroceanográficos, oceanográficos e polares</b> (“Vital de Oliveira”, NPo “Almirante Maximiano”, NApOc “Ary Rongel”) → Diretoria de Hidrografia e Navegação (DHN).</li>
+      <li><b>Navios de Assistência Hospitalar</b> (ex.: “Carlos Chagas”) → Flotilhas e Distritos Navais.</li>
+      <li><b>Monitor “Parnaíba”</b> → Flotilha de Mato Grosso (6º DN).</li>
+      <li><b>NAe “São Paulo”</b> → desativado em 2017; não existe mais na Esquadra.</li>
+    </ul>
+    <div class="callout tip"><span class="lbl">Regra prática</span>
+      <p>Esquadra = navios de combate e de apoio de <b>alto-mar</b> (NAM, fragatas, corvetas, submarinos, anfíbios, tanque) + aviação embarcada. Patrulha, hidrografia e assistência hospitalar ficam com Distritos e DHN.</p>
+    </div>
+  </section>
+
+  <!-- Q05 -->
+  <section class="topic" id="t-q05">
+    <div class="topic-head"><span class="plate">ME 05 · DISC</span><h2>Aeronaves por esquadrão e o DAE</h2></div>
+    <div class="callout tip"><span class="lbl">Leia a sigla</span>
+      <p>1ª letra = o que é: <b>V</b> avião · <b>H</b> helicóptero · <b>Q</b> remotamente pilotada. 2ª letra = função: <b>F</b> interceptação e ataque · <b>A</b> esclarecimento e ataque · <b>S</b> antissubmarino · <b>U</b> emprego geral · <b>I</b> instrução.</p>
+    </div>
+    <h3 class="sub">Força Aeronaval — Base Aérea Naval de São Pedro da Aldeia</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Esquadrão</th><th>Nome</th><th>Aeronave</th></tr></thead>
+      <tbody>
+        <tr><td class="code"><b>VF-1</b></td><td>1º Esq. de Aviões de Interceptação e Ataque</td><td><b>AF-1B / AF-1C Skyhawk</b> (A-4) — o avião de caça</td></tr>
+        <tr><td class="code"><b>HA-1</b></td><td>1º Esq. de Helicópteros de Esclarecimento e Ataque</td><td><b>AH-11B Wild Lynx</b> (Super Lynx) — embarca nas fragatas</td></tr>
+        <tr><td class="code"><b>HS-1</b></td><td>1º Esq. de Helicópteros Antissubmarino</td><td><b>SH-16 Seahawk</b></td></tr>
+        <tr><td class="code"><b>HU-1</b></td><td>1º Esq. de Helicópteros de Emprego Geral</td><td><b>UH-12 Esquilo</b> e <b>UH-17</b> (H135, usado na Antártica)</td></tr>
+        <tr><td class="code"><b>HU-2</b></td><td>2º Esq. de Helicópteros de Emprego Geral (“Pégasus”)</td><td><b>UH-15 / UH-15A / AH-15B Super Cougar</b> (o UH-14 Super Puma saiu de serviço em 2018)</td></tr>
+        <tr><td class="code"><b>HI-1</b></td><td>1º Esq. de Helicópteros de Instrução</td><td><b>IH-6B Jet Ranger III</b>, sendo substituído pelo <b>IH-18 Esquilo</b> desde 2025</td></tr>
+        <tr><td class="code"><b>QE-1</b></td><td>1º Esq. de Aeronaves Remotamente Pilotadas (2022)</td><td><b>RQ-1 ScanEagle</b></td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sub">Esquadrões distritais (subordinados aos Distritos Navais)</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Esquadrão</th><th>Sede</th><th>Aeronave</th></tr></thead>
+      <tbody>
+        <tr><td class="code"><b>HU-41</b></td><td>Belém · 4º DN</td><td>UH-15 Super Cougar</td></tr>
+        <tr><td class="code"><b>HU-51</b> <span class="dim">(ex-HU-5)</span></td><td>Rio Grande · 5º DN</td><td>UH-12 Esquilo</td></tr>
+        <tr><td class="code"><b>HU-61</b> <span class="dim">(ex-HU-4)</span></td><td>Ladário · 6º DN</td><td>UH-12 Esquilo</td></tr>
+        <tr><td class="code"><b>HU-91</b> <span class="dim">(ex-HU-3)</span></td><td>Manaus · 9º DN</td><td>UH-12 Esquilo</td></tr>
+      </tbody>
+    </table></div>
+    <p class="dim">O número dos distritais indica o Distrito: HU-<b>4</b>1 → 4º DN, HU-<b>9</b>1 → 9º DN. Os nomes mudaram em 2019; se o material da aula for antigo, pode aparecer HU-3, HU-4 e HU-5.</p>
+
+    <h3 class="sub">A equipe que vai para o navio com o helicóptero</h3>
+    <p><mark>DAE — Destacamento Aéreo Embarcado</mark>: o grupo de pilotos, mecânicos e pessoal de apoio que um esquadrão destaca, junto com a aeronave, para embarcar num navio durante uma comissão. Ex.: DAE do HA-1, com um AH-11B, a bordo da Fragata “Independência”.</p>
+    <div class="callout warn"><span class="lbl">Atenção à sigla</span>
+      <p>Você anotou “DAI”. Nas publicações da Marinha a sigla é <b>DAE</b>. Na discursiva, escreva o nome completo: Destacamento Aéreo Embarcado.</p>
+    </div>
+  </section>
+
+  <!-- Q06 -->
+  <section class="topic" id="t-q06">
+    <div class="topic-head"><span class="plate">ME 06</span><h2>FFE — braço operativo dos Fuzileiros</h2></div>
+    <p><mark>Força de Fuzileiros da Esquadra (FFE)</mark>: o braço operativo do Corpo de Fuzileiros Navais, “a Força que vem do mar”. Faz operações anfíbias e também ribeirinhas, de paz e humanitárias.</p>
+    <dl class="defs">
+      <div><dt>Subordinação</dt><dd><b>Comando de Operações Navais (ComOpNav)</b> — não ao ComemCh, apesar do “da Esquadra” no nome.</dd></div>
+      <div><dt>Sede</dt><dd>Duque de Caxias (RJ), desde 1997.</dd></div>
+      <div><dt>Criação</dt><dd>1957.</dd></div>
+      <div><dt>Subordinados</dt><dd>Comando da <b>Divisão Anfíbia</b> (Ilha do Governador; batalhões de infantaria Riachuelo, Humaitá e Paissandu, artilharia, blindados…) · Comando da <b>Tropa de Reforço</b> (apoio de combate e logístico) · Comando da <b>Tropa de Desembarque</b> · <b>Batalhão de Operações Especiais</b> (“Batalhão Tonelero”) · Batalhão de Combate Aéreo · Base de Fuzileiros Navais do Rio Meriti.</dd></div>
+    </dl>
+    <div class="callout trap"><span class="lbl">Pegadinha</span>
+      <p>O <b>Comando-Geral do CFN (CGCFN)</b> é o órgão de direção do Corpo de Fuzileiros; o braço <b>operativo</b> é a <b>FFE</b>. Os Grupamentos e Batalhões de Fuzileiros dos Distritos Navais (operações litorâneas e ribeirinhas) não fazem parte da FFE.</p>
+    </div>
+  </section>
+  <!-- Q07 -->
+  <section class="topic" id="t-q07">
+    <div class="topic-head"><span class="plate">ME 07 · DISC</span><h2>Partes do navio e numeração de compartimentos</h2></div>
+    <dl class="defs">
+      <div><dt>Proa</dt><dd>extremidade da frente (anterior), no sentido da marcha normal.</dd></div>
+      <div><dt>Popa</dt><dd>extremidade de trás (posterior).</dd></div>
+      <div><dt>Meia-nau</dt><dd>parte do casco entre a proa e a popa.</dd></div>
+      <div><dt>Bombordo (BB)</dt><dd>lado <b>esquerdo</b>, olhando da popa para a proa · luz <b>encarnada</b> (vermelha).</dd></div>
+      <div><dt>Boreste (BE)</dt><dd>lado <b>direito</b> · luz <b>verde</b>.</dd></div>
+      <div><dt>Plano diametral</dt><dd>plano vertical de proa a popa que divide o navio em BB e BE (a “linha de centro”).</dd></div>
+      <div><dt>Casco</dt><dd>o corpo do navio, sem mastreação nem aparelhos.</dd></div>
+      <div><dt>Costado</dt><dd>invólucro do casco acima da linha-d’água (os “lados” do navio).</dd></div>
+      <div><dt>Obras vivas (carena)</dt><dd>parte do casco <b>abaixo</b> do plano de flutuação (submersa).</dd></div>
+      <div><dt>Obras mortas</dt><dd>parte do casco <b>acima</b> do plano de flutuação.</dd></div>
+      <div><dt>Linha-d’água</dt><dd>onde a superfície da água encontra o casco; separa obras vivas de obras mortas.</dd></div>
+      <div><dt>Quilha</dt><dd>peça em todo o comprimento do casco, no plano diametral, na parte mais baixa (a “espinha dorsal”).</dd></div>
+      <div><dt>Cavernas</dt><dd>peças curvas presas à quilha, perpendiculares a ela (as “costelas”); numeradas a partir da proa.</dd></div>
+      <div><dt>Convés principal</dt><dd>o primeiro convés contínuo de proa a popa; é o nº 1 na numeração de compartimentos.</dd></div>
+      <div><dt>Superestrutura</dt><dd>construção acima do convés principal (onde fica o passadiço).</dd></div>
+      <div><dt>Passadiço</dt><dd>de onde se comanda e governa o navio.</dd></div>
+      <div><dt>Castelo de proa / Tombadilho</dt><dd>superestrutura na proa / superestrutura na popa.</dd></div>
+      <div><dt>Amura / Alheta</dt><dd>região do costado junto à proa / junto à popa.</dd></div>
+      <div><dt>Través</dt><dd>direção perpendicular ao plano diametral (90° da proa).</dd></div>
+      <div><dt>Calado · Borda-livre</dt><dd>da quilha até a linha-d’água · da linha-d’água até o convés principal.</dd></div>
+      <div><dt>Boca · Pontal</dt><dd>largura do navio · altura da quilha ao convés principal.</dd></div>
+    </dl>
+
+    <h3 class="sub">Discursiva: explique 04-32-3-M</h3>
+    <div class="designation" aria-label="04-32-3-M"><span>04</span><i>–</i><span>32</span><i>–</i><span>3</span><i>–</i><span>M</span></div>
+    <dl class="defs">
+      <div><dt><span class="code">04</span> · convés</dt><dd>4º pavimento <b>acima</b> do convés principal. O principal é <span class="code">1</span>; abaixo dele, <span class="code">2, 3, 4…</span>; acima, <span class="code">01, 02, 03…</span> (o zero à esquerda indica “acima”).</dd></div>
+      <div><dt><span class="code">32</span> · caverna</dt><dd>caverna 32, a do limite de vante do compartimento (contadas a partir da proa).</dd></div>
+      <div><dt><span class="code">3</span> · posição</dt><dd>posição em relação à linha de centro: <span class="code">0</span> = sobre a linha de centro; <b>ímpar = boreste</b>; <b>par = bombordo</b>; aumentam para fora. <span class="code">3</span> = 2º compartimento a boreste.</dd></div>
+      <div><dt><span class="code">M</span> · utilização</dt><dd>paiol de <b>munição</b>.</dd></div>
+    </dl>
+    <div class="callout tip"><span class="lbl">Para decorar</span>
+      <p>BOMBORDO tem 8 letras (par) → números <b>pares</b>. BORESTE tem 7 letras (ímpar) → números <b>ímpares</b>.</p>
+    </div>
+    <div class="tbl"><table>
+      <thead><tr><th>Letra</th><th>Utilização</th><th>Letra</th><th>Utilização</th></tr></thead>
+      <tbody>
+        <tr><td class="code"><b>A</b></td><td>paiol / armazenamento</td><td class="code"><b>L</b></td><td>habitação (alojamentos, refeitórios, banheiros, corredores)</td></tr>
+        <tr><td class="code"><b>C</b></td><td>controle (comando, comunicações)</td><td class="code"><b>M</b></td><td>munição</td></tr>
+        <tr><td class="code"><b>E</b></td><td>máquinas</td><td class="code"><b>Q</b></td><td>diversos (cozinha, lavanderia, oficinas, escritórios)</td></tr>
+        <tr><td class="code"><b>F</b></td><td>óleo combustível</td><td class="code"><b>T</b></td><td>tronco de acesso vertical / escape</td></tr>
+        <tr><td class="code"><b>J</b></td><td>combustível de aviação (JP-5)</td><td class="code"><b>V</b></td><td>espaço vazio</td></tr>
+        <tr><td class="code"><b>K</b></td><td>produtos químicos</td><td class="code"><b>W</b></td><td>água</td></tr>
+      </tbody>
+    </table></div>
+  </section>
+
+  <!-- Q08 -->
+  <section class="topic" id="t-q08">
+    <div class="topic-head"><span class="plate">ME 08</span><h2>Restaurante do Clube Naval</h2></div>
+    <p>O restaurante da Sede Social do Clube Naval (Av. Rio Branco, 180 — Centro do Rio, 6º andar) chama-se <mark>Praça d’Armas</mark>.</p>
+    <p class="dim">A bordo, praça d’armas é também o compartimento onde os oficiais fazem as refeições. Outros espaços da Sede Social: o Café “O Timoneiro” e o Tijupá Bar. As outras sedes são a Náutica (Jurujuba, Niterói) e a Esportiva (Lagoa, Rio).</p>
+    <div class="callout trap"><span class="lbl">Pegadinha</span>
+      <p>“O Timoneiro” é o <b>café</b>, não o restaurante. “Rancho” é a refeição servida a bordo, não o nome do restaurante.</p>
+    </div>
+  </section>
+
+  <!-- Q09 + V/F -->
+  <section class="topic" id="t-q09">
+    <div class="topic-head"><span class="plate">ME 09 · V/F</span><h2>Guarnecimentos, emergências e CAv</h2></div>
+    <p class="dim">Fainas são trabalhos que mobilizam a tripulação. A <b>Tabela Mestra</b> designa cada tripulante para seu posto em cada faina. Fainas gerais e comuns: Postos de Combate (a principal), suspender, fundear, navegação em águas restritas (Detalhe Especial para o Mar). De emergência: incêndio, colisão, socorro externo, <b>homem ao mar</b>, reboque, abandono, avaria no governo, acidente com aeronave, recolhimento de náufragos.</p>
+
+    <h3 class="sub">Condições de prontidão</h3>
+    <dl class="defs">
+      <div><dt>Condição I</dt><dd><b>Postos de Combate</b>: prontidão <b>máxima</b>, ação iminente, toda a tripulação guarnecendo seus postos.</dd></div>
+      <div><dt>Condição IA</dt><dd>variação da Condição I para <b>operações anfíbias</b> (desembarque de tropa): o máximo de postos de combate guarnecido que a faina de desembarque permite.</dd></div>
+      <div><dt>Condição II</dt><dd>prontidão <b>intermediária</b>: parte da tripulação guarnece os postos, para uma ameaça possível mas não iminente, por períodos longos.</dd></div>
+      <div><dt>Condição III</dt><dd><b>cruzeiro de guerra</b>: cerca de <b>1/3</b> da tripulação de serviço, em quartos; ataque de surpresa é possível.</dd></div>
+      <div><dt>GSD</dt><dd>sigla não encontrada em fonte pública da Marinha. O único registro achado cita “postos de abandono/GSD” num adestramento de navio.</dd></div>
+    </dl>
+    <p class="dim">Quanto menor o número, maior a prontidão: I &gt; II &gt; III.</p>
+    <div class="callout warn"><span class="lbl">Confira no caderno</span>
+      <p>Não achei as condições IA e GSD na doutrina pública da MB. A definição de IA acima vem da doutrina naval norte-americana, de onde vem esse sistema de condições. Se o professor deu outra definição para IA ou GSD, vale a dele.</p>
+    </div>
+
+    <h3 class="sub">Detalhe Especial para o Mar</h3>
+    <p>Guarnecimento para navegar em <b>águas restritas</b>: suspender, fundear, atracar, desatracar, entrar e sair de porto, passar por barras e canais. Os postos de manobra e navegação ficam com o pessoal mais experiente.</p>
+
+    <h3 class="sub">Homem ao mar</h3>
+    <ol class="items">
+      <li><b>Quem vê</b>: grita “Homem ao mar por BB (ou BE)!”, lança a boia salva-vidas e <b>não perde o náufrago de vista</b>, apontando para ele.</li>
+      <li><b>Passadiço</b>: leme todo para o <b>bordo da queda</b> (afasta a popa e os hélices do náufrago), dá o alarme e <b>iça a bandeira “O” — OSCAR</b> (vermelha e amarela, dividida na diagonal).</li>
+      <li>Manobra de recolhimento (ex.: curva de Williamson), posição marcada, vigias e embarcação de resgate guarnecidas.</li>
+      <li>A tripulação guarnece os postos de homem ao mar e é feita a contagem para saber quem caiu.</li>
+    </ol>
+
+    <h3 class="sub">Mau tempo</h3>
+    <p>Peiar (amarrar) todo material solto, fechar portas, escotilhas e vigias estanques, passar cabos de vaivém no convés, restringir o acesso ao convés exposto e ajustar rumo e velocidade para reduzir o balanço.</p>
+
+    <h3 class="sub">Controle de Avarias (CAv)</h3>
+    <p>A estação principal do CAv é a <mark>Estação Central</mark>. Ela coordena todo o controle de avarias: recebe as informações, plota as avarias, decide isolamentos e prioridades e dirige os <b>Reparos</b> (as equipes de CAv espalhadas pelo navio).</p>
+  </section>
+
+  <!-- Q10 -->
+  <section class="topic" id="t-q10">
+    <div class="topic-head"><span class="plate">ME 10</span><h2>Tipo de navio × função na transferência no mar</h2></div>
+    <div class="cols two">
+      <div class="box">
+        <span class="tag">tipos de navio</span>
+        <p>Navio-Aeródromo · Fragata · Corveta · Contratorpedeiro · Submarino · Navio de Desembarque (NDM, NDCC) · Navio-Patrulha · Navio-Varredor / Caça-Minas · Navio-Tanque · Navio Hidrográfico, Oceanográfico, Polar · Navio de Assistência Hospitalar · Navio-Escola · Navio-Veleiro · Rebocador · Navio de Socorro Submarino.</p>
+      </div>
+      <div class="box">
+        <span class="tag">funções numa faina de transferência</span>
+        <p><b>Fornecedor</b>: entrega a carga. <b>Recebedor</b>: recebe.<br><b>Controlador</b>: mantém <b>rumo e velocidade</b> constantes; normalmente o fornecedor.<br><b>Aproximador</b>: manobra para se aproximar e manter a posição; normalmente o recebedor.</p>
+      </div>
+    </div>
+    <div class="callout trap"><span class="lbl">Pegadinha</span>
+      <p>Aproximador, controlador, recebedor e fornecedor <b>não são tipos de navio</b>: são papéis numa faina, e qualquer tipo (fragata, corveta, NAM…) pode fazer esses papéis. Se a questão pede o que não é tipo, a resposta é o papel; se pede o que não é função, a resposta é o tipo.</p>
+    </div>
+  </section>
+
+  <!-- Lacuna -->
+  <section class="topic" id="t-lac">
+    <div class="topic-head"><span class="plate">LACUNA</span><h2>Navegação oceânica, costeira ou em águas restritas</h2></div>
+    <div class="tbl"><table>
+      <thead><tr><th></th><th>Águas restritas</th><th>Costeira</th><th>Oceânica</th></tr></thead>
+      <tbody>
+        <tr><td><b>Distância da costa ou do perigo</b></td><td><b>menos de 3 milhas</b></td><td><b>3 a 50 milhas</b></td><td><b>mais de 50 milhas</b></td></tr>
+        <tr><td><b>Profundidade</b></td><td>até 20 m</td><td>20 a 200 m</td><td>mais de 200 m</td></tr>
+        <tr><td><b>Precisão</b></td><td>máxima (melhor que 0,05 milha ≈ 100 jardas)</td><td>~0,1 milha (200 jardas)</td><td>1 a 2 milhas</td></tr>
+        <tr><td><b>Posições</b></td><td>a cada ~3 minutos</td><td>a cada 10 a 30 minutos</td><td>no mínimo 3 vezes ao dia</td></tr>
+        <tr><td><b>Onde</b></td><td>portos, canais, barras, baías, rios</td><td>ao longo do litoral</td><td>alto-mar</td></tr>
+      </tbody>
+    </table></div>
+    <div class="callout tip"><span class="lbl">Para decorar</span>
+      <p>Os números-chave são <b>3</b> e <b>50</b> milhas. O Detalhe Especial para o Mar é guarnecido justamente na navegação em águas restritas.</p>
+    </div>
+  </section>
+
+  <!-- Discursivas -->
+  <section class="topic" id="t-disc">
+    <div class="topic-head"><span class="plate">DISC</span><h2>Ações e operações de cada situação</h2></div>
+    <p>Procure a <b>palavra-chave</b> da situação e escreva o nome completo (“Operação de Defesa do Tráfego Marítimo”, não só “defesa do tráfego”).</p>
+    <h3 class="sub">Ações de Guerra Naval — gabarito do exercício</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Situação</th><th>Palavra-chave</th><th>Ação</th></tr></thead>
+      <tbody>
+        <tr><td>Okinawa, 1945</td><td>artilharia antiaérea contra aeronaves</td><td><b>Defesa Aeroespacial</b></td></tr>
+        <tr><td>Guerra do Pacífico, 1944</td><td>submarino torpedeia porta-aviões</td><td><b>Submarinos</b></td></tr>
+        <tr><td>Cabo Norte, 1943</td><td>navios contra navio de superfície</td><td><b>Superfície</b></td></tr>
+        <tr><td>Operação Mincemeat, 1943</td><td>documentos falsos para induzir ao erro</td><td><b>Despistamento</b></td></tr>
+        <tr><td>Captura do U-505, 1944</td><td>sonar para detectar e acompanhar</td><td><b>Guerra Acústica</b></td></tr>
+        <tr><td>Ataques ao Japão, 1945</td><td>aeronaves embarcadas contra alvos em terra</td><td><b>Aeronavais</b></td></tr>
+      </tbody>
+    </table></div>
+    <h3 class="sub">Operações de Guerra Naval — gabarito do exercício</h3>
+    <div class="tbl"><table>
+      <thead><tr><th>Situação</th><th>Palavra-chave</th><th>Operação</th></tr></thead>
+      <tbody>
+        <tr><td>Pearl Harbor, 1941</td><td>destruir ou neutralizar navios e instalações</td><td><b>Ataque</b></td></tr>
+        <tr><td>Inchon, 1950</td><td>tropas desembarcadas a partir do mar</td><td><b>Anfíbia</b></td></tr>
+        <tr><td>Market Time, Vietnã</td><td>monitorar, interceptar, inspecionar, abordar</td><td><b>Interdição Marítima</b></td></tr>
+        <tr><td>Starvation, 1945</td><td>lançamento de minas</td><td><b>Minagem</b></td></tr>
+        <tr><td>Pedestal, 1942</td><td>escoltar e proteger comboio mercante</td><td><b>Defesa do Tráfego Marítimo</b></td></tr>
+      </tbody>
+    </table></div>
+    <p class="dim">Mais situações para treinar estão na aba Treino (“Qual operação?” e “Qual ação?”).</p>
+  </section>
+
+  <footer class="sources">
+    <b>Fontes</b>
+    <ul>
+      <li>CIAW — Folha de Informações de Operações Navais (EMA-301 e EMA-305) e Exercício de Verificação OPE.</li>
+      <li>Comando-em-Chefe da Esquadra — Meios da Esquadra e organograma (marinha.mil.br/comemch); ComForSup.</li>
+      <li>Aviação Naval: Wikipédia, Aviação em Floripa (HU-2 e distritais), Defesa Aérea &amp; Naval e Poder Naval (UH-17, IH-18, DAE).</li>
+      <li>Comando da Força de Fuzileiros da Esquadra — histórico (marinha.mil.br/comffe).</li>
+      <li>Clube Naval — Sede Social e Praça d’Armas (clubenaval.org.br).</li>
+      <li>Miguens, <i>Navegação: a ciência e a arte</i>, v. I; Arte Naval (DPC); sistema padrão de designação de compartimentos.</li>
+    </ul>
+  </footer>
+</section>
+
+<section id="simulado" class="panel wrap" role="tabpanel" aria-labelledby="tab-simulado" hidden>
+  <p class="intro">Mesmo formato da prova. Toque numa resposta para ver a correção na hora. As discursivas você responde de cabeça (ou no papel) e depois confere.</p>
+  <div class="legend"><span><i class="dot g"></i>verde = certo, como a luz de boreste</span><span><i class="dot r"></i>vermelho = errado, como a de bombordo</span></div>
+  <div id="sim-root"></div>
+</section>
+
+<section id="treino" class="panel wrap" role="tabpanel" aria-labelledby="tab-treino" hidden>
+  <p class="intro">Perguntas curtas e aleatórias, uma de cada vez. Escolha um baralho (deslize para ver todos) e repita até errar pouco.</p>
+  <div class="decks" id="deck-chips" role="group" aria-label="Baralhos"></div>
+  <p class="deck-desc" id="deck-desc"></p>
+  <div class="stats" id="deck-stats" aria-live="polite"></div>
+  <div id="drill-root"></div>
+</section>
+</main>
+
+<script>
+/* ============ DADOS ============ */
+const OPS = ["Operação de Ataque","Operação Antissubmarino","Operação Anfíbia","Operação de Minagem e Contramedidas de Minagem","Operação de Esclarecimento","Operação de Bloqueio","Operação de Apoio Logístico Móvel","Operações Especiais","Operação de Defesa de Porto ou de Área Marítima Restrita","Operação de Defesa do Tráfego Marítimo","Operação de Informação","Operação de Interdição Marítima","Operação Psicológica","Operação de Busca e Resgate em Combate (Combate SAR)","Operação Ribeirinha","Operação Terrestre de Caráter Naval","Operação Civil-Militar","Operação de Inteligência","Operação de Defesa de Ilhas e Arquipélagos Oceânicos"];
+const ACOES = ["Ações de Defesa Aeroespacial","Ações de Guerra Eletrônica","Ações de Guerra Cibernética","Ações de Guerra Acústica","Ações de Defesa NBQR e Artefatos Explosivos","Ações de Despistamento","Ações de Submarinos","Ações de Superfície","Ações Aeronavais","Ações Aéreas","Ações Terrestres"];
+const LIM = ["Garantia dos Poderes Constitucionais","Garantia da Lei e da Ordem (GLO)","Segurança durante Viagens Presidenciais","Ações contra Delitos Transfronteiriços e Ambientais","Patrulha Naval (PATNAV)","Inspeção Naval","Cooperação com Órgãos Federais","Operações de Retomada e Resgate","Segurança das Instalações Navais","Segurança do Tráfego Marítimo","Operações de Paz","Operação de Evacuação de Não Combatentes","Segurança de Representações Diplomáticas"];
+const BEN = ["Apoio à Política Externa","Operação Humanitária","Ação Cívico-Social (ACISO)","Operação de Socorro","Operação de Salvamento","Desativação de Artefatos Explosivos","Cooperação com o Desenvolvimento Nacional","Cooperação com a Defesa Civil","Participação em Campanhas Institucionais","Orientação e Controle da Marinha Mercante","Segurança da Navegação Aquaviária","Contribuição para as Políticas Nacionais do Mar","Apoio ao Sistema de Proteção ao Programa Nuclear (SIPRON)","Programas Sociais de Defesa"];
+const TAREFAS = ["Negar o Uso do Mar","Projetar Poder","Controlar Áreas Marítimas e Águas Interiores","Realizar Proteção Marítima","Prover a Segurança da Navegação Aquaviária","Contribuir para a Segurança e Desenvolvimento Nacional"];
+const CAMPOS = ["Defesa Naval","Segurança Marítima","Diplomacia Naval","Apoio às Ações do Estado"];
+const CAPS = ["Adaptabilidade","Consciência Situacional","Cooperatividade","Expedicionária","Mobilidade","Permanência","Poder de Combate","Presença","Prontidão","Resiliência"];
+const EXPR = ["Poder Militar","Poder Político","Poder Econômico","Poder Psicossocial","Poder Científico-Tecnológico"];
+
+const G = "Guerra naval", L = "Emprego limitado da força", B = "Atividade benigna";
+
+const SIM = {
+  me: [
+    {q:"Qual das alternativas NÃO é uma Tarefa Básica do Poder Naval?",
+     o:["Negar o uso do mar","Projetar poder","Prover a segurança da navegação aquaviária","Consciência situacional","Contribuir para a segurança e desenvolvimento nacional"], a:3,
+     x:"Consciência Situacional é uma <b>Capacidade Estratégica</b>. As 6 tarefas: Negar o uso do mar · Projetar poder · Controlar áreas marítimas e águas interiores · Realizar proteção marítima · Prover a segurança da navegação aquaviária · Contribuir para a segurança e desenvolvimento nacional."},
+    {q:"O Poder Naval pode ser empregado de três formas. Quais são elas?",
+     o:["Guerra naval, emprego limitado da força e atividades benignas","Defesa naval, segurança marítima e diplomacia naval","Operações, ações e tarefas de guerra naval","Negar o uso do mar, projetar poder e controlar áreas marítimas","Poder militar, poder político e poder econômico"], a:0,
+     x:"“Defesa naval, segurança marítima e diplomacia naval” são Campos de Atuação (e são 4). “Negar o uso do mar…” são Tarefas Básicas. “Poder militar, político e econômico” são expressões do Poder Nacional."},
+    {q:"Qual dos navios abaixo NÃO faz parte do Comando-em-Chefe da Esquadra?",
+     o:["NAM “Atlântico” (A140)","Fragata “Liberal” (F43)","Submarino “Riachuelo” (S40)","NDM “Bahia” (G40)","Navio Polar “Almirante Maximiano” (H41)"], a:4,
+     x:"O Navio Polar é da Diretoria de Hidrografia e Navegação (DHN). Também ficam fora da Esquadra os navios-patrulha (Distritos Navais), os de assistência hospitalar e o Monitor “Parnaíba”."},
+    {q:"Um navio da MB é acionado pelo SALVAMAR para resgatar os tripulantes de um pesqueiro que afundou na área SAR brasileira. Essa atividade é:",
+     o:["Operação de Guerra Naval","Atividade de Emprego Limitado da Força","Atividade Benigna","Ação de Guerra Naval","Operação de Busca e Resgate em Combate"], a:2,
+     x:"É uma <b>Operação de Socorro</b> (salvar a vida humana no mar), que é Atividade Benigna. Busca e Resgate <b>em Combate</b> só existe em ambiente hostil, na guerra."},
+    {q:"O helicóptero SH-16 Seahawk, empregado na guerra antissubmarino, pertence a qual esquadrão?",
+     o:["HA-1","HS-1","HU-1","HI-1","VF-1"], a:1,
+     x:"H = helicóptero, S = antissubmarino. HA-1 opera o AH-11B Wild Lynx; HU-1, o UH-12 e o UH-17; HI-1 é de instrução; VF-1 opera o AF-1 Skyhawk."},
+    {q:"Qual é o braço operativo do Corpo de Fuzileiros Navais?",
+     o:["Comando-Geral do Corpo de Fuzileiros Navais (CGCFN)","Força de Fuzileiros da Esquadra (FFE)","Comando-em-Chefe da Esquadra (ComemCh)","Comando da Força de Superfície (ComForSup)","Batalhão de Operações Especiais (Tonelero)"], a:1,
+     x:"A FFE é subordinada ao Comando de Operações Navais, não ao ComemCh. O Batalhão Tonelero é uma das unidades da FFE."},
+    {q:"A parte do casco que fica abaixo do plano de flutuação é chamada de:",
+     o:["Obras mortas","Obras vivas (carena)","Costado","Borda-livre","Superestrutura"], a:1,
+     x:"Obras vivas ficam submersas; obras mortas, acima da água. Costado é o invólucro acima da linha-d’água; borda-livre é a distância da linha-d’água ao convés principal."},
+    {q:"Como se chama o restaurante da Sede Social do Clube Naval?",
+     o:["Rancho","Praça d’Armas","O Timoneiro","Câmara","Coberta"], a:1,
+     x:"Praça d’Armas, no 6º andar da Sede Social (Av. Rio Branco, 180). “O Timoneiro” é o café."},
+    {q:"O navio vai suspender, navegar pelo canal de acesso e sair pela barra do porto. Qual guarnecimento é feito?",
+     o:["Postos de Combate (Condição I)","Detalhe Especial para o Mar","Homem ao Mar","Mau Tempo","Condição III"], a:1,
+     x:"Detalhe Especial para o Mar: navegação em águas restritas — suspender, fundear, atracar, entrar e sair de porto, canais e barras."},
+    {q:"Qual das alternativas NÃO é um tipo de navio?",
+     o:["Fragata","Corveta","Navio-Aeródromo","Navio aproximador","Submarino"], a:3,
+     x:"Aproximador, controlador, recebedor e fornecedor são <b>funções</b> numa faina de transferência no mar. O controlador mantém rumo e velocidade (normalmente o fornecedor); o aproximador manobra até ele (normalmente o recebedor)."}
+  ],
+  vf: [
+    {q:"A Condição I corresponde a Postos de Combate: prontidão máxima, com toda a tripulação guarnecendo seus postos.", a:true, x:"Ação iminente; é a maior prontidão."},
+    {q:"Na Condição III o navio está em prontidão máxima, com toda a tripulação nos postos de combate.", a:false, x:"Condição III é cruzeiro de guerra, com cerca de 1/3 da tripulação de serviço. Prontidão máxima é a Condição I."},
+    {q:"Quanto menor o número da condição, maior a prontidão: a Condição I é mais pronta que a II, e a II mais que a III.", a:true, x:"I &gt; II &gt; III."},
+    {q:"Em caso de homem ao mar, o navio iça a bandeira “O” (Oscar) do Código Internacional de Sinais.", a:true, x:"Oscar significa “homem ao mar”."},
+    {q:"Quem avista um homem ao mar deve primeiro ir ao passadiço avisar o Oficial de Quarto e só depois lançar a boia.", a:false, x:"Grita “Homem ao mar por BB (ou BE)!”, lança a boia na hora e não perde o náufrago de vista, apontando para ele."},
+    {q:"O Detalhe Especial para o Mar é guarnecido para entrar e sair de porto, atracar, fundear e navegar em canais e águas restritas.", a:true, x:"É o guarnecimento da navegação em águas restritas."},
+    {q:"A estação principal do Controle de Avarias (CAv) é a Estação Central.", a:true, x:"Ela coordena o CAv e dirige os Reparos."},
+    {q:"Na faina de mau tempo, portas e escotilhas estanques ficam abertas para facilitar a circulação no convés.", a:false, x:"É o contrário: fecha-se tudo, peia-se o material solto, passam-se cabos de vaivém e restringe-se o acesso ao convés exposto."}
+  ],
+  lac: [
+    {q:"O navio navega a 80 milhas da costa, em profundidades acima de 200 m. É navegação ____.", a:"oceânica"},
+    {q:"O navio segue ao longo do litoral, a cerca de 15 milhas da costa, marcando a posição a cada 10 a 30 minutos. É navegação ____.", a:"costeira"},
+    {q:"O navio entra na Baía de Guanabara pelo canal de acesso, a menos de 3 milhas dos perigos. É navegação ____.", a:"em águas restritas"},
+    {q:"A navegação ____ é praticada entre 3 e 50 milhas da costa (ou do perigo mais próximo).", a:"costeira"},
+    {q:"A navegação ____ exige a maior precisão: melhor que 0,05 milha (cerca de 100 jardas), com posições a cada 3 minutos.", a:"em águas restritas"},
+    {q:"Na navegação ____, basta determinar a posição no mínimo 3 vezes ao dia.", a:"oceânica"}
+  ],
+  disc: [
+    {q:"Cite as forças subordinadas ao Comando-em-Chefe da Esquadra.",
+     a:"<ul><li>Comando da Força de Superfície (ComForSup)</li><li>Comando da Força de Submarinos (ComForS)</li><li>Comando da Força Aeronaval (ComForAerNav)</li></ul><p class=\"dim\">Pode acrescentar: Comando da 1ª e da 2ª Divisão da Esquadra.</p>"},
+    {q:"Como se chama a equipe que embarca no navio junto com o helicóptero? O que ela é?",
+     a:"<p><b>DAE — Destacamento Aéreo Embarcado</b>: pilotos, mecânicos e pessoal de apoio que o esquadrão destaca, junto com a aeronave, para embarcar num navio durante uma comissão (ex.: AH-11B do HA-1 numa fragata).</p>"},
+    {q:"Explique o que significa cada parte da designação do compartimento 04-32-3-M.",
+     a:"<ul><li><b>04</b> — 4º convés acima do convés principal (principal = 1; abaixo 2, 3…; acima 01, 02…).</li><li><b>32</b> — caverna 32, no limite de vante do compartimento.</li><li><b>3</b> — 2º compartimento a boreste da linha de centro (0 = centro, ímpar = BE, par = BB).</li><li><b>M</b> — paiol de munição.</li></ul>"},
+    {q:"Diga a Ação de Guerra Naval em cada situação: (a) navios usam artilharia antiaérea contra aviões; (b) submarino torpedeia um porta-aviões; (c) navios atacam um navio de superfície inimigo; (d) documentos falsos induzem o inimigo ao erro; (e) sonar detecta e acompanha um submarino; (f) aeronaves embarcadas atacam aeródromos em terra.",
+     a:"<ol type=\"a\"><li>Ações de Defesa Aeroespacial</li><li>Ações de Submarinos</li><li>Ações de Superfície</li><li>Ações de Despistamento</li><li>Ações de Guerra Acústica</li><li>Ações Aeronavais</li></ol>"},
+    {q:"Diga a Operação de Guerra Naval em cada situação: (a) aeronaves de porta-aviões atacam navios e instalações para destruí-los; (b) tropas são desembarcadas a partir do mar em território inimigo; (c) navios monitoram, interceptam e abordam embarcações suspeitas; (d) aviões lançam minas nas águas inimigas; (e) navios de guerra escoltam um comboio mercante.",
+     a:"<ol type=\"a\"><li>Operação de Ataque</li><li>Operação Anfíbia</li><li>Operação de Interdição Marítima</li><li>Operação de Minagem</li><li>Operação de Defesa do Tráfego Marítimo</li></ol>"}
+  ]
+};
+
+const DECKS = [
+  {id:"forma", name:"Guerra, limitado ou benigna?", desc:"Questão 04 da prova: classifique cada atividade ou situação numa das 3 formas de emprego.", mode:"fixed", layout:"row3", options:[G,L,B],
+   items:[].concat(
+     OPS.map(p=>({p, a:G, x:"É uma Operação de Guerra Naval."})),
+     ACOES.map(p=>({p, a:G, x:"É uma Ação de Guerra Naval."})),
+     LIM.map(p=>({p, a:L})),
+     BEN.map(p=>({p, a:B})),
+     [
+      {p:"Fuzileiros reforçam a segurança no Porto de Santos numa GLO decretada pelo Presidente.", a:L, x:"Garantia da Lei e da Ordem."},
+      {p:"Navio da MB leva ajuda a um país atingido por um terremoto.", a:B, x:"Operação Humanitária (em outro país)."},
+      {p:"Fuzileiros retomam um navio tomado por piratas e libertam os reféns.", a:L, x:"Operações de Retomada e Resgate."},
+      {p:"Navio de Assistência Hospitalar atende comunidades ribeirinhas na Amazônia.", a:B, x:"Ação Cívico-Social (ASSHOP)."},
+      {p:"Navio-patrulha aborda um pesqueiro estrangeiro pescando sem autorização na ZEE.", a:L, x:"Patrulha Naval (PATNAV)."},
+      {p:"A MB retira brasileiros de um país em guerra civil.", a:L, x:"Operação de Evacuação de Não Combatentes."},
+      {p:"Fragata afunda um navio inimigo com mísseis.", a:G, x:"Ações de Superfície."},
+      {p:"Navio-Escola visita um porto estrangeiro, mostrando a bandeira.", a:B, x:"Apoio à Política Externa."},
+      {p:"Rebocador da MB combate incêndio e reboca um navio mercante em perigo no porto.", a:B, x:"Operação de Salvamento (bens materiais)."},
+      {p:"Tropa brasileira integra uma missão de paz da ONU.", a:L, x:"Operações de Paz."},
+      {p:"Inspetores navais verificam coletes salva-vidas e a habilitação do condutor de uma lancha.", a:L, x:"Inspeção Naval."},
+      {p:"Militares da MB desativam uma bomba antiga encontrada numa praia.", a:B, x:"Desativação de Artefatos Explosivos."},
+      {p:"Submarinos impedem que forças inimigas usem uma área marítima.", a:G, x:"Guerra naval (tarefa de negar o uso do mar)."},
+      {p:"A MB apoia a Defesa Civil no resgate de desabrigados de uma enchente.", a:B, x:"Cooperação com a Defesa Civil."},
+      {p:"Navio da MB resgata náufragos de um veleiro que virou em alto-mar.", a:B, x:"Operação de Socorro (vida humana)."}
+     ])},
+  {id:"operacao", name:"Qual operação?", desc:"Discursiva: leia a situação e escolha a Operação de Guerra Naval.", mode:"pool", pool:OPS,
+   items:[
+     {p:"Aeronaves de porta-aviões atacam navios e instalações militares para destruí-los ou neutralizá-los.", a:"Operação de Ataque", x:"Ex.: Pearl Harbor, 1941."},
+     {p:"Uma Força-Tarefa Anfíbia desembarca tropas a partir do mar em território controlado pelo inimigo.", a:"Operação Anfíbia", x:"Ex.: Inchon, 1950."},
+     {p:"Navios e aeronaves monitoram, interceptam, inspecionam e, se preciso, abordam embarcações suspeitas numa área definida.", a:"Operação de Interdição Marítima", x:"Ex.: Market Time, Vietnã."},
+     {p:"Aeronaves lançam milhares de minas nas águas e acessos marítimos do inimigo.", a:"Operação de Minagem e Contramedidas de Minagem", x:"Ex.: Operação Starvation, 1945."},
+     {p:"Navios varrem as minas lançadas pelo inimigo na entrada de um porto para liberar o tráfego.", a:"Operação de Minagem e Contramedidas de Minagem", x:"É a parte de contramedidas."},
+     {p:"Navios de guerra escoltam e protegem um comboio de navios mercantes contra ameaças inimigas.", a:"Operação de Defesa do Tráfego Marítimo", x:"Ex.: Operação Pedestal, 1942."},
+     {p:"A força naval impede que navios de qualquer bandeira, inclusive neutros, entrem ou saiam dos portos inimigos.", a:"Operação de Bloqueio"},
+     {p:"Um navio-tanque reabastece a força-tarefa em alto-mar, sem que ela precise voltar à base.", a:"Operação de Apoio Logístico Móvel"},
+     {p:"Mergulhadores de combate fazem uma ação sigilosa, rápida e de surpresa contra uma instalação inimiga.", a:"Operações Especiais"},
+     {p:"Um helicóptero resgata, em área hostil, os pilotos de uma aeronave abatida.", a:"Operação de Busca e Resgate em Combate (Combate SAR)"},
+     {p:"Uma aeronave de patrulha localiza a força inimiga para orientar o planejamento do comandante.", a:"Operação de Esclarecimento"},
+     {p:"A força naval controla uma hidrovia na Amazônia e nega o seu uso ao inimigo.", a:"Operação Ribeirinha"},
+     {p:"Tropas defendem Fernando de Noronha e controlam o mar e o espaço aéreo ao redor da ilha.", a:"Operação de Defesa de Ilhas e Arquipélagos Oceânicos"},
+     {p:"Navios e fuzileiros protegem um terminal e o fundeadouro de um porto contra ataques.", a:"Operação de Defesa de Porto ou de Área Marítima Restrita"},
+     {p:"Fragatas e helicópteros caçam submarinos para negar ao inimigo o seu uso eficaz.", a:"Operação Antissubmarino"},
+     {p:"Transmissões de rádio e panfletos buscam abalar o moral das tropas inimigas.", a:"Operação Psicológica"},
+     {p:"Ações coordenadas degradam as redes de informação do oponente e protegem as próprias.", a:"Operação de Informação"},
+     {p:"Meios especializados buscam dados de interesse militar que o inimigo tenta negar.", a:"Operação de Inteligência"},
+     {p:"A força se coordena com a população civil e as autoridades locais para facilitar as operações.", a:"Operação Civil-Militar"},
+     {p:"O Poder Naval atua em terra, no curso da campanha, por causa da ligação entre o mar e o litoral.", a:"Operação Terrestre de Caráter Naval"}
+   ]},
+  {id:"acao", name:"Qual ação?", desc:"Discursiva: leia a situação e escolha a Ação de Guerra Naval.", mode:"pool", pool:ACOES,
+   items:[
+     {p:"Navios usam artilharia antiaérea para se defender de aviões inimigos.", a:"Ações de Defesa Aeroespacial", x:"Ex.: Okinawa, 1945."},
+     {p:"Um submarino lança torpedos e afunda um porta-aviões inimigo.", a:"Ações de Submarinos", x:"Ex.: USS Archerfish × Shinano, 1944."},
+     {p:"Navios empregam seu armamento contra um navio de superfície inimigo.", a:"Ações de Superfície", x:"Ex.: Cabo Norte × Scharnhorst, 1943."},
+     {p:"Documentos falsos levam o inimigo a errar o local da futura invasão.", a:"Ações de Despistamento", x:"Ex.: Operação Mincemeat, 1943."},
+     {p:"O sonar detecta e acompanha um submarino antes do ataque.", a:"Ações de Guerra Acústica", x:"Ex.: captura do U-505, 1944."},
+     {p:"Aeronaves embarcadas em porta-aviões atacam aeródromos em terra.", a:"Ações Aeronavais", x:"Ex.: ataques ao Japão, 1945."},
+     {p:"Um navio intercepta as emissões do radar inimigo e interfere nas suas comunicações.", a:"Ações de Guerra Eletrônica"},
+     {p:"Uma equipe invade e desestabiliza os sistemas de TI do inimigo e protege os próprios.", a:"Ações de Guerra Cibernética"},
+     {p:"A tripulação adota medidas para se opor a um ataque com agente químico.", a:"Ações de Defesa NBQR e Artefatos Explosivos"},
+     {p:"Aeronaves navais são adjudicadas à Força Aérea Componente numa operação conjunta.", a:"Ações Aéreas"},
+     {p:"Fuzileiros atuam em terra, no curso de uma operação naval.", a:"Ações Terrestres"}
+   ]},
+  {id:"tcc", name:"Tarefa, campo ou capacidade?", desc:"Questão 01: não confunda as listas da FI.", mode:"fixed", layout:"col", options:["Tarefa básica","Campo de atuação","Capacidade estratégica","Expressão do Poder Nacional"],
+   items:[].concat(
+     TAREFAS.map(p=>({p, a:"Tarefa básica"})),
+     CAMPOS.map(p=>({p, a:"Campo de atuação"})),
+     CAPS.map(p=>({p, a:"Capacidade estratégica"})),
+     EXPR.map(p=>({p, a:"Expressão do Poder Nacional"})))},
+  {id:"esquadra", name:"É da Esquadra?", desc:"Questão 03: o navio pertence ao Comando-em-Chefe da Esquadra?", mode:"fixed", layout:"row", options:["Faz parte","Não faz parte"],
+   items:[
+     {p:"NAM “Atlântico” (A140)", a:"Faz parte", x:"Navio-Aeródromo Multipropósito, o maior da Esquadra."},
+     {p:"Fragata “Defensora” (F41)", a:"Faz parte", x:"Classe Niterói."},
+     {p:"Fragata “Independência” (F44)", a:"Faz parte", x:"Classe Niterói."},
+     {p:"Fragata “Tamandaré” (F200)", a:"Faz parte", x:"Nova classe Tamandaré."},
+     {p:"Fragata “Rademaker” (F49)", a:"Faz parte", x:"Classe Greenhalgh."},
+     {p:"Corveta “Barroso” (V34)", a:"Faz parte"},
+     {p:"Submarino “Riachuelo” (S40)", a:"Faz parte", x:"Força de Submarinos."},
+     {p:"Submarino “Tikuna” (S34)", a:"Faz parte", x:"Força de Submarinos."},
+     {p:"NDM “Bahia” (G40)", a:"Faz parte", x:"Navio Doca Multipropósito (anfíbio)."},
+     {p:"NDCC “Almirante Saboia” (G25)", a:"Faz parte", x:"Navio de Desembarque de Carros de Combate."},
+     {p:"Navio-Tanque “Almirante Gastão Motta” (G23)", a:"Faz parte"},
+     {p:"Navio de Socorro Submarino “Guillobel” (K120)", a:"Faz parte"},
+     {p:"Navio-Escola “Brasil” (U27)", a:"Faz parte", x:"Subordinado ao ComForSup."},
+     {p:"Navio-Veleiro “Cisne Branco” (U20)", a:"Faz parte", x:"Subordinado ao ComForSup."},
+     {p:"Navio-Patrulha “Macaé” (P70)", a:"Não faz parte", x:"Navios-patrulha são dos Distritos Navais."},
+     {p:"Navio-Patrulha Oceânico “Amazonas” (P120)", a:"Não faz parte", x:"Navios-patrulha são dos Distritos Navais."},
+     {p:"Navio Polar “Almirante Maximiano” (H41)", a:"Não faz parte", x:"É da DHN (Diretoria de Hidrografia e Navegação)."},
+     {p:"Navio de Pesquisa Hidroceanográfico “Vital de Oliveira” (H39)", a:"Não faz parte", x:"É da DHN."},
+     {p:"Navio de Apoio Oceanográfico “Ary Rongel” (H44)", a:"Não faz parte", x:"É da DHN."},
+     {p:"Navio de Assistência Hospitalar “Carlos Chagas”", a:"Não faz parte", x:"Flotilha do Amazonas (Distrito Naval)."},
+     {p:"Monitor “Parnaíba” (U17)", a:"Não faz parte", x:"Flotilha de Mato Grosso, 6º Distrito Naval."},
+     {p:"NAe “São Paulo” (A12)", a:"Não faz parte", x:"Desativado em 2017."}
+   ]},
+  {id:"esquadrao", name:"Esquadrões e aeronaves", desc:"Questão 05 e discursiva do DAE.", mode:"custom", layout:"col",
+   items:[
+     {p:"SH-16 Seahawk (antissubmarino) pertence ao…", a:"HS-1", o:["HS-1","HA-1","HU-2","VF-1"]},
+     {p:"AH-11B Wild Lynx (Super Lynx) pertence ao…", a:"HA-1", o:["HA-1","HS-1","HU-1","HI-1"]},
+     {p:"AF-1B / AF-1C Skyhawk (avião de caça) pertence ao…", a:"VF-1", o:["VF-1","HA-1","QE-1","HS-1"]},
+     {p:"UH-15 / AH-15B Super Cougar pertence ao…", a:"HU-2", o:["HU-2","HU-1","HA-1","HI-1"], x:"Na Força Aeronaval é o HU-2; o distrital HU-41 (Belém) também usa UH-15."},
+     {p:"UH-17 (Airbus H135), usado na Antártica, pertence ao…", a:"HU-1", o:["HU-1","HU-2","HS-1","VF-1"]},
+     {p:"IH-6B Jet Ranger III e IH-18 Esquilo (formação de pilotos) pertencem ao…", a:"HI-1", o:["HI-1","HU-1","HA-1","QE-1"]},
+     {p:"RQ-1 ScanEagle (aeronave remotamente pilotada) pertence ao…", a:"QE-1", o:["QE-1","VF-1","HI-1","HS-1"]},
+     {p:"Qual aeronave o HS-1 opera?", a:"SH-16 Seahawk", o:["SH-16 Seahawk","AH-11B Wild Lynx","UH-15 Super Cougar","AF-1 Skyhawk"]},
+     {p:"Qual aeronave o HA-1 opera?", a:"AH-11B Wild Lynx", o:["AH-11B Wild Lynx","SH-16 Seahawk","UH-17","IH-6B Jet Ranger"]},
+     {p:"Qual aeronave o VF-1 opera?", a:"AF-1 Skyhawk", o:["AF-1 Skyhawk","AH-11B Wild Lynx","UH-15 Super Cougar","RQ-1 ScanEagle"]},
+     {p:"Qual aeronave o HU-2 opera?", a:"UH-15 Super Cougar", o:["UH-15 Super Cougar","SH-16 Seahawk","IH-18 Esquilo","AH-11B Wild Lynx"]},
+     {p:"Esquadrão distrital sediado em Belém (4º DN)", a:"HU-41", o:["HU-41","HU-51","HU-61","HU-91"]},
+     {p:"Esquadrão distrital sediado em Manaus (9º DN)", a:"HU-91", o:["HU-91","HU-41","HU-61","HU-51"]},
+     {p:"Esquadrão distrital sediado em Ladário (6º DN)", a:"HU-61", o:["HU-61","HU-91","HU-51","HU-41"]},
+     {p:"Esquadrão distrital sediado em Rio Grande (5º DN)", a:"HU-51", o:["HU-51","HU-61","HU-41","HU-91"]},
+     {p:"Na sigla HS-1, o “S” indica…", a:"Antissubmarino", o:["Antissubmarino","Superfície","Salvamento","Suprimento"]},
+     {p:"Na sigla HU-1, o “U” indica…", a:"Emprego geral", o:["Emprego geral","Ataque","Instrução","Antissubmarino"]},
+     {p:"Na sigla VF-1, o “V” indica…", a:"Avião (asa fixa)", o:["Avião (asa fixa)","Helicóptero","Aeronave remotamente pilotada","Veículo anfíbio"]},
+     {p:"A equipe que embarca no navio junto com o helicóptero é o…", a:"DAE — Destacamento Aéreo Embarcado", o:["DAE — Destacamento Aéreo Embarcado","GVI — Grupo de Visita e Inspeção","FFE — Força de Fuzileiros da Esquadra","CAv — Controle de Avarias"]}
+   ]},
+  {id:"navio", name:"Partes do navio", desc:"Questão 07: da definição para o nome.", mode:"pool", layout:"col",
+   items:[
+     {p:"Extremidade da frente do navio, no sentido da marcha normal", a:"Proa"},
+     {p:"Extremidade de trás do navio", a:"Popa"},
+     {p:"Parte do casco entre a proa e a popa", a:"Meia-nau"},
+     {p:"Lado esquerdo, olhando da popa para a proa (luz encarnada)", a:"Bombordo"},
+     {p:"Lado direito, olhando da popa para a proa (luz verde)", a:"Boreste"},
+     {p:"Invólucro do casco acima da linha-d’água", a:"Costado"},
+     {p:"Parte do casco abaixo do plano de flutuação", a:"Obras vivas"},
+     {p:"Parte do casco acima do plano de flutuação", a:"Obras mortas"},
+     {p:"Peça em todo o comprimento do casco, no plano diametral, na parte mais baixa", a:"Quilha"},
+     {p:"Peças curvas presas à quilha, perpendiculares a ela (as “costelas”)", a:"Cavernas"},
+     {p:"Construção acima do convés principal", a:"Superestrutura"},
+     {p:"Local de onde se comanda e governa o navio", a:"Passadiço"},
+     {p:"Distância vertical da quilha até a linha-d’água", a:"Calado"},
+     {p:"Distância vertical da linha-d’água até o convés principal", a:"Borda-livre"},
+     {p:"Largura do navio", a:"Boca"},
+     {p:"Altura da quilha até o convés principal", a:"Pontal"},
+     {p:"Direção perpendicular ao plano diametral", a:"Través"},
+     {p:"Plano vertical de proa a popa que divide o navio em BB e BE", a:"Plano diametral"},
+     {p:"Superestrutura na proa", a:"Castelo de proa"},
+     {p:"Superestrutura na popa", a:"Tombadilho"}
+   ]},
+  {id:"comp", name:"Compartimentos", desc:"Discursiva do 04-32-3-M: convés, caverna, posição, utilização.", mode:"custom", layout:"col",
+   items:[
+     {p:"Em 04-32-3-M, o “04” indica…", a:"4º convés acima do convés principal", o:["4º convés acima do convés principal","4º convés abaixo do convés principal","Caverna 4","4º compartimento a bombordo"]},
+     {p:"Em 04-32-3-M, o “32” indica…", a:"Caverna 32", o:["Caverna 32","32º convés","32º compartimento a boreste","32 metros da proa"]},
+     {p:"Em 04-32-3-M, o “3” indica…", a:"2º compartimento a boreste", o:["2º compartimento a boreste","3º compartimento a bombordo","Compartimento sobre a linha de centro","3º convés"], x:"0 = centro; ímpares a boreste (1, 3, 5…); pares a bombordo (2, 4, 6…)."},
+     {p:"Em 04-32-3-M, o “M” indica…", a:"Paiol de munição", o:["Paiol de munição","Praça de máquinas","Paiol de mantimentos","Material de CAv"]},
+     {p:"Um compartimento com posição “0”…", a:"Fica sobre a linha de centro", o:["Fica sobre a linha de centro","É o primeiro a bombordo","É o primeiro a boreste","Fica no convés principal"]},
+     {p:"Um compartimento com posição “4”…", a:"É o 2º a bombordo", o:["É o 2º a bombordo","É o 4º a boreste","É o 2º a boreste","Fica sobre a linha de centro"]},
+     {p:"Qual o número do convés principal na designação?", a:"1", o:["1","0","01","10"]},
+     {p:"O primeiro convés acima do convés principal é o…", a:"01", o:["01","0","2","02"], x:"Abaixo do principal: 2, 3, 4… Acima: 01, 02, 03…"},
+     {p:"Letra de utilização “E”", a:"Máquinas", o:["Máquinas","Estação Central do CAv","Enfermaria","Escritório"]},
+     {p:"Letra de utilização “L”", a:"Habitação (alojamentos, refeitórios, corredores)", o:["Habitação (alojamentos, refeitórios, corredores)","Lavanderia","Laboratório","Lubrificantes"], x:"Lavanderia é “Q” (diversos)."},
+     {p:"Letra de utilização “V”", a:"Espaço vazio", o:["Espaço vazio","Ventilação","Víveres","Viaturas"]},
+     {p:"Letra de utilização “A”", a:"Paiol / armazenamento", o:["Paiol / armazenamento","Aeronaves","Alojamento","Armamento"]},
+     {p:"Letra de utilização “F”", a:"Óleo combustível", o:["Óleo combustível","Frigorífica","Fuzileiros","Ferramentaria"]},
+     {p:"Letra de utilização “W”", a:"Água", o:["Água","Oficina","Paiol de armas","Espaço vazio"]}
+   ]},
+  {id:"bordo", name:"Bordo e emergências", desc:"Questão 09, V ou F e questão 10: guarnecimentos, homem ao mar, CAv, transferência no mar e Clube Naval.", mode:"custom", layout:"col",
+   items:[
+     {p:"O navio vai atracar no cais da Base Naval.", a:"Detalhe Especial para o Mar", o:["Detalhe Especial para o Mar","Homem ao Mar","Mau Tempo","Postos de Combate"]},
+     {p:"Um tripulante cai pela borda, por boreste.", a:"Homem ao Mar", o:["Homem ao Mar","Detalhe Especial para o Mar","Mau Tempo","Postos de Combate"]},
+     {p:"Previsão de frente fria, mar grosso e ventos fortes.", a:"Mau Tempo", o:["Mau Tempo","Detalhe Especial para o Mar","Homem ao Mar","Postos de Combate"]},
+     {p:"Ataque aéreo iminente: toda a tripulação aos seus postos.", a:"Postos de Combate (Condição I)", o:["Postos de Combate (Condição I)","Condição III","Detalhe Especial para o Mar","Mau Tempo"]},
+     {p:"Tempo de guerra, navio em trânsito com cerca de 1/3 da tripulação de serviço.", a:"Condição III", o:["Condição III","Condição I","Condição IA","Detalhe Especial para o Mar"]},
+     {p:"Variação da Condição I usada no desembarque de tropas (operação anfíbia).", a:"Condição IA", o:["Condição IA","Condição II","Condição III","Detalhe Especial para o Mar"], x:"Definição da doutrina de origem norte-americana; se o professor deu outra, vale a dele."},
+     {p:"Bandeira içada em caso de homem ao mar", a:"“O” — Oscar", o:["“O” — Oscar","“A” — Alfa","“B” — Bravo","“Q” — Quebec"], x:"Alfa: mergulhador na água. Bravo: carga perigosa. Quebec: pedido de livre prática."},
+     {p:"Com homem ao mar por boreste, o leme vai para…", a:"Boreste, o bordo da queda", o:["Boreste, o bordo da queda","Bombordo, o bordo oposto","A meio, sem guinar","Tanto faz"], x:"Assim a popa e os hélices se afastam do náufrago."},
+     {p:"A primeira atitude de quem vê um homem ao mar", a:"Gritar o alarme, lançar a boia e não perdê-lo de vista", o:["Gritar o alarme, lançar a boia e não perdê-lo de vista","Correr ao passadiço para avisar o Oficial de Quarto","Pular na água para resgatá-lo","Aguardar ordem do Imediato"]},
+     {p:"Estação principal do Controle de Avarias", a:"Estação Central", o:["Estação Central","Passadiço","Centro de Operações de Combate","Praça de Máquinas"]},
+     {p:"Na transferência no mar, quem normalmente mantém rumo e velocidade constantes?", a:"O navio controlador (normalmente o fornecedor)", o:["O navio controlador (normalmente o fornecedor)","O navio aproximador","O navio recebedor","Os dois se alternam"]},
+     {p:"Na transferência no mar, qual navio manobra para se aproximar do outro?", a:"O navio aproximador (normalmente o recebedor)", o:["O navio aproximador (normalmente o recebedor)","O navio controlador","O navio fornecedor","O navio-aeródromo"]},
+     {p:"Qual NÃO é função numa faina de transferência no mar?", a:"Corveta", o:["Corveta","Navio controlador","Navio aproximador","Navio recebedor"]},
+     {p:"Qual NÃO é tipo de navio?", a:"Navio controlador", o:["Navio controlador","Fragata","Navio-Aeródromo","Corveta"]},
+     {p:"Restaurante da Sede Social do Clube Naval", a:"Praça d’Armas", o:["Praça d’Armas","O Timoneiro","Rancho","Tijupá"], x:"O Timoneiro é o café; Tijupá é o bar."}
+   ]},
+  {id:"nav", name:"Tipo de navegação", desc:"Lacuna: oceânica, costeira ou em águas restritas.", mode:"fixed", layout:"row3", options:["Oceânica","Costeira","Águas restritas"],
+   items:[
+     {p:"A 80 milhas da costa", a:"Oceânica"},
+     {p:"A 15 milhas da costa, acompanhando o litoral", a:"Costeira"},
+     {p:"No canal de acesso ao porto, a 1 milha dos perigos", a:"Águas restritas"},
+     {p:"Posições a cada 3 minutos, em média", a:"Águas restritas"},
+     {p:"Posições no mínimo 3 vezes ao dia", a:"Oceânica"},
+     {p:"Posições a cada 10 a 30 minutos", a:"Costeira"},
+     {p:"Profundidade de 120 m", a:"Costeira"},
+     {p:"Profundidade de 3.000 m", a:"Oceânica"},
+     {p:"Profundidade de 12 m, dentro de uma baía", a:"Águas restritas"},
+     {p:"Precisão de 1 a 2 milhas é suficiente", a:"Oceânica"},
+     {p:"Precisão da ordem de 0,1 milha (200 jardas)", a:"Costeira"},
+     {p:"Precisão máxima, melhor que 100 jardas", a:"Águas restritas"},
+     {p:"Subindo um rio", a:"Águas restritas"},
+     {p:"Entre 3 e 50 milhas da costa", a:"Costeira"},
+     {p:"Mais de 50 milhas da costa", a:"Oceânica"},
+     {p:"Menos de 3 milhas do perigo mais próximo", a:"Águas restritas"}
+   ]}
+];
+// o baralho "Partes do navio" usa como distratores os outros nomes do próprio baralho
+DECKS.find(d=>d.id==="navio").pool = DECKS.find(d=>d.id==="navio").items.map(i=>i.a);
+(function(){
+  "use strict";
+  const $ = (s, r) => (r || document).querySelector(s);
+  const LET = "ABCDE";
+  function shuffle(a){ a = a.slice(); for (let i = a.length - 1; i > 0; i--){ const j = Math.floor(Math.random() * (i + 1)); const t = a[i]; a[i] = a[j]; a[j] = t; } return a; }
+  function el(tag, cls, html){ const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; }
+  function store(k, v){ try { localStorage.setItem(k, v); } catch (e) {} }
+  function load(k){ try { return localStorage.getItem(k); } catch (e) { return null; } }
+  function anchor(){ const h = $(".top"); return h.offsetTop + h.offsetHeight; }
+
+  /* ---------- abas ---------- */
+  const tabs = Array.from(document.querySelectorAll(".tab"));
+  function show(id, fromUser){
+    tabs.forEach(t => {
+      const on = t.getAttribute("aria-controls") === id;
+      t.setAttribute("aria-selected", on ? "true" : "false");
+      t.tabIndex = on ? 0 : -1;
+      document.getElementById(t.getAttribute("aria-controls")).hidden = !on;
+    });
+    store("ope-tab", id);
+    if (fromUser && window.scrollY > anchor()) window.scrollTo(0, anchor());
+  }
+  tabs.forEach((t, i) => {
+    t.addEventListener("click", () => show(t.getAttribute("aria-controls"), true));
+    t.addEventListener("keydown", e => {
+      if (e.key !== "ArrowRight" && e.key !== "ArrowLeft") return;
+      const n = tabs[(i + (e.key === "ArrowRight" ? 1 : tabs.length - 1)) % tabs.length];
+      n.focus(); show(n.getAttribute("aria-controls"), true);
+    });
+  });
+
+  /* ---------- peças comuns ---------- */
+  function qTop(i, html){ return '<div class="q-top"><span class="q-num">' + String(i + 1).padStart(2, "0") + '</span><p class="q-text">' + html + '</p></div>'; }
+  function feedback(ok, html){
+    const fb = el("div", "fb"); fb.setAttribute("role", "status");
+    fb.innerHTML = '<span class="verdict ' + (ok ? "ok" : "no") + '">' + (ok ? "Certo" : "Errado") + '</span>' + (html ? "<p>" + html + "</p>" : "");
+    return fb;
+  }
+  function lockOptions(box, chosen){
+    Array.from(box.children).forEach(b => {
+      b.disabled = true;
+      if (b._ok) b.classList.add("is-right");
+      else if (b === chosen) b.classList.add("is-wrong");
+      else b.classList.add("is-dim");
+    });
+  }
+
+  /* ---------- simulado ---------- */
+  const simRoot = $("#sim-root");
+  const PARTS = [
+    {k:"me",   title:"Parte 1 · Múltipla escolha", short:"Múltipla escolha"},
+    {k:"vf",   title:"Parte 2 · Verdadeiro ou falso", short:"V ou F"},
+    {k:"lac",  title:"Parte 3 · Lacunas: tipo de navegação", short:"Lacunas"},
+    {k:"disc", title:"Parte 4 · Discursivas", short:"Discursivas"}
+  ];
+  const LAC_OPTS = ["oceânica", "costeira", "em águas restritas"];
+  const LAC_X = "Águas restritas: menos de 3 milhas · costeira: 3 a 50 · oceânica: mais de 50.";
+  let res;
+
+  function cardMC(q, i){
+    const c = el("article", "q"); c.innerHTML = qTop(i, q.q);
+    const box = el("div", "opts");
+    shuffle(q.o.map((t, idx) => ({t, ok: idx === q.a}))).forEach((o, k) => {
+      const b = el("button", "opt", '<span class="k">' + LET[k] + "</span><span>" + o.t + "</span>");
+      b.type = "button"; b._ok = o.ok;
+      b.addEventListener("click", () => {
+        lockOptions(box, b);
+        c.append(feedback(o.ok, (o.ok ? "" : "Resposta: <b>" + q.o[q.a] + "</b>. ") + q.x));
+        res.me[i] = o.ok; updateScores();
+      });
+      box.append(b);
+    });
+    c.append(box); return c;
+  }
+  function cardVF(q, i){
+    const c = el("article", "q"); c.innerHTML = qTop(i, '<span class="plain">' + q.q + "</span>");
+    const box = el("div", "opts row");
+    [["Verdadeiro", true], ["Falso", false]].forEach(([t, v]) => {
+      const b = el("button", "opt", t); b.type = "button"; b._ok = (v === q.a);
+      b.addEventListener("click", () => {
+        lockOptions(box, b);
+        c.append(feedback(b._ok, "<b>" + (q.a ? "Verdadeiro" : "Falso") + ".</b> " + q.x));
+        res.vf[i] = b._ok; updateScores();
+      });
+      box.append(b);
+    });
+    c.append(box); return c;
+  }
+  function cardLac(q, i){
+    const c = el("article", "q");
+    c.innerHTML = qTop(i, '<span class="plain">' + q.q.replace("____", '<span class="blank"></span>') + "</span>");
+    const box = el("div", "opts row3");
+    LAC_OPTS.forEach(t => {
+      const b = el("button", "opt", t); b.type = "button"; b._ok = (t === q.a);
+      b.addEventListener("click", () => {
+        lockOptions(box, b);
+        const bl = c.querySelector(".blank"); bl.classList.add("filled"); bl.innerHTML = "<mark>" + q.a + "</mark>";
+        c.append(feedback(b._ok, (b._ok ? "" : "Resposta: <b>" + q.a + "</b>. ") + LAC_X));
+        res.lac[i] = b._ok; updateScores();
+      });
+      box.append(b);
+    });
+    c.append(box); return c;
+  }
+  function cardDisc(q, i){
+    const c = el("article", "q"); c.innerHTML = qTop(i, q.q);
+    const row = el("div", "btn-row");
+    const reveal = el("button", "btn small", "Mostrar resposta"); reveal.type = "button";
+    row.append(reveal); c.append(row);
+    reveal.addEventListener("click", () => {
+      reveal.remove();
+      c.insertBefore(el("div", "answer", q.a), row);
+      const ok = el("button", "btn small", "Acertei"); ok.type = "button";
+      const no = el("button", "btn small ghost", "Errei"); no.type = "button";
+      row.append(ok, no);
+      const grade = v => {
+        res.disc[i] = v;
+        row.innerHTML = '<span class="verdict ' + (v ? "ok" : "no") + '">' + (v ? "Acertei" : "Errei") + "</span>";
+        updateScores();
+      };
+      ok.addEventListener("click", () => grade(true));
+      no.addEventListener("click", () => grade(false));
+      ok.focus({preventScroll: true});
+    });
+    return c;
+  }
+  function tally(k){ let a = 0, r = 0; res[k].forEach(v => { a++; if (v) r++; }); return {a, r, n: SIM[k].length}; }
+  function updateScores(){
+    let totA = 0, totR = 0, totN = 0;
+    const tiles = PARTS.map(P => {
+      const t = tally(P.k); totA += t.a; totR += t.r; totN += t.n;
+      const pill = document.getElementById("pill-" + P.k);
+      if (pill) pill.textContent = t.r + " certas · " + t.a + "/" + t.n + " feitas";
+      return "<div><b>" + t.r + "/" + t.n + "</b><span>" + P.short + "</span></div>";
+    });
+    const sb = document.getElementById("scoreboard"); if (!sb) return;
+    const done = totA === totN;
+    const pct = totN ? Math.round(100 * totR / totN) : 0;
+    const msg = done
+      ? "<b>Resultado: " + totR + " de " + totN + " (" + pct + "%).</b> " + (pct >= 80 ? "Bom sinal. Refaça para fixar: as alternativas mudam de ordem." : "Revise no Resumo o que errou e refaça: as alternativas mudam de ordem.")
+      : "Respondidas: " + totA + " de " + totN + ".";
+    sb.innerHTML = "<h2>Placar do simulado</h2><div class=\"scores\">" + tiles.join("") + "</div><p class=\"msg\">" + msg + "</p><div class=\"btn-row\"><button type=\"button\" class=\"btn\" id=\"sim-reset\">Refazer simulado</button></div>";
+    document.getElementById("sim-reset").addEventListener("click", () => { renderSim(); window.scrollTo(0, anchor()); });
+  }
+  function renderSim(){
+    res = {me: [], vf: [], lac: [], disc: []};
+    simRoot.innerHTML = "";
+    PARTS.forEach(P => {
+      const part = el("section", "part");
+      const head = el("div", "part-head");
+      head.append(el("h2", null, P.title));
+      const pill = el("span", "pill"); pill.id = "pill-" + P.k; head.append(pill);
+      part.append(head);
+      const list = el("div", "qlist");
+      SIM[P.k].forEach((q, i) => list.append(P.k === "me" ? cardMC(q, i) : P.k === "vf" ? cardVF(q, i) : P.k === "lac" ? cardLac(q, i) : cardDisc(q, i)));
+      part.append(list);
+      simRoot.append(part);
+    });
+    const sb = el("section", "scoreboard"); sb.id = "scoreboard";
+    simRoot.append(sb);
+    updateScores();
+  }
+
+  /* ---------- treino ---------- */
+  const chips = $("#deck-chips"), descEl = $("#deck-desc"), statsEl = $("#deck-stats"), drill = $("#drill-root");
+  let D, queue, pos, right, answered, streak, best;
+  DECKS.forEach(d => {
+    const b = el("button", "chip", d.name); b.type = "button"; b.dataset.id = d.id; b.setAttribute("aria-pressed", "false");
+    b.addEventListener("click", () => startDeck(d.id));
+    chips.append(b);
+  });
+  function startDeck(id){
+    D = DECKS.find(d => d.id === id) || DECKS[0];
+    store("ope-deck", D.id);
+    Array.from(chips.children).forEach(c => c.setAttribute("aria-pressed", c.dataset.id === D.id ? "true" : "false"));
+    descEl.textContent = D.desc;
+    queue = shuffle(D.items.map((_, i) => i)); pos = 0; right = 0; answered = 0; streak = 0; best = 0;
+    renderDrill();
+  }
+  function stats(){
+    statsEl.innerHTML = "<span>acertos " + right + "/" + answered + "</span><span>sequência " + streak + "</span><span>recorde " + best + "</span>";
+  }
+  function optionsFor(item){
+    if (D.mode === "fixed") return D.options.slice();
+    if (D.mode === "custom") return shuffle(item.o);
+    return shuffle([item.a].concat(shuffle(D.pool.filter(p => p !== item.a)).slice(0, 3)));
+  }
+  function renderDrill(){
+    stats();
+    drill.innerHTML = "";
+    const c = el("article", "q drill");
+    if (pos >= queue.length){
+      const pct = answered ? Math.round(100 * right / answered) : 0;
+      c.innerHTML = '<p class="kicker">Fim do baralho</p><p class="q-text">' + right + " de " + answered + " certas (" + pct + "%). Maior sequência: " + best + ".</p>";
+      const row = el("div", "btn-row");
+      const again = el("button", "btn", "Embaralhar e recomeçar"); again.type = "button";
+      again.addEventListener("click", () => startDeck(D.id));
+      row.append(again); c.append(row); drill.append(c); return;
+    }
+    const item = D.items[queue[pos]];
+    c.innerHTML = '<p class="kicker">' + D.name + " · " + (pos + 1) + " de " + queue.length + '</p><p class="q-text">' + item.p + "</p>";
+    const layout = D.layout || "col";
+    const box = el("div", "opts" + (layout === "row" ? " row" : layout === "row3" ? " row3" : ""));
+    optionsFor(item).forEach((t, k) => {
+      const b = el("button", "opt", layout === "col" ? '<span class="k">' + LET[k] + "</span><span>" + t + "</span>" : t);
+      b.type = "button"; b._ok = (t === item.a);
+      b.addEventListener("click", () => {
+        lockOptions(box, b);
+        answered++;
+        if (b._ok){ right++; streak++; if (streak > best) best = streak; } else streak = 0;
+        c.append(feedback(b._ok, (b._ok ? "" : "Resposta: <b>" + item.a + "</b>. ") + (item.x || "")));
+        const row = el("div", "btn-row");
+        const next = el("button", "btn", pos + 1 < queue.length ? "Próxima" : "Ver resultado"); next.type = "button";
+        next.addEventListener("click", () => { pos++; renderDrill(); drill.scrollIntoView({block: "nearest"}); });
+        row.append(next); c.append(row);
+        stats(); next.focus({preventScroll: true});
+      });
+      box.append(b);
+    });
+    c.append(box); drill.append(c);
+  }
+
+  renderSim();
+  startDeck(load("ope-deck") || "forma");
+  const saved = load("ope-tab");
+  if (saved && document.getElementById(saved) && saved !== "resumo") show(saved, false);
+})();
+</script>
+
+
+<!-- PDF do resumo: o que entra no PDF deste app (explicado no README) -->
+<script>
+window.PDF_RESUMO = [
+  {"arquivo":"opnav","titulo":"Resumo de Operações Navais","aba":"#tab-resumo","raiz":"#resumo"}
+];
+</script>
+<!-- pdf-resumo:inicio · Não edite este bloco dentro dos apps: o original fica em scripts/pdf-resumo.html e entra em todos com "npm run aplicar-pdf". -->
+<style id="pdf-resumo-css">
+.pdf-barra{display:flex;flex-wrap:wrap;align-items:center;gap:8px 14px;margin:14px 0 20px;font:14px/1.45 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif}
+.pdf-botao{display:inline-flex;align-items:center;gap:8px;min-height:40px;padding:8px 16px;border:1.5px solid currentColor;border-radius:10px;background:transparent;color:inherit;font:600 14px/1.2 system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-decoration:none;cursor:pointer;-webkit-tap-highlight-color:transparent}
+.pdf-botao:hover{background:rgba(127,127,127,.12)}
+.pdf-botao:focus-visible{outline:2px solid currentColor;outline-offset:2px}
+.pdf-botao svg{width:18px;height:18px;flex:none}
+.pdf-dica{opacity:.75;font-size:13px}
+.pdf-dica a{color:inherit;text-decoration:underline;text-underline-offset:3px}
+.pdf-cab{display:none}
+@media print{
+  html[data-pdf] .pdf-fora,html[data-pdf] .pdf-barra,html[data-pdf] .pdf-esconder{display:none!important}
+  html[data-pdf] .pdf-mostrar{display:block!important}
+  html[data-pdf] .pdf-coluna{display:block!important}
+  html[data-pdf] .pdf-estatico{position:static!important;top:auto!important}
+  html[data-pdf],html[data-pdf] body{background:#fff!important;height:auto!important;min-height:0!important;overflow:visible!important}
+  html[data-pdf] body{margin:0!important;padding:0!important}
+  html[data-pdf] [data-pdf-raiz] button,html[data-pdf] [data-pdf-raiz] input,html[data-pdf] [data-pdf-raiz] select,html[data-pdf] [data-pdf-raiz] textarea{display:none!important}
+  html[data-pdf] [data-pdf-raiz] h1,html[data-pdf] [data-pdf-raiz] h2,html[data-pdf] [data-pdf-raiz] h3,html[data-pdf] [data-pdf-raiz] h4,html[data-pdf] [data-pdf-raiz] summary{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] [data-pdf-raiz] li,html[data-pdf] [data-pdf-raiz] tr,html[data-pdf] [data-pdf-raiz] blockquote,html[data-pdf] [data-pdf-raiz] dt,html[data-pdf] [data-pdf-raiz] figure,html[data-pdf] [data-pdf-raiz] img,html[data-pdf] [data-pdf-raiz] svg{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] [data-pdf-raiz] header,html[data-pdf] .pdf-junto{break-after:avoid;page-break-after:avoid}
+  html[data-pdf] .pdf-inteiro,html[data-pdf] .pdf-junto{break-inside:avoid;page-break-inside:avoid}
+  html[data-pdf] .pdf-rolagem{overflow:visible!important;max-height:none!important}
+  html[data-pdf] *{-webkit-print-color-adjust:exact;print-color-adjust:exact;box-shadow:none!important;text-shadow:none!important;animation:none!important;transition:none!important}
+  html[data-pdf] .pdf-cab{display:block!important;margin:0 0 18px;padding:0 0 10px;border-bottom:2px solid #13315C;color:#0E1B2E;font-family:system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;text-align:left}
+  html[data-pdf] .pdf-cab-marca{font-size:9.5px;line-height:1.3;font-weight:600;letter-spacing:.08em;text-transform:uppercase;color:#56637A}
+  html[data-pdf] .pdf-cab-titulo{margin-top:4px;font-size:21px;line-height:1.2;font-weight:700}
+  html[data-pdf] .pdf-cab-data{margin-top:4px;font-size:10.5px;line-height:1.4;color:#56637A}
+}
+@page{margin:14mm 12mm 15mm}
+</style>
+<script id="pdf-resumo-js">
+(function () {
+  "use strict";
+  // Configuração de cada app: window.PDF_RESUMO = [{ arquivo, titulo, raiz, aba, depois, esconder, mostrar, umaColuna }]
+  var LISTA = window.PDF_RESUMO;
+  if (!LISTA) return;
+  if (!Array.isArray(LISTA)) LISTA = [LISTA];
+
+  // Endereço do site no GitHub Pages: usado quando o app roda dentro do Claude, onde não dá para imprimir.
+  var SITE = "https://gbsantana.github.io/estudos-smv/";
+  var doc = document, html = doc.documentElement, w = window;
+  var NO_CLAUDE = false;
+  try { NO_CLAUDE = !!(w.claude || (w.parent !== w && w.parent.claude)); } catch (e) {}
+  var NO_QUADRO = false;
+  try { NO_QUADRO = w.parent !== w; } catch (e) { NO_QUADRO = true; }
+  var IOS = /iP(hone|od|ad)/.test(navigator.userAgent) || (navigator.platform === "MacIntel" && navigator.maxTouchPoints > 1);
+  var ICONE = '<svg viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 3H7a2 2 0 0 0-2 2v14a2 2 0 0 0 2 2h10a2 2 0 0 0 2-2V8z"/><path d="M14 3v5h5"/><path d="M12 11v6"/><path d="m9 14 3 3 3-3"/></svg>';
+
+  function el(tag, cls, txt) { var e = doc.createElement(tag); if (cls) e.className = cls; if (txt != null) e.textContent = txt; return e; }
+  function achar(sel, base) { try { return (base || doc).querySelector(sel); } catch (e) { return null; } }
+  function acharTodos(sel) { try { return doc.querySelectorAll(sel); } catch (e) { return []; } }
+
+  function raizDoSite() {
+    try {
+      if (location.protocol === "about:") return new URL("./", doc.baseURI).href;
+      return new URL(/\/apps\/[^\/]*$/.test(location.pathname) ? "../" : "./", location.href).href;
+    } catch (e) { return ""; }
+  }
+  function urlPdf(r) { return (NO_CLAUDE ? SITE : raizDoSite()) + "pdf/" + r.arquivo + ".pdf"; }
+
+  function barra(r, i) {
+    var b = el("div", "pdf-barra");
+    b.setAttribute("data-pdf-barra", String(i));
+    if (NO_CLAUDE) {
+      var a = el("a", "pdf-botao");
+      a.href = urlPdf(r); a.target = "_blank"; a.rel = "noopener";
+      a.innerHTML = ICONE + "<span>Baixar PDF</span>";
+      b.appendChild(a);
+      b.appendChild(el("span", "pdf-dica", "Abre o PDF deste resumo no site da turma."));
+    } else {
+      var bt = el("button", "pdf-botao");
+      bt.type = "button";
+      bt.innerHTML = ICONE + "<span>Gerar PDF</span>";
+      bt.addEventListener("click", function () { gerar(i); });
+      b.appendChild(bt);
+      var d = el("span", "pdf-dica", "Abre a impressão: escolha “Salvar como PDF”. ");
+      var p = el("a", null, "Ou baixe o PDF pronto");
+      p.href = urlPdf(r); p.target = "_blank"; p.rel = "noopener";
+      d.appendChild(p); d.appendChild(doc.createTextNode("."));
+      b.appendChild(d);
+    }
+    return b;
+  }
+
+  function colocar(i) {
+    var r = LISTA[i], raiz = achar(r.raiz);
+    if (!raiz || achar('[data-pdf-barra="' + i + '"]', raiz)) return;
+    var b = barra(r, i), ref = r.depois ? achar(r.depois, raiz) : null;
+    if (ref && ref.parentNode) ref.parentNode.insertBefore(b, ref.nextSibling);
+    else raiz.insertBefore(b, raiz.firstChild);
+  }
+
+  function ativarAba(r) {
+    if (!r.aba) return;
+    var alvo = null;
+    if (typeof r.aba === "string") alvo = achar(r.aba);
+    else {
+      var c = acharTodos(r.aba.sel);
+      for (var k = 0; k < c.length && !alvo; k++) if ((c[k].textContent || "").indexOf(r.aba.texto) >= 0) alvo = c[k];
+    }
+    if (alvo) alvo.click();
+  }
+
+  function cabecalho(r) {
+    var c = el("div", "pdf-cab");
+    c.setAttribute("aria-hidden", "true");
+    c.appendChild(el("div", "pdf-cab-marca", "Estudos SMV · material de estudo feito por alunos, não oficial"));
+    c.appendChild(el("div", "pdf-cab-titulo", r.titulo));
+    c.appendChild(el("div", "pdf-cab-data", "Gerado em " + new Date().toLocaleDateString("pt-BR") + ". Na dúvida, vale a fonte oficial (FI, apostila ou lei)."));
+    return c;
+  }
+
+  var estado = null;
+  function marcar(lista, cls, s) {
+    (lista || []).forEach(function (sel) {
+      var n = acharTodos(sel);
+      for (var k = 0; k < n.length; k++) if (!n[k].classList.contains(cls)) { n[k].classList.add(cls); s.marcas.push([n[k], cls]); }
+    });
+  }
+
+  function preparar(i) {
+    restaurar();
+    var r = LISTA[i], raiz = r && achar(r.raiz);
+    if (!raiz) return false;
+    var s = { raiz: raiz, tema: html.getAttribute("data-theme"), titulo: doc.title, marcas: [], abertos: [], cab: null };
+    // 1. esconde tudo o que está fora do resumo
+    for (var e = raiz; e && e.parentElement && e !== doc.body; e = e.parentElement) {
+      var irmaos = e.parentElement.children;
+      for (var k = 0; k < irmaos.length; k++) {
+        var x = irmaos[k];
+        if (x !== e && !x.classList.contains("pdf-fora")) { x.classList.add("pdf-fora"); s.marcas.push([x, "pdf-fora"]); }
+      }
+    }
+    // 2. ajustes do app: esconder, mostrar, uma coluna só
+    marcar(r.esconder, "pdf-esconder", s);
+    marcar(r.mostrar, "pdf-mostrar", s);
+    marcar(r.umaColuna, "pdf-coluna", s);
+    // 3. elementos fixos ou grudados no topo viram estáticos
+    var todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var pos = getComputedStyle(todos[k]).position;
+      if (pos === "sticky" || pos === "fixed") { todos[k].classList.add("pdf-estatico"); s.marcas.push([todos[k], "pdf-estatico"]); }
+    }
+    // 4. abre os tópicos fechados
+    var ds = raiz.querySelectorAll("details:not([open])");
+    for (k = 0; k < ds.length; k++) { ds[k].open = true; s.abertos.push(ds[k]); }
+    // 5. caixas pequenas não se partem entre páginas, títulos ficam com o texto que vem depois
+    //    e áreas com rolagem mostram tudo
+    function marca(x, cls) { if (!x.classList.contains(cls)) { x.classList.add(cls); s.marcas.push([x, cls]); } }
+    todos = raiz.querySelectorAll("*");
+    for (k = 0; k < todos.length; k++) {
+      var x = todos[k], cs = getComputedStyle(x);
+      if (/auto|scroll/.test(cs.overflowX + " " + cs.overflowY)) marca(x, "pdf-rolagem");
+      if (!/^(block|flex|grid|table|flow-root)$/.test(cs.display)) continue;
+      var fundo = cs.backgroundColor && cs.backgroundColor !== "transparent" && !/rgba\(.*,\s*0\)$/.test(cs.backgroundColor);
+      var borda = parseFloat(cs.borderTopWidth) > 0 || parseFloat(cs.borderLeftWidth) > 0 || parseFloat(cs.borderBottomWidth) > 0;
+      var alt = x.getBoundingClientRect().height;
+      if ((fundo || borda) && alt > 0 && alt < 320) marca(x, "pdf-inteiro");
+    }
+    var tits = raiz.querySelectorAll("h1,h2,h3,h4");
+    for (k = 0; k < tits.length; k++) {
+      var pai = tits[k].parentElement;
+      if (pai && pai !== raiz && (pai.textContent || "").length <= (tits[k].textContent || "").length + 160) marca(pai, "pdf-junto");
+    }
+    // 6. cabeçalho, tema claro e nome do arquivo
+    s.cab = cabecalho(r);
+    raiz.insertBefore(s.cab, raiz.firstChild);
+    raiz.setAttribute("data-pdf-raiz", "");
+    html.setAttribute("data-theme", "light");
+    html.setAttribute("data-pdf", "");
+    doc.title = r.titulo + " · Estudos SMV";
+    estado = s;
+    return true;
+  }
+
+  function restaurar() {
+    var s = estado;
+    if (!s) return;
+    estado = null;
+    s.marcas.forEach(function (m) { m[0].classList.remove(m[1]); });
+    s.abertos.forEach(function (d) { d.open = false; });
+    if (s.cab && s.cab.parentNode) s.cab.parentNode.removeChild(s.cab);
+    s.raiz.removeAttribute("data-pdf-raiz");
+    if (s.tema == null) html.removeAttribute("data-theme"); else html.setAttribute("data-theme", s.tema);
+    html.removeAttribute("data-pdf");
+    doc.title = s.titulo;
+  }
+
+  function gerar(i) {
+    // No iPhone/iPad a impressão de dentro do menu falha: abre o PDF pronto.
+    if (NO_QUADRO && IOS) { w.open(urlPdf(LISTA[i]), "_blank", "noopener"); return; }
+    if (!preparar(i)) return;
+    var feito = false;
+    function fim() {
+      if (feito) return;
+      feito = true;
+      w.removeEventListener("afterprint", fim);
+      doc.removeEventListener("pointerdown", fim, true);
+      restaurar();
+    }
+    w.addEventListener("afterprint", fim);
+    setTimeout(function () {
+      try { w.print(); } catch (e) { fim(); return; }
+      // No celular a impressão não bloqueia a página: volta ao normal no próximo toque.
+      setTimeout(function () { if (!feito) doc.addEventListener("pointerdown", fim, true); }, 400);
+    }, 50);
+  }
+
+  function iniciar() {
+    LISTA.forEach(function (r, i) {
+      var raiz = achar(r.raiz);
+      if (!raiz) return;
+      colocar(i);
+      new MutationObserver(function () { colocar(i); }).observe(raiz, { childList: true, subtree: !!r.depois });
+    });
+  }
+
+  // Usado pelo scripts/gerar-pdfs.mjs para montar os PDFs prontos.
+  w.__pdfResumo = { lista: LISTA, ativarAba: function (i) { ativarAba(LISTA[i]); }, preparar: preparar, restaurar: restaurar, gerar: gerar };
+
+  if (doc.readyState === "loading") doc.addEventListener("DOMContentLoaded", iniciar);
+  else iniciar();
+})();
+</script>
+<!-- pdf-resumo:fim -->
+</body></html>
